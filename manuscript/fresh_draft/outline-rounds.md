@@ -64,3 +64,7 @@ Author: the claim is not that perturbations drive crystals into pseudo-symmetry.
 ## Data for S9, 2027-01-01
 
 Author: has looked across the whole PDB and seen deposition groups where this appears to happen. These are already seen, so they cannot be the formal test as they stand; routes recorded in S9.
+
+## S9 is Aaron Brewster's case, 2027-01-01
+
+Author: the conditional failure is not a perturbative series; it is the real photosystem II serial case, where frames of one form land on either side of the reduction cone through packing differences or other causes. S9 rewritten around that case, which is also Figure 1. PDB deposition groups stay as possible exploratory examples.
