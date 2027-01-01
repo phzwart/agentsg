@@ -52,3 +52,7 @@ Author: the introduction states the problem, explains the issue, then previews t
 ## Le Page, 2027-01-01
 
 Author: the paper must hammer home that reindexing schemes based on Le Page lattice symmetry fall short. Made the primary target of S7 and a stated point of the introduction, with three mechanisms to be shown in Results. Sandbox support so far: the pipeline missed 19 of 1,560 cases, all near pseudo-symmetry or right angles.
+
+## Why a low miss rate matters, 2027-01-01
+
+Author: the Le Page-based pipeline misses few cases, but they sit in a small subset, and perturbative series (ligands, pH titrations) push crystals into it, through large lattice changes or phase transitions. Proposed S9 to show this on real series; added to the issue paragraph of the introduction.

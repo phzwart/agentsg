@@ -36,6 +36,14 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - Status: open
 - From the sandbox (exploratory, already seen): about one same-form PDB pair in thirteen left a priced alternative open at 7.4%; 21% of PDB entries had a higher lattice within Le Page's 3 degrees; mP cells near hP were almost always undecidable from the cell. These say what the cell cannot decide, not how often data were misindexed.
 
+### S9 (PROPOSED): Perturbative series drive crystals into the cases where indexing is ambiguous.
+- Statement: under a perturbation (ligand soaks, pH titration and similar), the cells of one crystal form move far enough to approach or cross a right angle or a pseudo-symmetry, or pass through a phase transition, more often than unperturbed repeats of the same form.
+- Test: on real perturbative series, the share of series with at least one member whose indexing the geometry leaves open within the tolerance, against repeats of the same form without a perturbation; and the Le Page-based search run on each series, counting members it misses or places in a different lattice.
+- Would sink it: perturbed series reach the ambiguous cases no more often than unperturbed repeats.
+- Data used: new. Series to be chosen; sandbox resources that are already used (the PDB crystal-form clusters) cannot serve as the test.
+- Status: open
+- Note: series members are correlated, so the exposure of a series is measured directly rather than derived from a per-crystal rate.
+
 ### S1: For an exact lattice, every operator between two reduced cells lies in one fixed set of 6,096 matrices.
 - Test: the proof, and the simulated pairs without error.
 - Would sink it: an operator between two reduced cells of one lattice that is outside the set.
@@ -100,6 +108,7 @@ Flow (author, 2027-01-01): state the problem, explain the issue, then preview ho
   - the search lists symmetries of one idealised lattice behind a 3-degree gate; two measurements of one crystal can idealise to different lattices, and then the operator between them is missing (sandbox: a needle case);
   - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, so the gate admits alternatives the data cannot support and says nothing about their cost;
   - the gate is an angle, a unit foreign to the metric error of the data.
+- Why a low miss rate is still a problem (author, 2027-01-01): the misses sit in a small subset of crystals, near right angles and pseudo-symmetry. Perturbative series (ligands, pH titrations and similar) push a crystal's lattice through large changes or a phase transition, which drives members of a series into that subset. A series is then more exposed than a single crystal, and one wrong member breaks the comparison. Shown in Results (S9).
 - What is needed: the complete list of indexings the geometry allows, so that the intensities can decide among them and nothing is left to chance.
 - Prior work on the geometry, cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Oishi-Tomiyasu (2012) for error-stable Bravais determination; Flack (1987) for the coset.
 
