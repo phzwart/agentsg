@@ -144,6 +144,12 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 3. Price and band (widening.md, Sections 2 and 3).
 4. The widened closure: the boundary of the accepted region moves outward by the band, measured as strain on the metric (widening.md, Sections 4 and 5).
 5. Why widening the reference alone is enough: pointer to the proof (Lemma A7 of the earlier draft; widening.md, Section 6).
+5a. The cosets explain the list (author, 2027-01-01: the ball carries the guarantee, the cosets of nearby symmetric lattices explain what it finds, as in standard reindexing). Already proved in the earlier draft (supporting information, Propositions A9 and A10):
+   - A twofold's price is exactly twice the distance to the metrics it leaves invariant, and 2 sqrt2 artanh(sin delta) for obliquity delta. So a twofold enters the band epsilon exactly when an exact lattice with that twofold lies within epsilon/2 of the reference: the obliquity is tied to the ball radius (A9 i, ii).
+   - For threefold, fourfold and sixfold axes the price is at most twice the distance, and the ratio is sqrt3, between sqrt2 and 2, and between 1 and sqrt3 only to first order (A9 iii). The reverse direction for these is first order, not exact.
+   - A symmetric lattice at distance nu: its point group lies among the self-maps of price at most 2 nu, and with a gap in the prices above epsilon + 2 nu and epsilon at least 2 nu, the near-symmetries equal its point group (A10 v).
+   - The candidates lie between two cosets of the reference's cheap self-maps, and equal one coset when the prices have a gap (A10 ii to iv).
+   - Open: every operator on the list comes from one exact lattice inside the ball only under the gap condition. Two cheap twofolds can each have their own nearby lattice with no single lattice in the band carrying both. State it as a condition, or prove a bound.
 6. Figure 2, concept figure, both panels. Author's description, 2027-01-01; not to be made until the subclaims it serves are fixed.
    - Panel a, in two dimensions (why widening is needed):
      - take a 2D lattice and one cell; apply every possible operator and plot every conorm vector it produces, filling the conorm plane;

@@ -148,3 +148,7 @@ Author: formalise the widening-the-reference step (Lemma A7 of the earlier draft
 ## Lean postponed, 2027-01-01
 
 Author postponed the Lean check and asked for it as a to-do. A To do section now collects the open items. Author confirmed the groupoid is a vehicle, not a main result.
+
+## Cosets as explanation, 2027-01-01
+
+Author asked whether the twofold's delta is tied to the ball radius in the earlier draft. It is, exactly for twofolds (A9 i, ii): price = 2 x distance to the fixed metrics = 2 sqrt2 artanh(sin delta). Higher orders only to first order (A9 iii). A10 gives the coset sandwich and equality under a price gap. Recorded as Methods step 5a; the reverse direction in general stays open.
