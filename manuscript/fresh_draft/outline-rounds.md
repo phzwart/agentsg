@@ -56,3 +56,7 @@ Author: the paper must hammer home that reindexing schemes based on Le Page latt
 ## Why a low miss rate matters, 2027-01-01
 
 Author: the Le Page-based pipeline misses few cases, but they sit in a small subset, and perturbative series (ligands, pH titrations) push crystals into it, through large lattice changes or phase transitions. Proposed S9 to show this on real series; added to the issue paragraph of the introduction.
+
+## Correction to S9, 2027-01-01
+
+Author: the claim is not that perturbations drive crystals into pseudo-symmetry. It is that, for a form already near pseudo-symmetry, the perturbations lock the series in, so the 1-2% marginal failure rate becomes close to 100% conditional on that form. S9 rewritten as marginal against conditional rate; the author has data for the test.

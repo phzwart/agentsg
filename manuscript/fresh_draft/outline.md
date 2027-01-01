@@ -36,13 +36,13 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - Status: open
 - From the sandbox (exploratory, already seen): about one same-form PDB pair in thirteen left a priced alternative open at 7.4%; 21% of PDB entries had a higher lattice within Le Page's 3 degrees; mP cells near hP were almost always undecidable from the cell. These say what the cell cannot decide, not how often data were misindexed.
 
-### S9 (PROPOSED): Perturbative series drive crystals into the cases where indexing is ambiguous.
-- Statement: under a perturbation (ligand soaks, pH titration and similar), the cells of one crystal form move far enough to approach or cross a right angle or a pseudo-symmetry, or pass through a phase transition, more often than unperturbed repeats of the same form.
-- Test: on real perturbative series, the share of series with at least one member whose indexing the geometry leaves open within the tolerance, against repeats of the same form without a perturbation; and the Le Page-based search run on each series, counting members it misses or places in a different lattice.
-- Would sink it: perturbed series reach the ambiguous cases no more often than unperturbed repeats.
-- Data used: new. Series to be chosen; sandbox resources that are already used (the PDB crystal-form clusters) cannot serve as the test.
+### S9 (PROPOSED): The failure rate of current reindexing is low on average and high for the crystal forms that sit near pseudo-symmetry, and a perturbative series keeps such a form there.
+- Statement (author, 2027-01-01): the marginal failure rate of Le Page-based reindexing is a percent or two, but the failures concentrate in the crystal forms that are near pseudo-symmetry. Conditional on such a form, the failure can become systematic, approaching 100% of a series, because the perturbations studied (ligands, pH titrations and similar) keep the series locked in that region. The claim is about the conditional rate; it does not claim that perturbations drive ordinary forms into pseudo-symmetry.
+- Test: on real perturbative series, the failure rate of the Le Page-based search per series, split by whether the crystal form sits near pseudo-symmetry (decided beforehand from the reference cell, by its price to the nearest higher symmetry). Report the marginal rate and the conditional rate side by side; the complete list is run on the same series.
+- Would sink it: the conditional rate is close to the marginal rate, so the failures scatter across forms instead of concentrating in the pseudo-symmetric ones.
+- Data used: new. The author has data for this (2027-01-01); source to be named.
 - Status: open
-- Note: series members are correlated, so the exposure of a series is measured directly rather than derived from a per-crystal rate.
+- From the sandbox (exploratory): the pipeline's misses already concentrated by case family, 1 of 780 on the general benchmark against 10 of 120 in the stress cases.
 
 ### S1: For an exact lattice, every operator between two reduced cells lies in one fixed set of 6,096 matrices.
 - Test: the proof, and the simulated pairs without error.
@@ -108,7 +108,7 @@ Flow (author, 2027-01-01): state the problem, explain the issue, then preview ho
   - the search lists symmetries of one idealised lattice behind a 3-degree gate; two measurements of one crystal can idealise to different lattices, and then the operator between them is missing (sandbox: a needle case);
   - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, so the gate admits alternatives the data cannot support and says nothing about their cost;
   - the gate is an angle, a unit foreign to the metric error of the data.
-- Why a low miss rate is still a problem (author, 2027-01-01): the misses sit in a small subset of crystals, near right angles and pseudo-symmetry. Perturbative series (ligands, pH titrations and similar) push a crystal's lattice through large changes or a phase transition, which drives members of a series into that subset. A series is then more exposed than a single crystal, and one wrong member breaks the comparison. Shown in Results (S9).
+- Why a low miss rate is still a problem (author, 2027-01-01): the misses are rare on average and concentrated in the crystal forms near pseudo-symmetry. For such a form, a perturbative series (ligands, pH titrations and similar) stays in that region, so the failure repeats across the series: a failure rate of a percent or two overall becomes close to certain, conditional on being in the wrong system. Shown in Results (S9).
 - What is needed: the complete list of indexings the geometry allows, so that the intensities can decide among them and nothing is left to chance.
 - Prior work on the geometry, cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Oishi-Tomiyasu (2012) for error-stable Bravais determination; Flack (1987) for the coset.
 
