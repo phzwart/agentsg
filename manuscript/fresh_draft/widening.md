@@ -11,6 +11,8 @@ Methods, definitions. Follows the exact-cell section (groupoid.md). Definitions 
 
 ## 2. Two measures of mismatch
 
+- The picture (author, 2027-01-01): a ball in real space, carried through the change of cell, becomes an ellipsoid. Its squared axes are the eigenvalues of one metric whitened by the other. Both measures below are read off that ellipsoid.
+
 - Strain: how far a metric must move, measured relative to the metric itself, so that it is the same in every basis and for every common scale of the cell.
   - A strain of eta changes the dot product of any two lattice vectors by at most eta times their lengths (Proposition A4 of the earlier draft).
   - It equals twice the Green-Lagrange strain between the two cells (cite Schlenker et al., 1978).

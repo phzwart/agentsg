@@ -156,3 +156,7 @@ Author asked whether the twofold's delta is tied to the ball radius in the earli
 ## Stepping outside the band, 2027-01-01
 
 Author: twofolds generate the holohedry; step outside the band to the lattice carrying both cheap twofolds, take its groupoid and cosets, filter by price. Checked the earlier draft for the factor of two: A10 v (2 nu), A10 i and iii (2 epsilon window), A9 i (twofold = 2 x distance). The step-outside construction exists as Theorem S4.5 at 4 tau in the L-infinity conorm band, zeros only. A strain-norm bound for the lattice carrying both twofolds is open.
+
+## How cells are compared, 2027-01-01
+
+Author: the comparison of two cells goes first in Methods, as a physical picture: a real-space ball becomes an ellipsoid; the price is the root sum of squared log axis changes (sum of squares chosen over the largest axis change; volume alone rejected). The metric snap replaces the conorm snap on the to-do; the author sees it as essential. Whether one measure can replace two is to be checked against the proofs.
