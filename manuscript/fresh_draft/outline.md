@@ -8,6 +8,7 @@ Official model or analysis version: to be named before the first formal test (th
 ## Main claim
 For two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete.
 (Prices added with the author's go-ahead, 2027-01-01)
+PROPOSED rewording from the author's statement (2027-01-01), pending his choice: From a single reference cell, a list of reindexing operators computed once in advance finds every cell within a stated price, and the list is guaranteed complete.
 
 - Would sink the paper: one pair of cells whose true operator lies within the tolerance but is missing from the list.
 - Data set aside (neither set exists yet, so the sandbox has not touched them):

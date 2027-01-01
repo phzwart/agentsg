@@ -96,3 +96,7 @@ Author: cite the existing tools as dedicated heuristics that work in practice, w
 ## Aim of the paper, 2027-01-01
 
 Author: the paper shows a route with guarantees. The list of reindexing operators for a reference cell is precomputed once; it serves to check heuristic answers, or it is used directly as the complete, more expensive route.
+
+## The claim from the reference side, 2027-01-01
+
+Author: the capability is a guaranteed list of operators, built from a single reference cell, that finds all cells within a price band; once the reference is fixed, everything within it can be enumerated. Proposed as a rewording of the main claim; this is what S3 (widening the reference alone) supplies.
