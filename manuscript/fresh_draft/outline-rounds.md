@@ -36,3 +36,7 @@ Author's answer, summarised: structural biology is moving from single crystals t
 ## The problem has to be shown, 2027-01-01
 
 Author: the opener shows why; the paper must also show that this really is a problem. Proposed S8 (ambiguous indexing is common in real series), tested on PDB entries released after the snapshot, which also gives unused data for S4. The sandbox PDB numbers stay exploratory.
+
+## Figure 1, 2027-01-01
+
+Author: Figure 1 decides whether the paper is read; it must show reindexing trouble in serial crystallography, on a monoclinic case with beta close to 90 degrees. The earlier example was synthetic (beta = 91.2 degrees); data source for Figure 1 open.

@@ -116,8 +116,14 @@ For two measured cells of the same lattice, every reindexing operator within a s
 
 ### Ambiguous indexing is common in real crystal series
 - Supports: S8
-- Exhibit: planned: share of pairs and cells with open indexings, by Bravais type
-- Placement: first, because it shows the problem (PROPOSED)
+- Exhibit: Figure 1 (author, 2027-01-01): reindexing trouble in serial crystallography, built on a monoclinic crystal with beta close to 90 degrees. PROPOSED panels:
+  - a: per-frame cells of one crystal form; near the right angle the reduced cell of each frame lands on one side or the other (c against a+c), so frames of one lattice come out in different cells.
+  - b: the operators between those frames: not symmetries of the lattice, and absent from a symmetry-based list.
+  - c: the complete priced list for the same frames, with every frame placed in the common frame or flagged for the intensities.
+  Alternative considered: share of pairs with open indexings by Bravais type (kept for a later figure or table).
+  Data: OPEN, a real serial stream of a monoclinic crystal with beta near 90 (untouched, also fresh data for S8) or simulated frames from such a cell.
+  Sandbox precedent: the applications paper used synthetic frames only (a monoclinic series a=120, b=189.1 A, beta=91.2 degrees; 200 perturbed frames straddling a reduction flip). Its real serial stream (CXIDB 83) is hexagonal P6_3, with no right-angle case.
+- Placement: first, because it shows the problem
 
 (Order by importance for the rest. Headings state the finding each subclaim would establish; all pending their tests.)
 
