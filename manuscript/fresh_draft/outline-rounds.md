@@ -44,3 +44,7 @@ Author: Figure 1 decides whether the paper is read; it must show reindexing trou
 ## Correction, 2027-01-01
 
 The beta-near-90 cell (PSII, 2WSC: 120.7, 189.1, 129.4 A, beta 91.2 degrees) comes from a real case the author received from Aaron Brewster; the coach had called it synthetic. The frames built on it so far are simulated. TODO added: talk to Aaron Brewster about the real data behind Figure 1.
+
+## Introduction flow, 2027-01-01
+
+Author: the introduction states the problem, explains the issue, then previews the approach. Laid out as three paragraphs: need, issue, preview. The issue lands on one point: one answer can be wrong near pseudo-symmetry, and a complete list lets the intensities decide.

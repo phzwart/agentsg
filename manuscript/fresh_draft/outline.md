@@ -84,27 +84,27 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - From the sandbox: the lattice-symmetry pipeline missed 19 of 1,560 cases, all near pseudo-symmetry or right angles (a needle that idealises at 3 degrees to different lattices; stress cases; cases near two or three right angles). The Niggli window and the cctbx similarity search missed none. In 38 of 780 cases a pseudo-symmetry was cheaper than the true operator, so the cheapest candidate was wrong.
 
 ## Introduction
-(Drafted by the coach from the gate decisions and the draft in manuscript/selling_reduction. Everything here is PROPOSED until the author confirms it.)
-- Opening sentence (from the author's words, 2027-01-01; PROPOSED wording): Structural biology is moving from single crystals to series of crystals: many structures of one protein, measured under different conditions and compared with each other.
-- The problem, stated with citations: geometric ambiguity in indexing is known (indexing ambiguity in serial data; Niggli-cell instability near right angles; pseudo-merohedry). How common it is in real series is shown in Results (S8).
-- Aim: index every crystal of a series in one common framework, with a complete list of the options the geometry allows.
-- Why it matters (author, 2027-01-01):
-  - The object of study becomes a system or ensemble of crystals, so the indexing between crystals has to be consistent.
-  - Serial crystallography is the first practical step of this kind, and it is in use now.
-  - Where the geometry leaves more than one indexing open, the intensities decide. That only works if the list of options is complete, so nothing is left to chance.
-  - Near pseudo-symmetry and right angles a wrong indexing can fit the cell better than the true one (38 of 780 sandbox cases).
-- Prior work, cited to the original papers:
-  - obtuse superbases and Selling reduction: Selling (1874); Delaunay (1933); Conway & Sloane (1992)
-  - the complete list of obtuse superbases per Voronoi type: Kurlin (2022)
-  - reduced cells and their instability: Niggli (1928); Krivý & Gruber (1976); Andrews et al. (1980)
-  - boundary transformations between reduced presentations: Andrews & Bernstein (2014); Andrews et al. (2019)
-  - lattice symmetry by twofold search: Le Page (1982); Sauter et al. (2004)
-  - unit-cell similarity search: Grosse-Kunstleve et al. (2002)
-  - error-stable Bravais-lattice determination: Oishi-Tomiyasu (2012)
-  - operators between settings as a coset of the symmetry group: Flack (1987)
-  - GAP: the original papers for serial crystallography and for its indexing ambiguity; candidates to check: Chapman et al. (2011), Brehm & Diederichs (2014)
-- What the reader should look for: the complete, priced list of indexings near pseudo-symmetry and right angles, handed to the intensities.
-- Expected conclusion: reindexing becomes an enumeration with a guarantee; choosing among the listed indexings is left to the intensities.
+Flow (author, 2027-01-01): state the problem, explain the issue, then preview how it is solved. Every paragraph opens on a need or an opportunity. Points below are PROPOSED unless marked.
+
+### Paragraph 1: the need
+- Opening sentence (author's words; wording agreed): Structural biology is moving from single crystals to series of crystals: many structures of one protein, measured under different conditions and compared with each other.
+- The object of study becomes a system or ensemble of crystals, and comparing them needs every crystal indexed in one common framework.
+- Serial crystallography is the first practical step of this kind, and it is in use now. Cite: GAP, original papers to check (candidate: Chapman et al., 2011).
+
+### Paragraph 2: the issue
+- Opens on the opportunity: the geometry of a lattice fixes every indexing a cell allows, so the options can in principle be listed in full.
+- Near a right angle or a pseudo-symmetry one lattice allows several reduced cells, and frames of one crystal land in different ones (Figure 1, the photosystem II case). Cite: Niggli-cell instability, Andrews et al. (1980); indexing ambiguity in serial data, candidate Brehm & Diederichs (2014).
+- Current practice returns one answer from a search or a fixed list (Le Page, 1982; Grosse-Kunstleve et al., 2002; Sauter et al., 2004). Near pseudo-symmetry a wrong indexing can fit the cell better than the true one, so one answer can be wrong and the alternatives go unreported.
+- What is needed: the complete list of indexings the geometry allows, so that the intensities can decide among them and nothing is left to chance.
+- Prior work on the geometry, cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Oishi-Tomiyasu (2012) for error-stable Bravais determination; Flack (1987) for the coset.
+
+### Paragraph 3: the preview
+- The reduced cells of a lattice and the operators between them form a finite object, the Selling closure (the name is ours).
+- Widening the closure of a reference to a tolerance fixed beforehand lists every reindexing operator within it, each with a price, and the list is guaranteed complete.
+- The price measures each alternative, so the intensities receive a short, complete list.
+- A fixed set of matrices is a complete shortcut up to a limit computed for each cell; this explains why current shortcuts work and where they stop.
+- What the reader should look for: the complete, priced list near pseudo-symmetry and right angles.
+- No numbers from the Results appear here.
 
 ## Theory (PROPOSED section; the journal may prefer it inside Methods)
 - The Selling closure of a lattice: its reduced cells and the operators between them. One short passage on the groupoid, as the route.
