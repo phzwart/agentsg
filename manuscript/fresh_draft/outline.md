@@ -29,6 +29,13 @@ For two measured cells of the same lattice, every reindexing operator within a s
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
 ## Subclaims
+### S8 (PROPOSED): In real crystal series, cells whose indexing the geometry leaves open are common.
+- Test: on crystals the sandbox has not used, the share of same-form pairs with more than one indexing within the tolerance, and the share of cells near a right angle or a higher symmetry.
+- Would sink it: such cells are rare. The share that counts as "rare" is to be set before the test.
+- Data used: new (proposed: PDB entries released after the snapshot; the same set can serve S4)
+- Status: open
+- From the sandbox (exploratory, already seen): about one same-form PDB pair in thirteen left a priced alternative open at 7.4%; 21% of PDB entries had a higher lattice within Le Page's 3 degrees; mP cells near hP were almost always undecidable from the cell. These say what the cell cannot decide, not how often data were misindexed.
+
 ### S1: For an exact lattice, every operator between two reduced cells lies in one fixed set of 6,096 matrices.
 - Test: the proof, and the simulated pairs without error.
 - Would sink it: an operator between two reduced cells of one lattice that is outside the set.
@@ -79,6 +86,7 @@ For two measured cells of the same lattice, every reindexing operator within a s
 ## Introduction
 (Drafted by the coach from the gate decisions and the draft in manuscript/selling_reduction. Everything here is PROPOSED until the author confirms it.)
 - Opening sentence (from the author's words, 2027-01-01; PROPOSED wording): Structural biology is moving from single crystals to series of crystals: many structures of one protein, measured under different conditions and compared with each other.
+- The problem, stated with citations: geometric ambiguity in indexing is known (indexing ambiguity in serial data; Niggli-cell instability near right angles; pseudo-merohedry). How common it is in real series is shown in Results (S8).
 - Aim: index every crystal of a series in one common framework, with a complete list of the options the geometry allows.
 - Why it matters (author, 2027-01-01):
   - The object of study becomes a system or ensemble of crystals, so the indexing between crystals has to be consistent.
@@ -105,7 +113,13 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - Proofs in the appendix and supporting information.
 
 ## Results and discussion
-(Order by importance. Headings state the finding each subclaim would establish; all pending their tests.)
+
+### Ambiguous indexing is common in real crystal series
+- Supports: S8
+- Exhibit: planned: share of pairs and cells with open indexings, by Bravais type
+- Placement: first, because it shows the problem (PROPOSED)
+
+(Order by importance for the rest. Headings state the finding each subclaim would establish; all pending their tests.)
 
 ### Widening the reference lists every reindexing operator within the tolerance
 - Supports: S2, S3

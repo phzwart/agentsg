@@ -32,3 +32,7 @@ The author declared the sandbox done and asked for the outline. The coach filled
 ## Introduction: why the work matters, 2027-01-01
 
 Author's answer, summarised: structural biology is moving from single crystals to series of crystals of one protein under different conditions; serial crystallography is the first practical step; comparison needs consistent indexing in a common framework; the listed options must be complete so that the intensities can settle any geometric ambiguity and nothing is left to chance. Recorded in the Introduction; the opening sentence is a proposed wording of it.
+
+## The problem has to be shown, 2027-01-01
+
+Author: the opener shows why; the paper must also show that this really is a problem. Proposed S8 (ambiguous indexing is common in real series), tested on PDB entries released after the snapshot, which also gives unused data for S4. The sandbox PDB numbers stay exploratory.
