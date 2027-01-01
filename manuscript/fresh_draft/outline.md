@@ -142,9 +142,39 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 - Proofs in the appendix and supporting information.
 
 ## Results and discussion
-(PROPOSED order, 2027-01-01, following the aim: a list computed once from a reference cell, used to check a heuristic or to replace it. Headings state the finding each subclaim would establish; all pending. Order open: problem first, or guarantee first.)
+(Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
 
-### R1. In the PDB, the cell leaves the indexing open for a minority of crystal forms, and for those forms a single answer fails systematically
+Claim-to-result map
+| Part of the main claim | Subclaims | Results |
+| --- | --- | --- |
+| every operator within the band is listed, from one reference cell | S2, S3 | R1 |
+| each with its price | S6 | R2 |
+| the band is meaningful, and the list stays short | S4 | R3 |
+| the list checks or replaces heuristics in use | S7 | R4 |
+| a cheap route with a computed limit | S1, S5 | R5 |
+| the problem is real in the archive | S8, S9 | R6 |
+
+### R1. From one reference cell, a list computed once finds every cell within the price band
+- Supports: S2, S3
+- Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
+
+### R2. Near pseudo-symmetry and right angles, every alternative indexing is listed with its price
+- Supports: S6
+- Exhibit: planned: price list for pseudo-symmetric references; price against the distance to the nearby symmetric lattice
+
+### R3. At a band set by the spread between crystals of one form, the list stays short
+- Supports: S4
+- Exhibit: planned: number of distinct indexings against the band
+
+### R4. The list checks the heuristics in use: it confirms them in ordinary cases and catches what they miss near boundaries
+- Supports: S7 (primary target: reindexing built on Le Page's search; the Niggli window and the cctbx similarity search reported alongside)
+- Exhibit: planned: agreement and misses by method and case family
+
+### R5. A fixed set of 6,096 matrices is a cheap, complete route up to a limit computed for each cell
+- Supports: S1, S5
+- Exhibit: planned: the computed limit for typical, needle and plate cells; the thin plate where the fixed set misses
+
+### R6. In the PDB, the cell leaves the indexing open for a minority of crystal forms, and for those forms a single answer fails systematically
 - Supports: S8, S9 (census of the crystal-form clusters)
 - Exhibit: Figure 1 (author, 2027-01-01): reindexing trouble in serial crystallography, built on a monoclinic crystal with beta close to 90 degrees. PROPOSED panels:
   - a: per-frame cells of one crystal form; near the right angle the reduced cell of each frame lands on one side or the other (c against a+c), so frames of one lattice come out in different cells.
@@ -161,26 +191,6 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
   How it was resolved (author, 2027-01-01): bespoke code with a heuristic developed for the case; no formal guarantee. The software is called NearCell (Aaron Brewster). No publication for it turned up in a first search; to be cited as software if it is public, or as a personal communication with his permission.
   TODO: talk to Aaron Brewster about this case: what happened in the real data, whether the heuristic is published (to cite it) or may be described as a personal communication, whether the per-frame cells (or indexing results) can be shared for Figure 1, and how they may be credited.
 - Exhibit: planned: share of forms at risk and realized, by Bravais type; failure of the Le Page-based search in each group against its overall rate
-
-### R2. From one reference cell, a list computed once finds every cell within the price band
-- Supports: S2, S3
-- Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
-
-### R3. Near pseudo-symmetry and right angles, every alternative indexing is listed with its price
-- Supports: S6
-- Exhibit: planned: price list for pseudo-symmetric references; price against the distance to the nearby symmetric lattice
-
-### R4. At a band set by the spread between crystals of one form, the list stays short
-- Supports: S4
-- Exhibit: planned: number of distinct indexings against the band
-
-### R5. The list checks the heuristics in use: it confirms them in ordinary cases and catches what they miss near boundaries
-- Supports: S7 (primary target: reindexing built on Le Page's search; the Niggli window and the cctbx similarity search reported alongside)
-- Exhibit: planned: agreement and misses by method and case family
-
-### R6. A fixed set of 6,096 matrices is a cheap, complete route up to a limit computed for each cell
-- Supports: S1, S5
-- Exhibit: planned: the computed limit for typical, needle and plate cells; the thin plate where the fixed set misses
 
 ## Conclusions
 - Reindexing by enumeration with a guarantee; selection among indexings left to the intensities.

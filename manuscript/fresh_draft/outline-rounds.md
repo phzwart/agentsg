@@ -104,3 +104,7 @@ Author: the capability is a guaranteed list of operators, built from a single re
 ## Results structure proposed, 2027-01-01
 
 Author moved on to the results. Proposed six sections following the aim: R1 the problem in the PDB (S8, S9, Figure 1); R2 the guarantee from one reference (S2, S3); R3 the price list (S6); R4 the band (S4); R5 checking the heuristics (S7); R6 the cheap route (S1, S5). The reference-side rewording of the main claim still awaits the author.
+
+## Results order, 2027-01-01
+
+Author agreed: guarantee first, the PDB census last. Results renumbered R1 to R6, with a claim-to-result map; every subclaim S1 to S9 maps to one result section.
