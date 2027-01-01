@@ -190,6 +190,15 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
    - The largest single axis change (the spectral norm) is the alternative reading, a limit on every radius of the ball; the sum of squares was chosen.
    - Possible simplification, to check against the proofs: one measure instead of two. The earlier draft admits cells by strain and prices by geodesic distance; both are this ellipsoid on different scales, and Lemma A7(i) converts between them.
 1. The closure as a groupoid, exact cells only: groupoid.md. Operators cited to Kurlin (2022) and Andrews & Bernstein.
+   - Definitions agreed on the call (author, 2027-01-01), for an exact lattice with a reference basis and its exact symmetry operators:
+     - Reference basis: the Niggli cell (unique, primitive, standard; centring handled by one fixed matrix to the conventional cell, for labels only). Without loss of generality, as a matter of principle.
+     - Nodes: run the Selling reduction on the Niggli cell; the nodes are the integer matrices M (determinant ±1) that take the reference basis to a Selling-reduced, labelled basis. Their set is the Selling closure. One node is one labelled reduced basis of that one lattice.
+     - Arrows: from node M to node M', the change of basis between them.
+     - Symmetry: the reference symmetry operators act on the nodes and sort them into families of identical shape; the loops at a node are those operators written in that cell. Grouping the nodes by the crystal's assigned symmetry instead gives the distinct indexings. The assigned symmetry is an input (a P1 crystal on a cubic lattice has 24 indexings).
+     - The identity need not be a node (author: nothing in the proof or the structure needs it). For the record: a type 2 Niggli cell is already Selling-reduced; a type 1 cell never is, and no sign flip makes it so.
+     - Reduction steps cited to Selling (1874), ties at zero conorms to Delone; Andrews & Bernstein only for the explicit matrices. To check against the originals.
+     - Centred settings: all work is primitive; C versus I is a change of basis of the same lattice. A change of volume is outside scope.
+     - Caveat for measured cells, one sentence in the text: the Niggli cell itself can flip near a boundary, so a Niggli reference does not remove the need to widen.
 2. Why the exact closure fails for measured cells: a valid operator carries a slightly perturbed cell across a reduction boundary, and strict reduction folds it back, so the operator never appears (widening.md, Section 1).
 3. Price and band (widening.md, Sections 2 and 3).
 4. The widened closure: the boundary of the accepted region moves outward by the band, measured as strain on the metric (widening.md, Sections 4 and 5).

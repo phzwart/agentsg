@@ -208,3 +208,7 @@ Author: "I think this is all good. Commit this." C1 to C6, the factor-of-two res
 ## Shortcut to the appendix, 2027-01-01
 
 Author: the fixed-list shortcut (old S5, with S1's 6,096 set) goes to the appendix. Removed from Results; the census is now R6.
+
+## C1 definitions, 2027-01-01
+
+Author: reference basis is the Niggli cell; nodes are the matrices that the Selling reduction of the Niggli cell yields (the Selling closure); one node is one labelled reduced basis of one lattice. The identity need not be a node. Checked: type 2 Niggli cells are already Selling-reduced; type 1 never, and no sign flip fixes that (the voice assistant's flip was wrong and is dropped).
