@@ -204,3 +204,7 @@ Old S1 to Methods (author: multiplication table). Old S5 flagged as a Methods or
 ## Sorted claims agreed, 2027-01-01
 
 Author: "I think this is all good. Commit this." C1 to C6, the factor-of-two resolution and the map are agreed. Still open: old S5 to Methods or SI.
+
+## Shortcut to the appendix, 2027-01-01
+
+Author: the fixed-list shortcut (old S5, with S1's 6,096 set) goes to the appendix. Removed from Results; the census is now R6.

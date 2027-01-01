@@ -56,7 +56,7 @@ C5. Heuristics in use miss the arrows between reduced cells, near boundaries (ol
 
 C6. The archive: such forms are common enough to matter, and for them failure is close to certain (old S8, S9, census).
 
-Supporting, not a headline: old S5, the fixed-list shortcut up to a limit computed per cell. Candidate for Methods or SI (author to decide).
+Supporting, not a headline: old S5, the fixed-list shortcut up to a limit computed per cell. Goes to the appendix (author, 2027-01-01).
 
 Author's earlier step 4, kept for the record: "the higher symmetry to snap to is the one within twice the band". C3 keeps his factor of two, placed on the loop prices, and moves the snap to where a gap makes it unique.
 
@@ -235,8 +235,8 @@ Claim-to-result map (sorted and agreed 2027-01-01)
 | C3 the list is one coset of A's loops priced within twice the band; with a gap, an exact coset of the snapped symmetry | S6 | R3 |
 | C4 a realistic band keeps the list short | S4 | R4 |
 | C5 heuristics in use miss the arrows between cells | S7 | R5 |
-| supporting: the fixed-list shortcut | S5 | R6 (Methods or SI candidate) |
-| C6 the problem is real in the archive | S8, S9 | R7 |
+| supporting: the fixed-list shortcut | S5 (S1) | Appendix |
+| C6 the problem is real in the archive | S8, S9 | R6 |
 
 ### R1. Even for exact cells, reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid; arrows between different reduced cells lie in neither cell's point group
 - Placement (author, 2027-01-01, tentative: "perhaps it should"): first in Results, since the complete list rests on it.
@@ -261,11 +261,7 @@ Claim-to-result map (sorted and agreed 2027-01-01)
 - Supports: S7 (primary target: reindexing built on Le Page's search; the Niggli window and the cctbx similarity search reported alongside)
 - Exhibit: planned: agreement and misses by method and case family
 
-### R6. A fixed set of 6,096 matrices is a cheap, complete route up to a limit computed for each cell
-- Supports: S1, S5
-- Exhibit: planned: the computed limit for typical, needle and plate cells; the thin plate where the fixed set misses
-
-### R7. In the PDB, the cell leaves the indexing open for a minority of crystal forms, and for those forms a single answer fails systematically
+### R6. In the PDB, the cell leaves the indexing open for a minority of crystal forms, and for those forms a single answer fails systematically
 - Supports: S8, S9 (census of the crystal-form clusters)
 - Exhibit: Figure 1 (author, 2027-01-01): reindexing trouble in serial crystallography, built on a monoclinic crystal with beta close to 90 degrees. PROPOSED panels:
   - a: per-frame cells of one crystal form; near the right angle the reduced cell of each frame lands on one side or the other (c against a+c), so frames of one lattice come out in different cells.
@@ -287,6 +283,11 @@ Claim-to-result map (sorted and agreed 2027-01-01)
 - Reindexing by enumeration with a guarantee; selection among indexings left to the intensities.
 - The tolerance is a physical input, set beforehand.
 - The theory explains why current shortcuts work and where they stop.
+
+## Appendix
+- The fixed-list shortcut (author, 2027-01-01: moved here from Results): a fixed set of 6,096 matrices is a cheap, complete route up to a limit computed for each cell.
+  - Supports: S1, S5
+  - Exhibit: planned: the computed limit for typical, needle and plate cells; the thin plate where the fixed set misses
 
 ## Supporting information
 - Full proofs; the Lean development and its trusted base
