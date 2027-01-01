@@ -15,7 +15,7 @@ For two measured cells of the same lattice, every reindexing operator within a s
   - Real crystals the sandbox has not used, for S4. Source to be chosen.
 - Carried over from the sandbox:
   - Decisions
-    - The groupoid is the route to the claim: one short passage in theory, absent from the title, abstract and claim.
+    - The groupoid is the route to the claim: one short passage in theory, absent from the title, abstract and claim. Superseded (author, 2027-01-01): the groupoid is now a subclaim (S10); whether it enters the title or abstract is open.
     - The 1,560 constructed cases in the draft belong to development and do not count as the formal test.
     - The PDB numbers already in the draft are illustration only.
     - Scope: primitive cells related by a unimodular operator; strain below 25%; extremely thin cells at large tolerances are refused.
@@ -29,6 +29,14 @@ For two measured cells of the same lattice, every reindexing operator within a s
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
 ## Subclaims
+### S10 (PROPOSED, author 2027-01-01): Even for exact cells, reindexing operators live on a groupoid, not in a group.
+- Statement: the operators between reduced cells of one lattice are arrows between objects (reduced cells). Loops at one cell are its point group; arrows between different reduced cells lie in neither cell's point group. The coset picture of indexing ambiguity (cosets of the crystal point group inside the lattice group; Gildea & Winter 2018, cited for the framing of accidental ambiguity with beta near 90 degrees) is the one-object case. The groupoid expands it (author's word: an expansion, not a complement): the arrows a Le Page-style search never produces become candidates.
+- Test: the proof, and on exact simulated lattices, the count of operators between distinct reduced cells that lie outside the reference's point group.
+- Would sink it: every exact lattice has a single reduced cell up to relabelling, so every operator is a loop. The monoclinic ring example (groupoid.md) already argues against this.
+- Data used: new, simulated (exact cells)
+- Status: open
+- Prior art to read in full first: Gildea & Winter (2018); the cosym implementation it describes.
+
 ### S8 (PROPOSED): In real crystal series, cells whose indexing the geometry leaves open are common.
 - Test: on crystals the sandbox has not used, the share of same-form pairs with more than one indexing within the tolerance, and the share of cells near a right angle or a higher symmetry.
 - Would sink it: such cells are rare. The share that counts as "rare" is to be set before the test.
@@ -190,6 +198,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 Claim-to-result map
 | Part of the main claim | Subclaims | Results |
 | --- | --- | --- |
+| reindexing operators live on a groupoid, expanding the coset picture | S10 | PROPOSED: R1, before the guarantee |
 | every operator within the band is listed, and the list is complete | S2, S3 | R1 |
 | each with its price | S6 | R2 |
 | the band is meaningful, and the list stays short | S4 | R3 |

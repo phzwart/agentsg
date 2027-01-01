@@ -168,3 +168,7 @@ Author confirmed Methods starts with how two cells are compared. Added: the Cart
 ## Prior art, 2027-01-01
 
 Author suspected the metric snap and ball picture are published. Quick lookup: Larsen et al. 2020 (minimum-strain symmetrization of Bravais lattices) is close prior art for the metric snap; Gildea & Winter 2018 frame indexing ambiguity as cosets, including beta near 90 degrees. No prior use found of the affine-invariant distance for cells, or of a complete, priced enumeration of reindexing operators. Recorded in To do.
+
+## Groupoid promoted, 2027-01-01
+
+Author: the paper shows that reindexing operators, even on idealized cells, live on the groupoid and not in the group. Gildea & Winter's coset picture is the one-object case; the groupoid is an expansion of it, not a complement. Author agreed to promote this to a subclaim: S10 added (PROPOSED). The earlier decision that the groupoid is only a vehicle is superseded. Open: where it sits in Results, and whether it enters the title or abstract.
