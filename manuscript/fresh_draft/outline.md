@@ -171,6 +171,15 @@ Claim-to-result map
 - Supports: S2, S3
 - Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
 
+- Exhibit: planned figure on why widening is needed (author's description, 2027-01-01; not to be made until the subclaim is fixed):
+  - Panel a, one panel, in two dimensions:
+    - Take a 2D lattice and one cell. Apply every operator that is possible and plot every conorm vector it produces, filling the 2D conorm plane.
+    - Shade, or outline with a dotted line, the region the Selling closure provides: the conorms that strict reduction accepts.
+    - Take a related cell of the same lattice that is known to give problems (near a right angle), and do the same.
+    - Show that related conorms lie just across the boundary: the nearest neighbour of a conorm from one cell, among the conorms of the related cell, falls outside the strict closure.
+    - Show that widening enlarges the accepted region so that these pairs come back inside.
+  - Panel b: undecided. Options: a picture of the groupoid, or a table of the groupoid structure with and without widening.
+  - Note for drafting: a 2D superbase has three vectors and three conorms, so the conorm plane can be drawn on a triangle.
 ### R2. Near pseudo-symmetry and right angles, every alternative indexing is listed with its price
 - Supports: S6
 - Exhibit: planned: price list for pseudo-symmetric references; price against the distance to the nearby symmetric lattice

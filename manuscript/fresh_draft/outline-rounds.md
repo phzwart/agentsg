@@ -128,3 +128,7 @@ Author asked for a definitions-and-flow section on the groupoid, for exact cells
 ## Exact case cited, widening drafted, 2027-01-01
 
 Author: for exact cells the operators come from Kurlin and Andrews-Bernstein, cited; that keeps the exact case short. Widening drafted next as definitions and flow (widening.md).
+
+## Widening figure described, 2027-01-01
+
+Author described a figure to make widening intuitive: panel a in 2D, all conorms from all operators for one cell and for a related problem cell, the strict closure region shaded, related conorms falling just outside, widening bringing them in. Panel b undecided. Recorded as a descriptor under R1; nothing drawn.
