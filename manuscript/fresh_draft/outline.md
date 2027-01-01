@@ -15,7 +15,7 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
 - For measured cells: the cosets are carried over through the snapped lattice and kept within the band. The band plays the role of Le Page's delta, and the price converts it (for a twofold, about 5% per degree; Le Page's 3 degrees is about 14.8%). The result is a finite list, each entry with its price, guaranteed complete within the band. This guarantee is now a consequence of the claim, not its headline.
 - Would sink the paper: (i) an operator between reduced cells of an exact lattice that is not a member of a coset of the crystal's groupoid in the lattice's groupoid; (ii) for measured cells, one pair whose true operator lies within the band but is missing from the list.
 - Earlier main claim (superseded 2027-01-01): "For two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete."
-- Open: subclaims S1 to S10 and the claim-to-result map were written for the earlier claim; to be checked against the new one.
+- Open: S10 now states the coset result (done 2027-01-01). S1 to S9 and the claim-to-result map were written for the earlier claim; to be checked against the new one.
 - Data set aside (neither set exists yet, so the sandbox has not touched them):
   - Simulated cell pairs with the true operator built in, for S1, S2, S3 and S5. Generated after the claims are fixed, run once, weighted towards needles, plates and cells near higher symmetry, checked by an independent brute-force search.
   - Real crystals the sandbox has not used, for S4. Source to be chosen.
@@ -35,15 +35,15 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
 ## Subclaims
-### S10 (PROPOSED, author 2027-01-01): Even for exact cells, reindexing operators live on a groupoid, not in a group.
-- Statement: the operators between reduced cells of one lattice are arrows between objects (reduced cells). Loops at one cell are its point group; arrows between different reduced cells lie in neither cell's point group. The coset picture of indexing ambiguity (cosets of the crystal point group inside the lattice group; Gildea & Winter 2018, cited for the framing of accidental ambiguity with beta near 90 degrees) is the one-object case. The groupoid expands it (author's word: an expansion, not a complement): the arrows a Le Page-style search never produces become candidates.
-- Test: the proof, and on exact simulated lattices, the count of operators between distinct reduced cells that lie outside the reference's point group.
-- Would sink it: every exact lattice has a single reduced cell up to relabelling, so every operator is a loop. The monoclinic ring example (groupoid.md) already argues against this.
+### S10 (top subclaim, author 2027-01-01): For an exact lattice, the operators between two of its reduced cells that respect the crystal's symmetry form one coset of the crystal's groupoid in the lattice's groupoid, and the alternative indexings are these cosets.
+- Statement: the objects are the reduced cells of one lattice. The lattice's groupoid has every operator between them as arrows; the crystal's groupoid is the wide subgroupoid whose loops at each cell are the crystal's point group (cosets of a wide subgroupoid: Higgins 1971; Brown). The arrows from cell A to cell B are one arrow times the lattice point group at A; the alternative indexings from A to B are the cosets of the crystal's point group in that set. The coset picture inside one cell (Gildea & Winter 2018) is the one-object case. Arrows between different reduced cells lie in neither cell's point group, and a Le Page-style search never produces them; the groupoid expands the coset picture (author's word: an expansion, not a complement).
+- Test: the proof; on exact simulated lattices, every operator between reduced cells, found by brute force, falls in exactly one coset, and the count of cosets matches the index of the crystal's point group in the lattice's.
+- Would sink it: an operator between reduced cells of an exact lattice that is in no coset, or two cosets that overlap. Weaker form: every exact lattice has a single reduced cell up to relabelling, so the expansion adds nothing; the monoclinic ring example (groupoid.md) already argues against this.
 - Data used: new, simulated (exact cells)
 - Status: open
-- Prior art to read in full first: Gildea & Winter (2018); the cosym implementation it describes.
+- Prior art to read in full first: Gildea & Winter (2018); the cosym implementation it describes; Higgins (1971) and Brown for the coset definition.
 
-### S8 (PROPOSED): In real crystal series, cells whose indexing the geometry leaves open are common.
+### S8 (PROPOSED): In real sets of lattices, cells whose indexing the geometry leaves open are common.
 - Test: on crystals the sandbox has not used, the share of same-form pairs with more than one indexing within the tolerance, and the share of cells near a right angle or a higher symmetry.
 - Would sink it: such cells are rare. The share that counts as "rare" is to be set before the test.
 - Data used: new (proposed: PDB entries released after the snapshot; the same set can serve S4)
@@ -115,8 +115,8 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
 Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need or an opportunity. Points are PROPOSED unless marked.
 
 ### Paragraph 1: the need
-- Opening sentence (author's words; wording agreed): Structural biology is moving from single crystals to series of crystals: many structures of one protein, measured under different conditions and compared with each other.
-- The object of study becomes a system or ensemble of crystals, and comparing them needs every crystal indexed in one common framework.
+- Opening sentence (author's words; wording agreed; 'series of crystals' changed to 'sets of lattices' by the author, 2027-01-01, since a series implies an order and there is none): Structural biology is moving from single crystals to sets of lattices: many structures of one protein, measured under different conditions and compared with each other.
+- The object of study becomes a set of lattices, and comparing them needs every crystal indexed in one common framework.
 - Serial crystallography is the first practical step of this kind, and it is in use now. Cite: GAP, original papers to check (candidate: Chapman et al., 2011).
 
 ### Paragraph 2: where the geometry makes it hard
@@ -125,7 +125,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 - Geometry cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews et al. (1980) for the instability of the Niggli cell; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Flack (1987) for the coset.
 
 ### Paragraph 3: why current practice falls short
-- Opens on what practice needs: one indexing per frame, consistent across the series.
+- Opens on what practice needs: one indexing per frame, consistent across the set.
 - Reindexing built on Le Page's lattice-symmetry search (Le Page, 1982; Sauter et al., 2004) returns one answer behind an angular gate. Emphasis (author): it falls short, for three reasons, each shown in Results (S7):
   - two measurements of one crystal can idealise to different lattices, and the operator between them is then missing;
   - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, and the gate gives no cost for what it admits;
@@ -204,7 +204,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 Claim-to-result map
 | Part of the main claim | Subclaims | Results |
 | --- | --- | --- |
-| reindexing operators live on a groupoid, expanding the coset picture | S10 | R1 |
+| reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid | S10 | R1 |
 | every operator within the band is listed, and the list is complete | S2, S3 | R2 |
 | each with its price | S6 | R3 |
 | the band is meaningful, and the list stays short | S4 | R4 |
@@ -212,7 +212,7 @@ Claim-to-result map
 | a cheap route with a computed limit | S1, S5 | R6 |
 | the problem is real in the archive | S8, S9 | R7 |
 
-### R1. Even for exact cells, reindexing operators live on a groupoid: loops are the point group, and arrows between different reduced cells lie in neither cell's point group
+### R1. Even for exact cells, reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid; arrows between different reduced cells lie in neither cell's point group
 - Placement (author, 2027-01-01, tentative: "perhaps it should"): first in Results, since the complete list rests on it.
 - States the expansion of the coset picture (Gildea & Winter 2018 as the one-object case) and points back to Methods (groupoid.md).
 - Supports: S10

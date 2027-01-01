@@ -184,3 +184,7 @@ Author: the paper's message has changed. The groupoid is no longer a vehicle but
 ## Title, 2027-01-01
 
 Author: the name "Selling closure" goes away as a headline; no terms are coined. Cosets of a wide subgroupoid are standard (Higgins 1971; Brown), built for topology, not crystallography. Title agreed: "Reindexing operators are the cosets of a crystal's symmetry within the groupoid of its lattice's reduced cells."
+
+## Sets of lattices; coset result as top subclaim, 2027-01-01
+
+Author: the introduction stands. "Series" implies an order and there is none, so "series of crystals" becomes "sets of lattices" (Claude advised against "ensemble", which means ensemble refinement in crystallography). The coset result is one of the top claims: S10 rewritten to state it and moved to the top of the subclaims; R1 and the map follow.
