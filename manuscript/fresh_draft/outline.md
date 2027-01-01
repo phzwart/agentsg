@@ -244,6 +244,7 @@ Claim-to-result map
 - Choose the real crystals for the band (S4), and set the cut-off for "few" indexings before that test.
 - Check Figure 2 panel b against the written proof before drawing.
 - New title once the claims are fixed.
+- PROVISIONAL (author, 2027-01-01): a strain-norm version of the snap-and-filter theorem (S4.5 of the earlier draft): snap to the nearest lattice that carries the cheap twofolds, build its exact closure, keep the members within the band. Likely needs a condition on cell shape (needles and plates). Would add: a way to compute the list without the ball enumeration, the list read as priced cosets of a named higher-symmetry lattice (the bridge to standard reindexing), and a name for the pseudo-symmetry behind each alternative. It is not needed for the guarantee.
 
 ## Next paper
 - The applications paper: archive search and the sorted key, symmetry assignment, lattice comparison.
