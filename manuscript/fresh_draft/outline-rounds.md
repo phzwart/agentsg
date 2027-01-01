@@ -132,3 +132,7 @@ Author: for exact cells the operators come from Kurlin and Andrews-Bernstein, ci
 ## Widening figure described, 2027-01-01
 
 Author described a figure to make widening intuitive: panel a in 2D, all conorms from all operators for one cell and for a related problem cell, the strict closure region shaded, related conorms falling just outside, widening bringing them in. Panel b undecided. Recorded as a descriptor under R1; nothing drawn.
+
+## Methods order and Figure 2, 2027-01-01
+
+Author agreed the chain in Methods: exact groupoid, why exact fails, price and band, widening, why widening the reference is enough, then Figure 2. The widening figure moved from R1 to Methods as Figure 2; panel b shows why widening is enough, following the proof. Census procedure added.

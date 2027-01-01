@@ -138,15 +138,25 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 (Author, 2027-01-01: the theory the results need is part of Methods, and Methods comes before Results. Definitions first, then procedures in the order of the results.)
 
 ### Definitions
-- The closure as a groupoid, exact cells only: groupoid.md (definitions and flow of thought, drafted 2027-01-01, for the author to check).
-- Widening, price and band for measured cells: widening.md (definitions and flow of thought, drafted 2027-01-01, for the author to check).
-- The Selling closure of a lattice: its reduced cells and the operators between them (the name is ours). One short passage on the groupoid, as the route.
-- The price of an operator: how far the measured cell must be strained to match the reference under that operator (the affine-invariant distance between the two metrics after the best common scale). Cited to its sources; the maths goes to an appendix.
-- The band: the largest price accepted, fixed beforehand; the strain it allows follows from it.
-- The widened closure of a measured cell: every reduced cell within the band.
-- Proofs in the appendix and supporting information.
+(Order agreed 2027-01-01: each step needs the one before it.)
+1. The closure as a groupoid, exact cells only: groupoid.md. Operators cited to Kurlin (2022) and Andrews & Bernstein.
+2. Why the exact closure fails for measured cells: a valid operator carries a slightly perturbed cell across a reduction boundary, and strict reduction folds it back, so the operator never appears (widening.md, Section 1).
+3. Price and band (widening.md, Sections 2 and 3).
+4. The widened closure: the boundary of the accepted region moves outward by the band, measured as strain on the metric (widening.md, Sections 4 and 5).
+5. Why widening the reference alone is enough: pointer to the proof (Lemma A7 of the earlier draft; widening.md, Section 6).
+6. Figure 2, concept figure, both panels. Author's description, 2027-01-01; not to be made until the subclaims it serves are fixed.
+   - Panel a, in two dimensions (why widening is needed):
+     - take a 2D lattice and one cell; apply every possible operator and plot every conorm vector it produces, filling the conorm plane;
+     - shade or outline the region the strict Selling closure accepts;
+     - do the same for a related cell of the same lattice known to give problems (near a right angle);
+     - show that related conorms lie just across the boundary: a conorm's nearest neighbour among the related cell's conorms falls outside the strict closure;
+     - show that widening enlarges the accepted region so those pairs come back inside.
+   - Panel b (why widening is enough, following the proof): same plane. Draw a ball of radius the band around the reference. Every reduced-cell region the ball reaches is kept; that is the widened closure. A new cell within the band of the reference lies inside the ball, so the region of its reduced cell is among those kept, and its operator is on the list.
+     - Check before drawing: an earlier spoken version put balls around each image of the reference instead. The version above follows Lemma A7 as the draft states it; confirm against the proof.
+   - Note: a 2D cell has three vectors and three conorms, so the plane can be drawn on a triangle.
 
 ### Procedures
+- Census of the PDB crystal-form clusters (S8, S9): criteria fixed before counting; at risk, realized, band; Le Page failure rate per group.
 - Computing the widened closure
 - Reindexing and pricing
 - Fresh simulated test pairs and the brute-force check
@@ -167,19 +177,10 @@ Claim-to-result map
 | the problem is real in the archive | S8, S9 | R6 |
 
 ### R1. For two measured cells of one lattice, the reindexing operators within the band form a finite list that can be computed, and the list is complete
+- States the finding and points back to Methods (definitions and Figure 2).
 - Workflow note (author, 2027-01-01): widening the reference once and reusing it is a shortcut in the workflow (S3), shown here and in Methods; it is not the claim.
 - Supports: S2, S3
 - Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
-
-- Exhibit: planned figure on why widening is needed (author's description, 2027-01-01; not to be made until the subclaim is fixed):
-  - Panel a, one panel, in two dimensions:
-    - Take a 2D lattice and one cell. Apply every operator that is possible and plot every conorm vector it produces, filling the 2D conorm plane.
-    - Shade, or outline with a dotted line, the region the Selling closure provides: the conorms that strict reduction accepts.
-    - Take a related cell of the same lattice that is known to give problems (near a right angle), and do the same.
-    - Show that related conorms lie just across the boundary: the nearest neighbour of a conorm from one cell, among the conorms of the related cell, falls outside the strict closure.
-    - Show that widening enlarges the accepted region so that these pairs come back inside.
-  - Panel b: undecided. Options: a picture of the groupoid, or a table of the groupoid structure with and without widening.
-  - Note for drafting: a 2D superbase has three vectors and three conorms, so the conorm plane can be drawn on a triangle.
 ### R2. Near pseudo-symmetry and right angles, every alternative indexing is listed with its price
 - Supports: S6
 - Exhibit: planned: price list for pseudo-symmetric references; price against the distance to the nearby symmetric lattice
