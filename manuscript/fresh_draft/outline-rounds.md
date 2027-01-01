@@ -188,3 +188,7 @@ Author: the name "Selling closure" goes away as a headline; no terms are coined.
 ## Sets of lattices; coset result as top subclaim, 2027-01-01
 
 Author: the introduction stands. "Series" implies an order and there is none, so "series of crystals" becomes "sets of lattices" (Claude advised against "ensemble", which means ensemble refinement in crystallography). The coset result is one of the top claims: S10 rewritten to state it and moved to the top of the subclaims; R1 and the map follow.
+
+## Argument rebuilt, 2027-01-01
+
+Author's steps: (1) cosets of groupoids; (2) exact lattices, structure known from the Selling closure operators (enumeration is a multiplication table, Methods); (3) the same between different measured cells via the widened closure; (4) PROPOSED: snap to the higher symmetry within twice the band, then filter back to the band (triangle inequality on the symmetric price). Open points on (4): uniqueness of the symmetry within 2 delta, which factor of two (A9, A10), and the bound for several twofolds.

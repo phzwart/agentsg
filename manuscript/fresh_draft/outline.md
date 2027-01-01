@@ -34,6 +34,15 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
   - Moved to the applications paper
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
+## Argument, rebuilt (author, 2027-01-01)
+The subclaims below are to be regrouped under these steps.
+1. Reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid (S10).
+2. For an exact lattice the structure is known: the alternative indexings are the cosets, read off the operators of the Selling closure. These include the classic ones inside the lattice symmetry and the arrows between different reduced cells that lie outside it. Author: the enumeration itself is a multiplication table, so it goes to Methods; the 6,096 set is its lookup table, not a claim.
+3. The same holds between different measured cells: the widened closure gives an approximate symmetry, each operator priced, and the coset picture carries over.
+4. PROPOSED (author): the higher symmetry to snap to is the one within twice the band. Reason: the price is a true, symmetric distance, so any exact lattice within delta of B lies within 2 delta of A (triangle inequality). Snapping A at 2 delta catches every lattice B could snap to; filtering back to delta keeps the list exact. Symmetrising A or B gives the same priced list (operators inverted, same prices); only the labelling of the snap can differ near the edge of the band.
+   - To settle before it is fixed: (a) "the" symmetry within 2 delta need not be unique; two maximal symmetries can both lie within 2 delta with no common one (A10: the candidates form a group only when the prices show a gap); (b) which factor of two is meant, since A9 already ties a twofold's price to twice its distance to the symmetric lattice, and A10(v) puts a symmetric lattice at nu inside the operators priced within 2 nu; (c) the distance bound for the snap with several twofolds is open.
+   - Would sink it: a pair whose true operator lies within delta of A but is missed by the snap at 2 delta and filter.
+
 ## Subclaims
 ### S10 (top subclaim, author 2027-01-01): For an exact lattice, the operators between two of its reduced cells that respect the crystal's symmetry form one coset of the crystal's groupoid in the lattice's groupoid, and the alternative indexings are these cosets.
 - Statement: the objects are the reduced cells of one lattice. The lattice's groupoid has every operator between them as arrows; the crystal's groupoid is the wide subgroupoid whose loops at each cell are the crystal's point group (cosets of a wide subgroupoid: Higgins 1971; Brown). The arrows from cell A to cell B are one arrow times the lattice point group at A; the alternative indexings from A to B are the cosets of the crystal's point group in that set. The coset picture inside one cell (Gildea & Winter 2018) is the one-object case. Arrows between different reduced cells lie in neither cell's point group, and a Le Page-style search never produces them; the groupoid expands the coset picture (author's word: an expansion, not a complement).
