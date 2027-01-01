@@ -80,3 +80,7 @@ Author: solved with bespoke code and a heuristic developed for it, with no forma
 ## Order of work, 2027-01-01
 
 Author: no computing until the outline of the introduction and the structure of the argument are done. The S9 census waits.
+
+## NearCell, 2027-01-01
+
+Author: the heuristic in the photosystem II case is Aaron Brewster's software NearCell. No publication found in a first web search; citation route goes on the Aaron to-do.

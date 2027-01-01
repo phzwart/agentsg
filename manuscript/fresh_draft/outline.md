@@ -148,7 +148,7 @@ Flow (author, 2027-01-01): state the problem, explain the issue, then preview ho
   - The serial reindexing benchmark: 200 frames around 2WSC, half in another valid cell choice, half straddling the reduction flip near the right angle.
   - A synthetic series derived from it: a=120, b=189.1 A, beta=91.2 degrees, c from 150 to 100 A, through a=c.
   - In every case the frames are simulated from the deposited cell. The per-frame cells of the real serial data are not in the repository.
-  How it was resolved (author, 2027-01-01): bespoke code with a heuristic developed for the case; no formal guarantee.
+  How it was resolved (author, 2027-01-01): bespoke code with a heuristic developed for the case; no formal guarantee. The software is called NearCell (Aaron Brewster). No publication for it turned up in a first search; to be cited as software if it is public, or as a personal communication with his permission.
   TODO: talk to Aaron Brewster about this case: what happened in the real data, whether the heuristic is published (to cite it) or may be described as a personal communication, whether the per-frame cells (or indexing results) can be shared for Figure 1, and how they may be credited.
 - Placement: first, because it shows the problem
 
