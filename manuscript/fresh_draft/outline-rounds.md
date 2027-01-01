@@ -192,3 +192,11 @@ Author: the introduction stands. "Series" implies an order and there is none, so
 ## Argument rebuilt, 2027-01-01
 
 Author's steps: (1) cosets of groupoids; (2) exact lattices, structure known from the Selling closure operators (enumeration is a multiplication table, Methods); (3) the same between different measured cells via the widened closure; (4) PROPOSED: snap to the higher symmetry within twice the band, then filter back to the band (triangle inequality on the symmetric price). Open points on (4): uniqueness of the symmetry within 2 delta, which factor of two (A9, A10), and the bound for several twofolds.
+
+## Claims sorted, 2027-01-01 (author away; PROPOSED until he agrees)
+
+Author asked for the claims sorted, step by step, clean and simple. Done as C1 to C6 with a map to the earlier S numbers. The three open points on the "snap at twice the band" step:
+- Factor of two: counted once, on loop prices. Every operator within delta lies in one coset of A's loops priced within delta + p0 ≤ 2 delta (A10, triangle inequality). In distance to the symmetric lattice that is delta (A9). The route "within delta of B, so within 2 delta of A" counts distances and reaches 4 delta in price. Tight example: B symmetric under a twofold, A at delta.
+- Uniqueness: the guarantee never uses the snap. The snap is named only when the loop prices show a gap, where the loops form a group and the snap is unique.
+- Several twofolds: the open bound touches the label only; stays provisional.
+Old S1 to Methods (author: multiplication table). Old S5 flagged as a Methods or SI candidate.

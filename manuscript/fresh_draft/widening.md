@@ -78,3 +78,23 @@ $$\eta = e^{\epsilon} - 1$$
 - R2: the list within the band is finite and complete.
 - R3: the price list, near pseudo-symmetry and right angles.
 - R4: the band, set from the spread between crystals of one form.
+
+
+## 11. The factor of two
+
+- Notation as in the outline: A the reference, B the other cell, d the price, delta the band.
+
+$$C_\delta = \{P : d(A \cdot P, B) \le \delta\}$$
+
+$$H_\varepsilon = \{h : d(A \cdot h, A) \le \varepsilon\}$$
+
+- Pick one P0 in the list, with price p0. The price is unchanged when one operator is applied to both metrics, so for Q in the list, d(A·QP0⁻¹, A) = d(A·Q, A·P0) ≤ delta + p0. The reverse step is the same triangle inequality.
+
+$$H_{\delta - p_0} P_0 \subseteq C_\delta \subseteq H_{\delta + p_0} P_0$$
+
+$$\delta + p_0 \le 2\delta$$
+
+- Tight: B symmetric under a twofold g, A at distance delta from B. The identity and g each cost delta; the loop g on A costs 2 delta (Section 8).
+- Counted once: 2 delta is a loop price. In distance to the symmetric lattice it is delta.
+- A gap in the loop prices (none between epsilon and 2 epsilon) makes the loops within epsilon a group; its lattice is the snap, and the list is an exact coset of that group. Without a gap the list is complete and priced, with no coset label.
+- Source: Propositions A9 and A10 of the earlier draft, restated here.

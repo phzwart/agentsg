@@ -34,16 +34,33 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
   - Moved to the applications paper
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
-## Argument, rebuilt (author, 2027-01-01)
-The subclaims below are to be regrouped under these steps.
-1. Reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid (S10).
-2. For an exact lattice the structure is known: the alternative indexings are the cosets, read off the operators of the Selling closure. These include the classic ones inside the lattice symmetry and the arrows between different reduced cells that lie outside it. Author: the enumeration itself is a multiplication table, so it goes to Methods; the 6,096 set is its lookup table, not a claim.
-3. The same holds between different measured cells: the widened closure gives an approximate symmetry, each operator priced, and the coset picture carries over.
-4. PROPOSED (author): the higher symmetry to snap to is the one within twice the band. Reason: the price is a true, symmetric distance, so any exact lattice within delta of B lies within 2 delta of A (triangle inequality). Snapping A at 2 delta catches every lattice B could snap to; filtering back to delta keeps the list exact. Symmetrising A or B gives the same priced list (operators inverted, same prices); only the labelling of the snap can differ near the edge of the band.
-   - To settle before it is fixed: (a) "the" symmetry within 2 delta need not be unique; two maximal symmetries can both lie within 2 delta with no common one (A10: the candidates form a group only when the prices show a gap); (b) which factor of two is meant, since A9 already ties a twofold's price to twice its distance to the symmetric lattice, and A10(v) puts a symmetric lattice at nu inside the operators priced within 2 nu; (c) the distance bound for the snap with several twofolds is open.
-   - Would sink it: a pair whose true operator lies within delta of A but is missed by the snap at 2 delta and filter.
+## Claims, sorted (2027-01-01, worked through at the author's request; PROPOSED until he agrees)
+Notation: A is the reference cell, B the other cell, delta the band. The price d is the symmetric distance between metrics after the best scale, and it is unchanged when one operator is applied to both metrics. An operator P is within the band when d(A·P, B) ≤ delta. A loop of A is an operator h with small d(A·h, A); its price is that distance.
 
-## Subclaims
+C1. Structure, exact lattices (S10). Reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid. The arrows from A to B are one arrow times the lattice symmetry at A (Flack 1987); the alternative indexings are the cosets of the crystal's point group in that set. They include the classic ones inside the lattice symmetry and the arrows between different reduced cells. The enumeration is a multiplication table and goes to Methods; the 6,096 set is its lookup table (old S1).
+
+C2. Guarantee, measured cells (old S2, S3). The operators within the band are finite and the widened closure of A alone lists all of them, each with its price (Lemmas A6, A7).
+
+C3. Structure, measured cells (replaces the "snap at twice the band" step; old S6 becomes its exhibit). Take any one operator P0 within the band, with price p0. Then every operator within the band is a loop of A priced within delta + p0, times P0; and every loop priced within delta − p0, times P0, is within the band. Since p0 ≤ delta, one coset of A's loops priced within 2 delta holds the whole list.
+   - Proof in two lines, by the triangle inequality (Proposition A10 of the earlier draft); Methods, widening.md Section 11.
+   - The factor of two is needed: B exactly symmetric under a twofold g, A at distance delta from B. Then the identity and g both cost delta, and the loop g on A costs exactly 2 delta (Proposition A9). A band of delta on the loops misses one of the two indexings.
+   - The factor is counted once, in prices. In distance to the symmetric lattice it is delta: a twofold priced 2 delta has its symmetric lattice at distance delta (A9). The earlier route, a lattice within delta of B lies within 2 delta of A, is true but counts in distances, so it reaches loops priced 4 delta: looser than needed.
+   - When the loop prices show a gap, no loop priced between epsilon and 2 epsilon, the loops priced within epsilon form a group (A10). Its lattice, A averaged over the group, is the snap, and it is unique. The list is then an exact coset of that group: the coset picture of C1, carried over with prices. This settles uniqueness: the guarantee never uses the snap, and the snap is named only where a gap makes it unique. Without a gap the list stays complete and priced, and no coset label is given.
+   - The open bound for a snap with several twofolds therefore touches only the labelling, never the guarantee. It stays PROVISIONAL.
+   - Le Page's delta converts to the band through the twofold price: about 5% per degree, 14.8% at 3 degrees (A9; exact for twofolds only).
+   - Would sink it: an operator within the band outside the coset of loops priced within delta + p0; or a gap case where the list differs from the coset of the snapped group.
+
+C4. A realistic band keeps the list short (old S4).
+
+C5. Heuristics in use miss the arrows between reduced cells, near boundaries (old S7); checking them against the list.
+
+C6. The archive: such forms are common enough to matter, and for them failure is close to certain (old S8, S9, census).
+
+Supporting, not a headline: old S5, the fixed-list shortcut up to a limit computed per cell. Candidate for Methods or SI (author to decide).
+
+Author's earlier step 4, kept for the record: "the higher symmetry to snap to is the one within twice the band". C3 keeps his factor of two, placed on the loop prices, and moves the snap to where a gap makes it unique.
+
+## Subclaims (earlier numbering; mapped to C1 to C6 above, to be folded in the next round)
 ### S10 (top subclaim, author 2027-01-01): For an exact lattice, the operators between two of its reduced cells that respect the crystal's symmetry form one coset of the crystal's groupoid in the lattice's groupoid, and the alternative indexings are these cosets.
 - Statement: the objects are the reduced cells of one lattice. The lattice's groupoid has every operator between them as arrows; the crystal's groupoid is the wide subgroupoid whose loops at each cell are the crystal's point group (cosets of a wide subgroupoid: Higgins 1971; Brown). The arrows from cell A to cell B are one arrow times the lattice point group at A; the alternative indexings from A to B are the cosets of the crystal's point group in that set. The coset picture inside one cell (Gildea & Winter 2018) is the one-object case. Arrows between different reduced cells lie in neither cell's point group, and a Le Page-style search never produces them; the groupoid expands the coset picture (author's word: an expansion, not a complement).
 - Test: the proof; on exact simulated lattices, every operator between reduced cells, found by brute force, falls in exactly one coset, and the count of cosets matches the index of the crystal's point group in the lattice's.
@@ -210,16 +227,16 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 ## Results and discussion
 (Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
 
-Claim-to-result map
-| Part of the main claim | Subclaims | Results |
+Claim-to-result map (sorted 2027-01-01, PROPOSED)
+| Claim | Earlier subclaims | Results |
 | --- | --- | --- |
-| reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid | S10 | R1 |
-| every operator within the band is listed, and the list is complete | S2, S3 | R2 |
-| each with its price | S6 | R3 |
-| the band is meaningful, and the list stays short | S4 | R4 |
-| the list checks or replaces heuristics in use | S7 | R5 |
-| a cheap route with a computed limit | S1, S5 | R6 |
-| the problem is real in the archive | S8, S9 | R7 |
+| C1 reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid | S10 (S1 to Methods) | R1 |
+| C2 every operator within the band is listed, and the list is complete | S2, S3 | R2 |
+| C3 the list is one coset of A's loops priced within twice the band; with a gap, an exact coset of the snapped symmetry | S6 | R3 |
+| C4 a realistic band keeps the list short | S4 | R4 |
+| C5 heuristics in use miss the arrows between cells | S7 | R5 |
+| supporting: the fixed-list shortcut | S5 | R6 (Methods or SI candidate) |
+| C6 the problem is real in the archive | S8, S9 | R7 |
 
 ### R1. Even for exact cells, reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid; arrows between different reduced cells lie in neither cell's point group
 - Placement (author, 2027-01-01, tentative: "perhaps it should"): first in Results, since the complete list rests on it.
@@ -232,7 +249,7 @@ Claim-to-result map
 - Workflow note (author, 2027-01-01): widening the reference once and reusing it is a shortcut in the workflow (S3), shown here and in Methods; it is not the claim.
 - Supports: S2, S3
 - Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
-### R3. Near pseudo-symmetry and right angles, every alternative indexing is listed with its price
+### R3. The list within the band is one coset of the reference's loops priced within twice the band; near pseudo-symmetry and right angles every alternative is listed with its price
 - Supports: S6
 - Exhibit: planned: price list for pseudo-symmetric references; price against the distance to the nearby symmetric lattice
 
