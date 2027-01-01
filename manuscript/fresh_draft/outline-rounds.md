@@ -24,3 +24,7 @@ Open before formal tests
 - New title once the claims are fixed.
 
 Declined by the author: none.
+
+## Outline drafted, 2027-01-01
+
+The author declared the sandbox done and asked for the outline. The coach filled the template from the gate decisions and the earlier draft; every section is proposed until the author confirms it. Results are ordered by importance: the guarantee, the price list, the failure of current searches, the meaningful tolerance, the shortcut.

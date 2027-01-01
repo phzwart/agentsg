@@ -75,3 +75,71 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - Data used: new, simulated
 - Status: open
 - From the sandbox: the lattice-symmetry pipeline missed 19 of 1,560 cases, all near pseudo-symmetry or right angles (a needle that idealises at 3 degrees to different lattices; stress cases; cases near two or three right angles). The Niggli window and the cctbx similarity search missed none. In 38 of 780 cases a pseudo-symmetry was cheaper than the true operator, so the cheapest candidate was wrong.
+
+## Introduction
+(Drafted by the coach from the gate decisions and the draft in manuscript/selling_reduction. Everything here is PROPOSED until the author confirms it.)
+- Opening sentence (PROPOSED, to be rewritten in the author's words): Merging and comparing data from many crystals needs every data set indexed in the same way as a reference.
+- Aim: list every reindexing operator between two measured cells within a stated tolerance, each with its price, with a guarantee that the list is complete.
+- Why it matters: near pseudo-symmetry and near right angles a cell allows more than one indexing, and a wrong one can fit the cell better than the true one (38 of 780 sandbox cases). A single answer hides that; a complete, priced list reports it.
+- Prior work, cited to the original papers:
+  - obtuse superbases and Selling reduction: Selling (1874); Delaunay (1933); Conway & Sloane (1992)
+  - the complete list of obtuse superbases per Voronoi type: Kurlin (2022)
+  - reduced cells and their instability: Niggli (1928); Krivý & Gruber (1976); Andrews et al. (1980)
+  - boundary transformations between reduced presentations: Andrews & Bernstein (2014); Andrews et al. (2019)
+  - lattice symmetry by twofold search: Le Page (1982); Sauter et al. (2004)
+  - unit-cell similarity search: Grosse-Kunstleve et al. (2002)
+  - error-stable Bravais-lattice determination: Oishi-Tomiyasu (2012)
+  - operators between settings as a coset of the symmetry group: Flack (1987)
+  - GAP: which papers first stated the reindexing problem for multi-crystal and serial data
+- What the reader should look for: the price list near pseudo-symmetry and right angles.
+- Expected conclusion: reindexing becomes an enumeration with a guarantee; choosing among the listed indexings is left to the intensities.
+
+## Theory (PROPOSED section; the journal may prefer it inside Methods)
+- The Selling closure of a lattice: its reduced cells and the operators between them. One short passage on the groupoid, as the route.
+- Strain and price: the two measures of mismatch, both independent of the basis.
+- The widened closure of a measured cell.
+- Proofs in the appendix and supporting information.
+
+## Results and discussion
+(Order by importance. Headings state the finding each subclaim would establish; all pending their tests.)
+
+### Widening the reference lists every reindexing operator within the tolerance
+- Supports: S2, S3
+- Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
+
+### Near pseudo-symmetry and right angles, every alternative indexing is listed with its price
+- Supports: S6
+- Exhibit: planned: price list for pseudo-symmetric references; price against the distance to the nearby symmetric lattice
+
+### Searches in current use miss operators in these cases
+- Supports: S7
+- Exhibit: planned: recovery by method and case family, one row per search
+
+### At a tolerance set by the spread between crystals, few indexings remain
+- Supports: S4
+- Exhibit: planned: number of distinct indexings against tolerance on unused real crystals
+
+### A fixed set of 6,096 matrices is a complete shortcut up to a limit computed for each cell
+- Supports: S1, S5
+- Exhibit: planned: the computed limit for typical, needle and plate cells; the thin plate where the fixed set misses
+
+## Conclusions
+- Reindexing by enumeration with a guarantee; selection among indexings left to the intensities.
+- The tolerance is a physical input, set beforehand.
+- The theory explains why current shortcuts work and where they stop.
+
+## Methods
+- Computing the widened closure
+- Reindexing and pricing
+- Fresh simulated test pairs and the brute-force check
+- Re-implementations of the searches in use, from their papers
+- Real crystals for the tolerance test (source open)
+
+## Supporting information
+- Full proofs; the Lean development and its trusted base
+- The enumeration of the 6,096 matrices
+- The closures of the 24 Delone sorts
+- Every check, registered against the statement it verifies
+
+## Next paper
+- The applications paper: archive search and the sorted key, symmetry assignment, lattice comparison.
