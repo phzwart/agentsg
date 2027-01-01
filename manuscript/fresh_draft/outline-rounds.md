@@ -212,3 +212,7 @@ Author: the fixed-list shortcut (old S5, with S1's 6,096 set) goes to the append
 ## C1 definitions, 2027-01-01
 
 Author: reference basis is the Niggli cell; nodes are the matrices that the Selling reduction of the Niggli cell yields (the Selling closure); one node is one labelled reduced basis of one lattice. The identity need not be a node. Checked: type 2 Niggli cells are already Selling-reduced; type 1 never, and no sign flip fixes that (the voice assistant's flip was wrong and is dropped).
+
+## Symmetry-aware closure, 2027-01-01
+
+Author: the object is a Niggli cell with a group H of symmetry operators attached (Le Page's full symmetry down to the identity); no "assigned" symmetry. Ties come from the symmetry, not from the numbers: a dot product counts as zero only when H forces it to zero on the space of metrics H allows. This is a symmetry-aware Selling reduction. The closure of (N, H) and the closure of (N, L) give two groupoids, the first inside the second; reindexing operators are its cosets (author's 3, 4, 7 orthorhombic example with a twofold along c). Open: the wide-subgroupoid condition in Brown's coset definition.
