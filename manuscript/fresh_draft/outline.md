@@ -1,4 +1,6 @@
-# The Selling closure (theory paper, working title; to change once the claims are fixed)
+# Reindexing operators are the cosets of a crystal's symmetry within the groupoid of its lattice's reduced cells
+
+Title agreed by the author, 2027-01-01 (replaces the working title "The Selling closure"; "closure" at most a descriptive word in Methods).
 
 Phase: claims
 Gate passed: 2027-01-01
@@ -269,6 +271,8 @@ Claim-to-result map
 ## To do
 - Lean check of the widening step (Lemma A7 of the earlier draft), postponed by the author 2027-01-01. Scope: the scalar bound (squares of l_i summing to at most eps^2 give squares of exp(l_i) - 1 summing to at most (exp(eps) - 1)^2); the carrying-over step as an abstract statement, in the style of the existing displacement proofs; the eigenvalue link on paper. Build route open: on the author's Spark, or here once the Lean release server, GitHub release downloads and the Mathlib cache are allowed.
 - Talk to Aaron Brewster: the photosystem II case, the per-frame cells for Figure 1, NearCell and how to cite it.
+- Groupoid cosets are standard mathematics, cited to the originals: Higgins (1971), Categories and Groupoids; Brown, Topology and Groupoids (cosets of a wide subgroupoid). Check editions and whether either is dedicated to crystallography (not expected).
+- One targeted search for groupoids in the crystallographic literature before submission (author expects nothing; a referee will ask).
 - Prior art found in a quick lookup (2027-01-01), to read in full and cite:
   - Larsen, Pang, Parrilo et al. (2020), Phys. Rev. Research 2, 013077, doi:10.1103/PhysRevResearch.2.013077: minimum-strain symmetrization of Bravais lattices. Close to the metric snap: nearest lattice of each Bravais type by minimum strain (Biot strain, Frobenius norm), solved as a semidefinite program over bases near a Minkowski-reduced one. Not the affine-invariant (log) distance; no cosets or reindexing in the part read.
   - Gildea & Winter (2018), Acta Cryst. D74, 405, doi:10.1107/S2059798318002978: indexing ambiguities as cosets within the lattice symmetry group, including accidental ones such as a monoclinic cell with beta near 90 degrees (abstract and snippets only).

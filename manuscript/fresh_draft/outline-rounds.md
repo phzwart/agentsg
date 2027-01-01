@@ -180,3 +180,7 @@ Author, tentatively ("perhaps it should"): S10 comes first in Results. New R1 ad
 ## Main claim replaced, 2027-01-01
 
 Author: the paper's message has changed. The groupoid is no longer a vehicle but the point: reindexing operators live on a groupoid, and the coset mechanism carries over to it. For measured lattices the equivalent of Le Page's delta is needed; the price plays that role. Author's line: "re-indexing operators are cosets between groupoids." Tightened, with the author's yes: "Reindexing operators are cosets of the crystal's groupoid in its lattice's groupoid." The earlier claim is kept in the outline as superseded; the guaranteed priced list becomes its consequence for measured cells. Title and abstract held until later (author).
+
+## Title, 2027-01-01
+
+Author: the name "Selling closure" goes away as a headline; no terms are coined. Cosets of a wide subgroupoid are standard (Higgins 1971; Brown), built for topology, not crystallography. Title agreed: "Reindexing operators are the cosets of a crystal's symmetry within the groupoid of its lattice's reduced cells."
