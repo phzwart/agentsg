@@ -76,3 +76,7 @@ Declined by the author: a fresh held-out test for S9. Reason: the claim is inspi
 ## How the photosystem II case was resolved, 2027-01-01
 
 Author: solved with bespoke code and a heuristic developed for it, with no formal guarantee. Added to the issue paragraph and to the Aaron Brewster to-do (citation or personal communication).
+
+## Order of work, 2027-01-01
+
+Author: no computing until the outline of the introduction and the structure of the argument are done. The S9 census waits.
