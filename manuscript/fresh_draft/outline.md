@@ -138,7 +138,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 (Author, 2027-01-01: the theory the results need is part of Methods, and Methods comes before Results. Definitions first, then procedures in the order of the results.)
 
 ### Definitions
-(Order agreed 2027-01-01: each step needs the one before it.)
+(Order agreed 2027-01-01: each step needs the one before it. Author, 2027-01-01: distance first, then the groupoid, then the widened closure, which links the ball radius and the metric snap, shown in Figure 2b; the heavy maths goes to the appendices.)
 0. How two unit cells are compared (author, 2027-01-01: one of the first things in Methods). The physical picture:
    - Take a ball in real space and carry it through the change from one cell to the other. It becomes an ellipsoid.
    - The squared axes of that ellipsoid are the eigenvalues of one metric whitened by the other. This does not depend on the basis, and it is the continuum strain of the lattice.
@@ -154,7 +154,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 3. Price and band (widening.md, Sections 2 and 3).
 4. The widened closure: the boundary of the accepted region moves outward by the band, measured as strain on the metric (widening.md, Sections 4 and 5).
 5. Why widening the reference alone is enough: pointer to the proof (Lemma A7 of the earlier draft; widening.md, Section 6).
-5a. The cosets explain the list (author, 2027-01-01: the ball carries the guarantee, the cosets of nearby symmetric lattices explain what it finds, as in standard reindexing). Already proved in the earlier draft (supporting information, Propositions A9 and A10):
+5a. The widened closure, linking the two pictures (author, 2027-01-01): the ball of radius the band around the reference carries the guarantee; the metric snap (the nearest lattice carrying the cheap twofolds) and its cosets explain the list. Both shown in Figure 2b. The cosets explain the list (author, 2027-01-01: the ball carries the guarantee, the cosets of nearby symmetric lattices explain what it finds, as in standard reindexing). Already proved in the earlier draft (supporting information, Propositions A9 and A10):
    - A twofold's price is exactly twice the distance to the metrics it leaves invariant, and 2 sqrt2 artanh(sin delta) for obliquity delta. So a twofold enters the band epsilon exactly when an exact lattice with that twofold lies within epsilon/2 of the reference: the obliquity is tied to the ball radius (A9 i, ii).
    - For threefold, fourfold and sixfold axes the price is at most twice the distance, and the ratio is sqrt3, between sqrt2 and 2, and between 1 and sqrt3 only to first order (A9 iii). The reverse direction for these is first order, not exact.
    - A symmetric lattice at distance nu: its point group lies among the self-maps of price at most 2 nu, and with a gap in the prices above epsilon + 2 nu and epsilon at least 2 nu, the near-symmetries equal its point group (A10 v).
@@ -172,7 +172,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
      - do the same for a related cell of the same lattice known to give problems (near a right angle);
      - show that related conorms lie just across the boundary: a conorm's nearest neighbour among the related cell's conorms falls outside the strict closure;
      - show that widening enlarges the accepted region so those pairs come back inside.
-   - Panel b (why widening is enough, following the proof): same plane. Draw a ball of radius the band around the reference. Every reduced-cell region the ball reaches is kept; that is the widened closure. A new cell within the band of the reference lies inside the ball, so the region of its reduced cell is among those kept, and its operator is on the list.
+   - Panel b (why widening is enough, following the proof; author, 2027-01-01: also shows the metric snap, the nearest symmetric lattice inside or just outside the ball, whose cosets the list holds): same plane. Draw a ball of radius the band around the reference. Every reduced-cell region the ball reaches is kept; that is the widened closure. A new cell within the band of the reference lies inside the ball, so the region of its reduced cell is among those kept, and its operator is on the list.
      - Confirmed by the author, 2027-01-01: one ball around the reference, as above. To be checked against the written proof before drawing.
    - Note: a 2D cell has three vectors and three conorms, so the plane can be drawn on a triangle.
 
