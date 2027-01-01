@@ -118,11 +118,12 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
   - the gate is an angle, a unit foreign to the metric error of the data.
 - Near pseudo-symmetry a wrong indexing can fit the cell better than the true one, so a single answer can be wrong.
 - Failures are rare on average and close to certain for a form that sits near a reduction boundary, where frames land on either side (S9).
-- Such cases are solved one at a time with bespoke code and heuristics, without a guarantee (NearCell in the photosystem II case; citation pending). Other searches in use: Grosse-Kunstleve et al. (2002); error-stable Bravais determination: Oishi-Tomiyasu (2012).
+- Wording (author, 2027-01-01): dedicated heuristics that work in practice, each cited (NearCell in the photosystem II case; citation pending). No claim that they are built by hand. Other searches in use: Grosse-Kunstleve et al. (2002); error-stable Bravais determination: Oishi-Tomiyasu (2012).
 - Serial indexing ambiguity resolved from intensities, candidate citation Brehm & Diederichs (2014), to check.
 
 ### Paragraph 4: what is needed, and the preview
-- Opens on the need: the complete list of indexings the geometry allows, each with its price, so that the intensities decide among them and nothing is left to chance.
+- Opens on the opportunity (author, 2027-01-01): indexing is a geometric problem with a known solution, and it can be solved properly, once and for all, with methods that carry guarantees.
+- The need that follows: the complete list of indexings the geometry allows, each with its price, so that the intensities decide among them and nothing is left to chance.
 - The reduced cells of a lattice and the operators between them form a finite object, the Selling closure (the name is ours).
 - Widening the closure of a reference to a tolerance fixed beforehand lists every reindexing operator within it, each with a price, and the list is guaranteed complete.
 - A fixed set of matrices is a complete shortcut up to a limit computed for each cell; this explains why current shortcuts work and where they stop.

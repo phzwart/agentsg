@@ -88,3 +88,7 @@ Author: the heuristic in the photosystem II case is Aaron Brewster's software Ne
 ## Introduction in four steps, 2027-01-01
 
 Author agreed the four-step structure: need; where the geometry makes it hard (Figure 1); why current practice falls short (Le Page, conditional failure, bespoke heuristics); what is needed and the preview.
+
+## Framing of practice, 2027-01-01
+
+Author: cite the existing tools as dedicated heuristics that work in practice, without saying they are built by hand. The preview opens on the opportunity: a geometric problem with a known solution, solved once and for all with guarantees.
