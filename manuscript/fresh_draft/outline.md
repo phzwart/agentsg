@@ -134,13 +134,22 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 - What the reader should look for: the complete, priced list near pseudo-symmetry and right angles.
 - No numbers from the Results appear here.
 
-## Theory
-(Agreed 2027-01-01: definitions live here, findings live in Results. The guarantee in R1 is stated in these terms, so they come first.)
+## Methods
+(Author, 2027-01-01: the theory the results need is part of Methods, and Methods comes before Results. Definitions first, then procedures in the order of the results.)
+
+### Definitions
 - The Selling closure of a lattice: its reduced cells and the operators between them (the name is ours). One short passage on the groupoid, as the route.
 - The price of an operator: how far the measured cell must be strained to match the reference under that operator (the affine-invariant distance between the two metrics after the best common scale). Cited to its sources; the maths goes to an appendix.
 - The band: the largest price accepted, fixed beforehand; the strain it allows follows from it.
 - The widened closure of a measured cell: every reduced cell within the band.
 - Proofs in the appendix and supporting information.
+
+### Procedures
+- Computing the widened closure
+- Reindexing and pricing
+- Fresh simulated test pairs and the brute-force check
+- Re-implementations of the searches in use, from their papers
+- Real crystals for the tolerance test (source open)
 
 ## Results and discussion
 (Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
@@ -198,13 +207,6 @@ Claim-to-result map
 - Reindexing by enumeration with a guarantee; selection among indexings left to the intensities.
 - The tolerance is a physical input, set beforehand.
 - The theory explains why current shortcuts work and where they stop.
-
-## Methods
-- Computing the widened closure
-- Reindexing and pricing
-- Fresh simulated test pairs and the brute-force check
-- Re-implementations of the searches in use, from their papers
-- Real crystals for the tolerance test (source open)
 
 ## Supporting information
 - Full proofs; the Lean development and its trusted base

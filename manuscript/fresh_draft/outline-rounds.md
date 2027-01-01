@@ -116,3 +116,7 @@ Declined by the author: rewording the main claim around a single reference cell.
 ## Definitions before findings, 2027-01-01
 
 Author agreed: the guarantee builds on the price and the band, so both are defined in the Theory section; Results hold findings only, in the order guarantee (finite and complete), price list, band, heuristics, shortcut, census last.
+
+## Theory folded into Methods, 2027-01-01
+
+Author: the theory the results need is part of Methods. The Theory section is gone; Methods now sits before Results, definitions first, then procedures.
