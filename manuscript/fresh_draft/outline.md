@@ -78,9 +78,13 @@ For two measured cells of the same lattice, every reindexing operator within a s
 
 ## Introduction
 (Drafted by the coach from the gate decisions and the draft in manuscript/selling_reduction. Everything here is PROPOSED until the author confirms it.)
-- Opening sentence (PROPOSED, to be rewritten in the author's words): Merging and comparing data from many crystals needs every data set indexed in the same way as a reference.
-- Aim: list every reindexing operator between two measured cells within a stated tolerance, each with its price, with a guarantee that the list is complete.
-- Why it matters: near pseudo-symmetry and near right angles a cell allows more than one indexing, and a wrong one can fit the cell better than the true one (38 of 780 sandbox cases). A single answer hides that; a complete, priced list reports it.
+- Opening sentence (from the author's words, 2027-01-01; PROPOSED wording): Structural biology is moving from single crystals to series of crystals: many structures of one protein, measured under different conditions and compared with each other.
+- Aim: index every crystal of a series in one common framework, with a complete list of the options the geometry allows.
+- Why it matters (author, 2027-01-01):
+  - The object of study becomes a system or ensemble of crystals, so the indexing between crystals has to be consistent.
+  - Serial crystallography is the first practical step of this kind, and it is in use now.
+  - Where the geometry leaves more than one indexing open, the intensities decide. That only works if the list of options is complete, so nothing is left to chance.
+  - Near pseudo-symmetry and right angles a wrong indexing can fit the cell better than the true one (38 of 780 sandbox cases).
 - Prior work, cited to the original papers:
   - obtuse superbases and Selling reduction: Selling (1874); Delaunay (1933); Conway & Sloane (1992)
   - the complete list of obtuse superbases per Voronoi type: Kurlin (2022)
@@ -90,8 +94,8 @@ For two measured cells of the same lattice, every reindexing operator within a s
   - unit-cell similarity search: Grosse-Kunstleve et al. (2002)
   - error-stable Bravais-lattice determination: Oishi-Tomiyasu (2012)
   - operators between settings as a coset of the symmetry group: Flack (1987)
-  - GAP: which papers first stated the reindexing problem for multi-crystal and serial data
-- What the reader should look for: the price list near pseudo-symmetry and right angles.
+  - GAP: the original papers for serial crystallography and for its indexing ambiguity; candidates to check: Chapman et al. (2011), Brehm & Diederichs (2014)
+- What the reader should look for: the complete, priced list of indexings near pseudo-symmetry and right angles, handed to the intensities.
 - Expected conclusion: reindexing becomes an enumeration with a guarantee; choosing among the listed indexings is left to the intensities.
 
 ## Theory (PROPOSED section; the journal may prefer it inside Methods)

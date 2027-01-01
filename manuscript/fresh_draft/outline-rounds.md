@@ -28,3 +28,7 @@ Declined by the author: none.
 ## Outline drafted, 2027-01-01
 
 The author declared the sandbox done and asked for the outline. The coach filled the template from the gate decisions and the earlier draft; every section is proposed until the author confirms it. Results are ordered by importance: the guarantee, the price list, the failure of current searches, the meaningful tolerance, the shortcut.
+
+## Introduction: why the work matters, 2027-01-01
+
+Author's answer, summarised: structural biology is moving from single crystals to series of crystals of one protein under different conditions; serial crystallography is the first practical step; comparison needs consistent indexing in a common framework; the listed options must be complete so that the intensities can settle any geometric ambiguity and nothing is left to chance. Recorded in the Introduction; the opening sentence is a proposed wording of it.
