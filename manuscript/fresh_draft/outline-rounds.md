@@ -176,3 +176,7 @@ Author: the paper shows that reindexing operators, even on idealized cells, live
 ## S10 placement, 2027-01-01
 
 Author, tentatively ("perhaps it should"): S10 comes first in Results. New R1 added for it; the earlier R1–R6 are now R2–R7 in the outline, widening.md and groupoid.md.
+
+## Main claim replaced, 2027-01-01
+
+Author: the paper's message has changed. The groupoid is no longer a vehicle but the point: reindexing operators live on a groupoid, and the coset mechanism carries over to it. For measured lattices the equivalent of Le Page's delta is needed; the price plays that role. Author's line: "re-indexing operators are cosets between groupoids." Tightened, with the author's yes: "Reindexing operators are cosets of the crystal's groupoid in its lattice's groupoid." The earlier claim is kept in the outline as superseded; the guaranteed priced list becomes its consequence for measured cells. Title and abstract held until later (author).

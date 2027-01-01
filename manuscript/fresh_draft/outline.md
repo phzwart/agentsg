@@ -6,10 +6,14 @@ Round: 0
 Official model or analysis version: to be named before the first formal test (the draft cites agentsg 0.5.0)
 
 ## Main claim
-For two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete.
-(Prices added with the author's go-ahead, 2027-01-01)
+Reindexing operators are cosets of the crystal's groupoid in its lattice's groupoid.
+(Agreed by the author, 2027-01-01, replacing the earlier claim below.)
 
-- Would sink the paper: one pair of cells whose true operator lies within the tolerance but is missing from the list.
+- Meaning: the objects are the reduced cells of one lattice. The lattice's groupoid has every operator between them as arrows; the crystal's groupoid is the subgroupoid that keeps the crystal's own symmetry (its point group at each cell). The alternative indexings are the cosets of the small groupoid in the large one. The coset picture inside one cell (Gildea & Winter 2018) is the one-object case.
+- For measured cells: the cosets are carried over through the snapped lattice and kept within the band. The band plays the role of Le Page's delta, and the price converts it (for a twofold, about 5% per degree; Le Page's 3 degrees is about 14.8%). The result is a finite list, each entry with its price, guaranteed complete within the band. This guarantee is now a consequence of the claim, not its headline.
+- Would sink the paper: (i) an operator between reduced cells of an exact lattice that is not a member of a coset of the crystal's groupoid in the lattice's groupoid; (ii) for measured cells, one pair whose true operator lies within the band but is missing from the list.
+- Earlier main claim (superseded 2027-01-01): "For two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete."
+- Open: subclaims S1 to S10 and the claim-to-result map were written for the earlier claim; to be checked against the new one.
 - Data set aside (neither set exists yet, so the sandbox has not touched them):
   - Simulated cell pairs with the true operator built in, for S1, S2, S3 and S5. Generated after the claims are fixed, run once, weighted towards needles, plates and cells near higher symmetry, checked by an independent brute-force search.
   - Real crystals the sandbox has not used, for S4. Source to be chosen.
