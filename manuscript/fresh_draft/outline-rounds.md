@@ -124,3 +124,7 @@ Author: the theory the results need is part of Methods. The Theory section is go
 ## Groupoid section, 2027-01-01
 
 Author asked for a definitions-and-flow section on the groupoid, for exact cells only, as a refresher and to fix how the closure is built. Drafted in groupoid.md; measured cells to follow separately.
+
+## Exact case cited, widening drafted, 2027-01-01
+
+Author: for exact cells the operators come from Kurlin and Andrews-Bernstein, cited; that keeps the exact case short. Widening drafted next as definitions and flow (widening.md).

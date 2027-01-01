@@ -2,6 +2,14 @@
 
 Methods, definitions. Exact cells only (author, 2027-01-01); measured cells and the widening follow in a separate section. Definitions and flow of thought, not prose. Drafted 2027-01-01 from the earlier draft (manuscript/selling_reduction, Sections 2 and 3), for the author to check.
 
+## 0. What is cited and what is new (author, 2027-01-01)
+
+- For exact cells the reindexing operators come from earlier work, cited and not derived:
+  - the complete list of obtuse superbases for each Voronoi type: Kurlin (2022);
+  - the boundary transformations that carry one reduced presentation to another: Andrews & Bernstein (2014); Andrews et al. (2019, 2023).
+- New here: the objects and arrows gathered as one structure per lattice, and the explicit set of 6,096 matrices that holds every arrow for every lattice (checked in Lean).
+- This keeps the exact case short and lets the paper move on to the widening.
+
 ## 1. What a groupoid is
 
 - A set of objects, and arrows between them.
