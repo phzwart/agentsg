@@ -72,3 +72,7 @@ Author: the conditional failure is not a perturbative series; it is the real pho
 ## S9 becomes a census, 2027-01-01
 
 Declined by the author: a fresh held-out test for S9. Reason: the claim is inspired by real use cases, and the question is how often the situation occurs. Replaced by a census over all PDB crystal-form clusters, with the criteria fixed from theory before counting. Author's criterion: the widened closure of the reference has more members than the exact closure. Proposed alongside: a realized count (members split across the boundary) and the cluster's own spread as the band.
+
+## How the photosystem II case was resolved, 2027-01-01
+
+Author: solved with bespoke code and a heuristic developed for it, with no formal guarantee. Added to the issue paragraph and to the Aaron Brewster to-do (citation or personal communication).

@@ -114,6 +114,7 @@ Flow (author, 2027-01-01): state the problem, explain the issue, then preview ho
   - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, so the gate admits alternatives the data cannot support and says nothing about their cost;
   - the gate is an angle, a unit foreign to the metric error of the data.
 - Why a low miss rate is still a problem (author, 2027-01-01): the misses are rare on average and concentrated in the crystal forms whose cell sits near a reduction boundary. For such a form the serial frames land on either side of the boundary, so the failure repeats frame after frame: a failure rate of a percent or two overall becomes close to certain for that form (Figure 1, S9).
+- In practice such cases are solved one at a time with bespoke code and a heuristic, without a guarantee (the photosystem II case; citation or personal communication pending).
 - What is needed: the complete list of indexings the geometry allows, so that the intensities can decide among them and nothing is left to chance.
 - Prior work on the geometry, cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Oishi-Tomiyasu (2012) for error-stable Bravais determination; Flack (1987) for the coset.
 
@@ -147,7 +148,8 @@ Flow (author, 2027-01-01): state the problem, explain the issue, then preview ho
   - The serial reindexing benchmark: 200 frames around 2WSC, half in another valid cell choice, half straddling the reduction flip near the right angle.
   - A synthetic series derived from it: a=120, b=189.1 A, beta=91.2 degrees, c from 150 to 100 A, through a=c.
   - In every case the frames are simulated from the deposited cell. The per-frame cells of the real serial data are not in the repository.
-  TODO: talk to Aaron Brewster about this case: what happened in the real data, how it was resolved in practice, whether the per-frame cells (or indexing results) can be shared for Figure 1, and how they may be credited.
+  How it was resolved (author, 2027-01-01): bespoke code with a heuristic developed for the case; no formal guarantee.
+  TODO: talk to Aaron Brewster about this case: what happened in the real data, whether the heuristic is published (to cite it) or may be described as a personal communication, whether the per-frame cells (or indexing results) can be shared for Figure 1, and how they may be credited.
 - Placement: first, because it shows the problem
 
 (Order by importance for the rest. Headings state the finding each subclaim would establish; all pending their tests.)
