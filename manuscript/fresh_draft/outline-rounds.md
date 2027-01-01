@@ -48,3 +48,7 @@ The beta-near-90 cell (PSII, 2WSC: 120.7, 189.1, 129.4 A, beta 91.2 degrees) com
 ## Introduction flow, 2027-01-01
 
 Author: the introduction states the problem, explains the issue, then previews the approach. Laid out as three paragraphs: need, issue, preview. The issue lands on one point: one answer can be wrong near pseudo-symmetry, and a complete list lets the intensities decide.
+
+## Le Page, 2027-01-01
+
+Author: the paper must hammer home that reindexing schemes based on Le Page lattice symmetry fall short. Made the primary target of S7 and a stated point of the introduction, with three mechanisms to be shown in Results. Sandbox support so far: the pipeline missed 19 of 1,560 cases, all near pseudo-symmetry or right angles.

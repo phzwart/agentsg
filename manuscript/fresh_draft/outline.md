@@ -76,6 +76,7 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - Wording agreed by the author, 2027-01-01 ("the price list").
 
 ### S7: Searches in current use miss the true operator in exactly these cases.
+- Primary target (author, 2027-01-01): reindexing built on Le Page's lattice-symmetry search. The Niggli window and the cctbx similarity search are tested alongside and reported whatever they show.
 - Scope: kept broad; the fresh test decides (author, 2027-01-01). If some searches pass, S7 is narrowed to those that fail, and the passing ones are named.
 - Test: the same pairs given to re-implementations of the searches in use (reimplemented from their papers): the lattice-symmetry pipeline, the Niggli window, the cctbx similarity search. Each one is recorded separately, whatever it shows.
 - Would sink it: the searches find the true operator in these cases as reliably as the full list does.
@@ -95,6 +96,10 @@ Flow (author, 2027-01-01): state the problem, explain the issue, then preview ho
 - Opens on the opportunity: the geometry of a lattice fixes every indexing a cell allows, so the options can in principle be listed in full.
 - Near a right angle or a pseudo-symmetry one lattice allows several reduced cells, and frames of one crystal land in different ones (Figure 1, the photosystem II case). Cite: Niggli-cell instability, Andrews et al. (1980); indexing ambiguity in serial data, candidate Brehm & Diederichs (2014).
 - Current practice returns one answer from a search or a fixed list (Le Page, 1982; Grosse-Kunstleve et al., 2002; Sauter et al., 2004). Near pseudo-symmetry a wrong indexing can fit the cell better than the true one, so one answer can be wrong and the alternatives go unreported.
+- Emphasis (author, 2027-01-01): reindexing built on Le Page's lattice-symmetry search falls short, and the introduction says so plainly. Mechanisms to state, each to be shown in Results (S7):
+  - the search lists symmetries of one idealised lattice behind a 3-degree gate; two measurements of one crystal can idealise to different lattices, and then the operator between them is missing (sandbox: a needle case);
+  - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, so the gate admits alternatives the data cannot support and says nothing about their cost;
+  - the gate is an angle, a unit foreign to the metric error of the data.
 - What is needed: the complete list of indexings the geometry allows, so that the intensities can decide among them and nothing is left to chance.
 - Prior work on the geometry, cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Oishi-Tomiyasu (2012) for error-stable Bravais determination; Flack (1987) for the coset.
 
