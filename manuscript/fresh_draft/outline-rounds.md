@@ -112,3 +112,7 @@ Author agreed: guarantee first, the PDB census last. Results renumbered R1 to R6
 ## Reference-cell wording declined, 2027-01-01
 
 Declined by the author: rewording the main claim around a single reference cell. Reason: the reference cell is a shortcut in the workflow, not the claim. The main claim stays as agreed; R1's heading now states the claim, with the reference shortcut as a workflow note.
+
+## Definitions before findings, 2027-01-01
+
+Author agreed: the guarantee builds on the price and the band, so both are defined in the Theory section; Results hold findings only, in the order guarantee (finite and complete), price list, band, heuristics, shortcut, census last.

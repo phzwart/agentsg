@@ -134,10 +134,12 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 - What the reader should look for: the complete, priced list near pseudo-symmetry and right angles.
 - No numbers from the Results appear here.
 
-## Theory (PROPOSED section; the journal may prefer it inside Methods)
-- The Selling closure of a lattice: its reduced cells and the operators between them. One short passage on the groupoid, as the route.
-- Strain and price: the two measures of mismatch, both independent of the basis.
-- The widened closure of a measured cell.
+## Theory
+(Agreed 2027-01-01: definitions live here, findings live in Results. The guarantee in R1 is stated in these terms, so they come first.)
+- The Selling closure of a lattice: its reduced cells and the operators between them (the name is ours). One short passage on the groupoid, as the route.
+- The price of an operator: how far the measured cell must be strained to match the reference under that operator (the affine-invariant distance between the two metrics after the best common scale). Cited to its sources; the maths goes to an appendix.
+- The band: the largest price accepted, fixed beforehand; the strain it allows follows from it.
+- The widened closure of a measured cell: every reduced cell within the band.
 - Proofs in the appendix and supporting information.
 
 ## Results and discussion
@@ -153,7 +155,7 @@ Claim-to-result map
 | a cheap route with a computed limit | S1, S5 | R5 |
 | the problem is real in the archive | S8, S9 | R6 |
 
-### R1. For two measured cells of one lattice, every reindexing operator within the band is listed, and the list is complete
+### R1. For two measured cells of one lattice, the reindexing operators within the band form a finite list that can be computed, and the list is complete
 - Workflow note (author, 2027-01-01): widening the reference once and reusing it is a shortcut in the workflow (S3), shown here and in Methods; it is not the claim.
 - Supports: S2, S3
 - Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
