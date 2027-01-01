@@ -121,8 +121,14 @@ For two measured cells of the same lattice, every reindexing operator within a s
   - b: the operators between those frames: not symmetries of the lattice, and absent from a symmetry-based list.
   - c: the complete priced list for the same frames, with every frame placed in the common frame or flagged for the intensities.
   Alternative considered: share of pairs with open indexings by Bravais type (kept for a later figure or table).
-  Data: OPEN, a real serial stream of a monoclinic crystal with beta near 90 (untouched, also fresh data for S8) or simulated frames from such a cell.
-  Sandbox precedent: the applications paper used synthetic frames only (a monoclinic series a=120, b=189.1 A, beta=91.2 degrees; 200 perturbed frames straddling a reduction flip). Its real serial stream (CXIDB 83) is hexagonal P6_3, with no right-angle case.
+  Data: the real case from Aaron Brewster (author, 2027-01-01): photosystem II, P 1 21 1, beta close to 90 degrees. What the repository holds on it:
+  - 2WSC, PSII, P 1 21 1: 120.7, 189.1, 129.4 A, 90, 91.2, 90 degrees (RCSB values, cached in the photosystem case study).
+  - 4XK8, PSII, P 1 21 1: 165.6, 192.2, 175.1 A, 90, 91.4, 90 degrees (second reference in the same case study).
+  - The photosystem case study: simulated serial frames of both cells with noise, alternative monoclinic cell choices per frame, a c-doubled contaminant; reduction flips under noise; reindexing back to the reference.
+  - The serial reindexing benchmark: 200 frames around 2WSC, half in another valid cell choice, half straddling the reduction flip near the right angle.
+  - A synthetic series derived from it: a=120, b=189.1 A, beta=91.2 degrees, c from 150 to 100 A, through a=c.
+  - In every case the frames are simulated from the deposited cell. The per-frame cells of the real serial data are not in the repository.
+  TODO: talk to Aaron Brewster about this case: what happened in the real data, whether the per-frame cells (or indexing results) can be shared for Figure 1, and how they may be credited.
 - Placement: first, because it shows the problem
 
 (Order by importance for the rest. Headings state the finding each subclaim would establish; all pending their tests.)

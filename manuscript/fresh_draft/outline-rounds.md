@@ -40,3 +40,7 @@ Author: the opener shows why; the paper must also show that this really is a pro
 ## Figure 1, 2027-01-01
 
 Author: Figure 1 decides whether the paper is read; it must show reindexing trouble in serial crystallography, on a monoclinic case with beta close to 90 degrees. The earlier example was synthetic (beta = 91.2 degrees); data source for Figure 1 open.
+
+## Correction, 2027-01-01
+
+The beta-near-90 cell (PSII, 2WSC: 120.7, 189.1, 129.4 A, beta 91.2 degrees) comes from a real case the author received from Aaron Brewster; the coach had called it synthetic. The frames built on it so far are simulated. TODO added: talk to Aaron Brewster about the real data behind Figure 1.
