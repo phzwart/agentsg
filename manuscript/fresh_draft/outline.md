@@ -156,12 +156,12 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
    - Note: a 2D cell has three vectors and three conorms, so the plane can be drawn on a triangle.
 
 ### Procedures
-- Census of the PDB crystal-form clusters (S8, S9): criteria fixed before counting; at risk, realized, band; Le Page failure rate per group.
 - Computing the widened closure
 - Reindexing and pricing
 - Fresh simulated test pairs and the brute-force check
 - Re-implementations of the searches in use, from their papers
 - Real crystals for the tolerance test (source open)
+- Census of the PDB crystal-form clusters (S8, S9): criteria fixed before counting; at risk, realized, band; Le Page failure rate per group.
 
 ## Results and discussion
 (Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
