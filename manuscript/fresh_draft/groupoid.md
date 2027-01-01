@@ -56,7 +56,7 @@ $$P^{\mathsf T} G P = G'$$
 ## 6. How big
 
 - One lattice: at most 16 unlabelled reduced cells. From one reduced cell there are at most 48 × 16 = 768 arrows (one for each labelled reduced cell).
-- The set of 6,096 matrices is the union of the arrows over all 38 zero patterns, 48 × 127. No single lattice needs all of them. It is a bound, and a lookup table for the shortcut (R5).
+- The set of 6,096 matrices is the union of the arrows over all 38 zero patterns, 48 × 127. No single lattice needs all of them. It is a bound, and a lookup table for the shortcut (R6).
 - Which arrows a lattice has depends only on its zero pattern, not on its cell parameters.
 
 ## 7. Worked example (from the earlier draft)
@@ -80,3 +80,4 @@ $$P^{\mathsf T} G P = G'$$
 
 - The word "groupoid" appears once, in this definition. Elsewhere: reduced cells, operators, symmetries, reindexings.
 - Proofs go to the appendix; the main text cites them.
+- Now also a result in its own right (S10, R1; author, 2027-01-01): operators between reduced cells live on the groupoid, which expands the coset picture.

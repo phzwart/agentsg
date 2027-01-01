@@ -172,3 +172,7 @@ Author suspected the metric snap and ball picture are published. Quick lookup: L
 ## Groupoid promoted, 2027-01-01
 
 Author: the paper shows that reindexing operators, even on idealized cells, live on the groupoid and not in the group. Gildea & Winter's coset picture is the one-object case; the groupoid is an expansion of it, not a complement. Author agreed to promote this to a subclaim: S10 added (PROPOSED). The earlier decision that the groupoid is only a vehicle is superseded. Open: where it sits in Results, and whether it enters the title or abstract.
+
+## S10 placement, 2027-01-01
+
+Author, tentatively ("perhaps it should"): S10 comes first in Results. New R1 added for it; the earlier R1–R6 are now R2–R7 in the outline, widening.md and groupoid.md.

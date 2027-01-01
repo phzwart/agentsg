@@ -75,6 +75,6 @@ $$\eta = e^{\epsilon} - 1$$
 
 ## 10. What this section feeds
 
-- R1: the list within the band is finite and complete.
-- R2: the price list, near pseudo-symmetry and right angles.
-- R3: the band, set from the spread between crystals of one form.
+- R2: the list within the band is finite and complete.
+- R3: the price list, near pseudo-symmetry and right angles.
+- R4: the band, set from the spread between crystals of one form.
