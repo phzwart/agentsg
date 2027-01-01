@@ -8,7 +8,6 @@ Official model or analysis version: to be named before the first formal test (th
 ## Main claim
 For two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete.
 (Prices added with the author's go-ahead, 2027-01-01)
-PROPOSED rewording from the author's statement (2027-01-01), pending his choice: From a single reference cell, a list of reindexing operators computed once in advance finds every cell within a stated price, and the list is guaranteed complete.
 
 - Would sink the paper: one pair of cells whose true operator lies within the tolerance but is missing from the list.
 - Data set aside (neither set exists yet, so the sandbox has not touched them):
@@ -147,14 +146,15 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 Claim-to-result map
 | Part of the main claim | Subclaims | Results |
 | --- | --- | --- |
-| every operator within the band is listed, from one reference cell | S2, S3 | R1 |
+| every operator within the band is listed, and the list is complete | S2, S3 | R1 |
 | each with its price | S6 | R2 |
 | the band is meaningful, and the list stays short | S4 | R3 |
 | the list checks or replaces heuristics in use | S7 | R4 |
 | a cheap route with a computed limit | S1, S5 | R5 |
 | the problem is real in the archive | S8, S9 | R6 |
 
-### R1. From one reference cell, a list computed once finds every cell within the price band
+### R1. For two measured cells of one lattice, every reindexing operator within the band is listed, and the list is complete
+- Workflow note (author, 2027-01-01): widening the reference once and reusing it is a shortcut in the workflow (S3), shown here and in Methods; it is not the claim.
 - Supports: S2, S3
 - Exhibit: planned: recovery of the built-in operator on the fresh simulated pairs, by case family, against brute force
 

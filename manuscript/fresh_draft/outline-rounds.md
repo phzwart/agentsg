@@ -108,3 +108,7 @@ Author moved on to the results. Proposed six sections following the aim: R1 the 
 ## Results order, 2027-01-01
 
 Author agreed: guarantee first, the PDB census last. Results renumbered R1 to R6, with a claim-to-result map; every subclaim S1 to S9 maps to one result section.
+
+## Reference-cell wording declined, 2027-01-01
+
+Declined by the author: rewording the main claim around a single reference cell. Reason: the reference cell is a shortcut in the workflow, not the claim. The main claim stays as agreed; R1's heading now states the claim, with the reference shortcut as a workflow note.
