@@ -140,3 +140,7 @@ Author agreed the chain in Methods: exact groupoid, why exact fails, price and b
 ## Figure 2 panel b confirmed, 2027-01-01
 
 Author confirmed: one ball of radius the band around the reference; every reduced-cell region it reaches is kept.
+
+## Lean for the widening step, 2027-01-01
+
+Author: formalise the widening-the-reference step (Lemma A7 of the earlier draft) in Lean before going further; until then the methods are not trusted. The existing Lean development leaves A6 and A7 out because Mathlib lacks a usable matrix logarithm. Proposed scope: (1) the scalar core of A7(i): reals l_i with sum of squares at most eps^2 give sum of (exp l_i - 1)^2 at most (exp eps - 1)^2; (2) A7(ii) as an abstract statement about congruence-invariant strain and distance, in the style of Displacement.lean; (3) the identification of strain and distance with the eigenvalue formulas stays on paper. Lean and the Mathlib cache cannot be reached from this workspace.
