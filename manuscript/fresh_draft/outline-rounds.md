@@ -60,3 +60,7 @@ Author: the Le Page-based pipeline misses few cases, but they sit in a small sub
 ## Correction to S9, 2027-01-01
 
 Author: the claim is not that perturbations drive crystals into pseudo-symmetry. It is that, for a form already near pseudo-symmetry, the perturbations lock the series in, so the 1-2% marginal failure rate becomes close to 100% conditional on that form. S9 rewritten as marginal against conditional rate; the author has data for the test.
+
+## Data for S9, 2027-01-01
+
+Author: has looked across the whole PDB and seen deposition groups where this appears to happen. These are already seen, so they cannot be the formal test as they stand; routes recorded in S9.

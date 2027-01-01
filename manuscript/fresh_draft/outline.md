@@ -40,7 +40,10 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - Statement (author, 2027-01-01): the marginal failure rate of Le Page-based reindexing is a percent or two, but the failures concentrate in the crystal forms that are near pseudo-symmetry. Conditional on such a form, the failure can become systematic, approaching 100% of a series, because the perturbations studied (ligands, pH titrations and similar) keep the series locked in that region. The claim is about the conditional rate; it does not claim that perturbations drive ordinary forms into pseudo-symmetry.
 - Test: on real perturbative series, the failure rate of the Le Page-based search per series, split by whether the crystal form sits near pseudo-symmetry (decided beforehand from the reference cell, by its price to the nearest higher symmetry). Report the marginal rate and the conditional rate side by side; the complete list is run on the same series.
 - Would sink it: the conditional rate is close to the marginal rate, so the failures scatter across forms instead of concentrating in the pseudo-symmetric ones.
-- Data used: new. The author has data for this (2027-01-01); source to be named.
+- Data used: PDB deposition groups (author, 2027-01-01). The author has already looked at these across the whole PDB and seen groups where this appears to happen, so they are data already seen. Routes, to be chosen by the author:
+  - the groups already seen serve as illustration (Figure 1 or a worked case), and the formal test runs on deposition groups released after the snapshot;
+  - the whole PDB is used, with the near-pseudo-symmetry rule and the definition of a failure fixed beforehand, and the result labelled exploratory.
+- Failure to be defined before the test: for example, the Le Page-based search places a member in a different lattice or misses the operator to the group's reference.
 - Status: open
 - From the sandbox (exploratory): the pipeline's misses already concentrated by case family, 1 of 780 on the general benchmark against 10 of 120 in the stress cases.
 
