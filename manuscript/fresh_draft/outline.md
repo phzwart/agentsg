@@ -226,5 +226,13 @@ Claim-to-result map
 - The closures of the 24 Delone sorts
 - Every check, registered against the statement it verifies
 
+## To do
+- Lean check of the widening step (Lemma A7 of the earlier draft), postponed by the author 2027-01-01. Scope: the scalar bound (squares of l_i summing to at most eps^2 give squares of exp(l_i) - 1 summing to at most (exp(eps) - 1)^2); the carrying-over step as an abstract statement, in the style of the existing displacement proofs; the eigenvalue link on paper. Build route open: on the author's Spark, or here once the Lean release server, GitHub release downloads and the Mathlib cache are allowed.
+- Talk to Aaron Brewster: the photosystem II case, the per-frame cells for Figure 1, NearCell and how to cite it.
+- Check the introduction's candidate citations (Chapman et al., 2011; Brehm & Diederichs, 2014) against the original-paper rule.
+- Choose the real crystals for the band (S4), and set the cut-off for "few" indexings before that test.
+- Check Figure 2 panel b against the written proof before drawing.
+- New title once the claims are fixed.
+
 ## Next paper
 - The applications paper: archive search and the sorted key, symmetry assignment, lattice comparison.
