@@ -92,3 +92,7 @@ Author agreed the four-step structure: need; where the geometry makes it hard (F
 ## Framing of practice, 2027-01-01
 
 Author: cite the existing tools as dedicated heuristics that work in practice, without saying they are built by hand. The preview opens on the opportunity: a geometric problem with a known solution, solved once and for all with guarantees.
+
+## Aim of the paper, 2027-01-01
+
+Author: the paper shows a route with guarantees. The list of reindexing operators for a reference cell is precomputed once; it serves to check heuristic answers, or it is used directly as the complete, more expensive route.

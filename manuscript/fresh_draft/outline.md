@@ -123,6 +123,10 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 
 ### Paragraph 4: what is needed, and the preview
 - Opens on the opportunity (author, 2027-01-01): indexing is a geometric problem with a known solution, and it can be solved properly, once and for all, with methods that carry guarantees.
+- Aim of the paper (author, 2027-01-01): a route with guarantees. For a reference cell the short list of reindexing operators is precomputed once, in advance. Two uses:
+  - check: confirm that a heuristic's answer is in the guaranteed list, or find what it missed;
+  - replace: use the complete list directly, at a higher cost, as the route to the answer.
+- The existing heuristics work well in practice; this route adds the guarantee and a way to check them.
 - The need that follows: the complete list of indexings the geometry allows, each with its price, so that the intensities decide among them and nothing is left to chance.
 - The reduced cells of a lattice and the operators between them form a finite object, the Selling closure (the name is ours).
 - Widening the closure of a reference to a tolerance fixed beforehand lists every reindexing operator within it, each with a price, and the list is guaranteed complete.
