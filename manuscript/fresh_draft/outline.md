@@ -38,11 +38,14 @@ For two measured cells of the same lattice, every reindexing operator within a s
 
 ### S9 (PROPOSED): The failure rate of current reindexing is low on average and close to certain for a crystal form that sits near a reduction boundary.
 - Statement (author, 2027-01-01): the marginal failure rate of Le Page-based reindexing is a percent or two. For a form whose cell sits near a boundary of the reduction cone, such as the monoclinic photosystem II case with beta close to 90 degrees, the serial frames of that one form land on either side of the boundary (through packing differences or other causes), and reindexing fails systematically unless the ambiguity is handled explicitly. The claim is about the rate conditional on such a form.
-- Case: Aaron Brewster's real serial data on photosystem II (the Figure 1 case). This is one crystal form, not a perturbative series.
-- Test: on the real per-frame cells, the share of frames on each side of the boundary, and the failure rate of the Le Page-based search against the complete list, reported beside the marginal rate. The rule that marks a form as near a boundary is fixed beforehand from the reference cell.
-- Would sink it: the frames of such a form stay on one side, or the Le Page-based search reindexes them correctly at close to its marginal rate.
-- Data used: new (the real per-frame cells, pending the talk with Aaron Brewster). Deposition groups the author has seen in the PDB may serve as further, exploratory examples.
-- Failure to be defined before the test: for example, a frame placed in a different cell or lattice, or the operator to the reference missed.
+- Case: Aaron Brewster's real serial data on photosystem II illustrates it (Figure 1). This is one crystal form, not a perturbative series.
+- Test (author, 2027-01-01): no separate fresh test. A census over the PDB crystal-form clusters (1,858 clusters with member cells, operators to the reference, indexing classes and their prices, on the crystal-form-records branch), counting how often the situation occurs. The criteria are fixed from theory before counting, and every cluster is counted.
+  - At risk (author's criterion): the widened Selling closure of the reference cell has more members than its exact closure, so a measured cell of that form can reduce to a different cell.
+  - Realized (PROPOSED): at least one member of the cluster reduces to a different member of the closure than the reference does, so the form is actually split across the boundary.
+  - Band for widening (PROPOSED): the cluster's own spread, the largest price from a member to the reference; the 7.4% default reported alongside.
+  - Report: the share of clusters at risk and realized, and the Le Page-based search's failure rate within each group against its rate over all clusters.
+- Would sink it: forms at risk are rare, or the Le Page-based search fails in them at close to its overall rate.
+- Data used: already seen (the clusters were built in the sandbox). Reported as a census of the whole archive under criteria fixed beforehand.
 - Status: open
 - From the sandbox (exploratory): the pipeline's misses concentrated by case family, 1 of 780 on the general benchmark against 10 of 120 in the stress cases.
 

@@ -68,3 +68,7 @@ Author: has looked across the whole PDB and seen deposition groups where this ap
 ## S9 is Aaron Brewster's case, 2027-01-01
 
 Author: the conditional failure is not a perturbative series; it is the real photosystem II serial case, where frames of one form land on either side of the reduction cone through packing differences or other causes. S9 rewritten around that case, which is also Figure 1. PDB deposition groups stay as possible exploratory examples.
+
+## S9 becomes a census, 2027-01-01
+
+Declined by the author: a fresh held-out test for S9. Reason: the claim is inspired by real use cases, and the question is how often the situation occurs. Replaced by a census over all PDB crystal-form clusters, with the criteria fixed from theory before counting. Author's criterion: the widened closure of the reference has more members than the exact closure. Proposed alongside: a realized count (members split across the boundary) and the cluster's own spread as the band.
