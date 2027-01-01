@@ -200,3 +200,7 @@ Author asked for the claims sorted, step by step, clean and simple. Done as C1 t
 - Uniqueness: the guarantee never uses the snap. The snap is named only when the loop prices show a gap, where the loops form a group and the snap is unique.
 - Several twofolds: the open bound touches the label only; stays provisional.
 Old S1 to Methods (author: multiplication table). Old S5 flagged as a Methods or SI candidate.
+
+## Sorted claims agreed, 2027-01-01
+
+Author: "I think this is all good. Commit this." C1 to C6, the factor-of-two resolution and the map are agreed. Still open: old S5 to Methods or SI.

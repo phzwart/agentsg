@@ -34,7 +34,7 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
   - Moved to the applications paper
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
-## Claims, sorted (2027-01-01, worked through at the author's request; PROPOSED until he agrees)
+## Claims, sorted (2027-01-01, worked through at the author's request; agreed by the author the same day)
 Notation: A is the reference cell, B the other cell, delta the band. The price d is the symmetric distance between metrics after the best scale, and it is unchanged when one operator is applied to both metrics. An operator P is within the band when d(A·P, B) ≤ delta. A loop of A is an operator h with small d(A·h, A); its price is that distance.
 
 C1. Structure, exact lattices (S10). Reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid. The arrows from A to B are one arrow times the lattice symmetry at A (Flack 1987); the alternative indexings are the cosets of the crystal's point group in that set. They include the classic ones inside the lattice symmetry and the arrows between different reduced cells. The enumeration is a multiplication table and goes to Methods; the 6,096 set is its lookup table (old S1).
@@ -227,7 +227,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 ## Results and discussion
 (Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
 
-Claim-to-result map (sorted 2027-01-01, PROPOSED)
+Claim-to-result map (sorted and agreed 2027-01-01)
 | Claim | Earlier subclaims | Results |
 | --- | --- | --- |
 | C1 reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid | S10 (S1 to Methods) | R1 |
