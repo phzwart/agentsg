@@ -98,30 +98,33 @@ For two measured cells of the same lattice, every reindexing operator within a s
 - From the sandbox: the lattice-symmetry pipeline missed 19 of 1,560 cases, all near pseudo-symmetry or right angles (a needle that idealises at 3 degrees to different lattices; stress cases; cases near two or three right angles). The Niggli window and the cctbx similarity search missed none. In 38 of 780 cases a pseudo-symmetry was cheaper than the true operator, so the cheapest candidate was wrong.
 
 ## Introduction
-Flow (author, 2027-01-01): state the problem, explain the issue, then preview how it is solved. Every paragraph opens on a need or an opportunity. Points below are PROPOSED unless marked.
+Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need or an opportunity. Points are PROPOSED unless marked.
 
 ### Paragraph 1: the need
 - Opening sentence (author's words; wording agreed): Structural biology is moving from single crystals to series of crystals: many structures of one protein, measured under different conditions and compared with each other.
 - The object of study becomes a system or ensemble of crystals, and comparing them needs every crystal indexed in one common framework.
 - Serial crystallography is the first practical step of this kind, and it is in use now. Cite: GAP, original papers to check (candidate: Chapman et al., 2011).
 
-### Paragraph 2: the issue
+### Paragraph 2: where the geometry makes it hard
 - Opens on the opportunity: the geometry of a lattice fixes every indexing a cell allows, so the options can in principle be listed in full.
-- Near a right angle or a pseudo-symmetry one lattice allows several reduced cells, and frames of one crystal land in different ones (Figure 1, the photosystem II case). Cite: Niggli-cell instability, Andrews et al. (1980); indexing ambiguity in serial data, candidate Brehm & Diederichs (2014).
-- Current practice returns one answer from a search or a fixed list (Le Page, 1982; Grosse-Kunstleve et al., 2002; Sauter et al., 2004). Near pseudo-symmetry a wrong indexing can fit the cell better than the true one, so one answer can be wrong and the alternatives go unreported.
-- Emphasis (author, 2027-01-01): reindexing built on Le Page's lattice-symmetry search falls short, and the introduction says so plainly. Mechanisms to state, each to be shown in Results (S7):
-  - the search lists symmetries of one idealised lattice behind a 3-degree gate; two measurements of one crystal can idealise to different lattices, and then the operator between them is missing (sandbox: a needle case);
-  - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, so the gate admits alternatives the data cannot support and says nothing about their cost;
-  - the gate is an angle, a unit foreign to the metric error of the data.
-- Why a low miss rate is still a problem (author, 2027-01-01): the misses are rare on average and concentrated in the crystal forms whose cell sits near a reduction boundary. For such a form the serial frames land on either side of the boundary, so the failure repeats frame after frame: a failure rate of a percent or two overall becomes close to certain for that form (Figure 1, S9).
-- In practice such cases are solved one at a time with bespoke code and a heuristic, without a guarantee (the photosystem II case; citation or personal communication pending).
-- What is needed: the complete list of indexings the geometry allows, so that the intensities can decide among them and nothing is left to chance.
-- Prior work on the geometry, cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Oishi-Tomiyasu (2012) for error-stable Bravais determination; Flack (1987) for the coset.
+- Near a right angle or a pseudo-symmetry one lattice has several reduced cells, and frames of one crystal land in different ones (Figure 1, the photosystem II case).
+- Geometry cited to the originals: Selling (1874); Delaunay (1933); Conway & Sloane (1992); Kurlin (2022) for the complete set of obtuse superbases; Andrews et al. (1980) for the instability of the Niggli cell; Andrews & Bernstein (2014) and Andrews et al. (2019) for boundary transformations; Flack (1987) for the coset.
 
-### Paragraph 3: the preview
+### Paragraph 3: why current practice falls short
+- Opens on what practice needs: one indexing per frame, consistent across the series.
+- Reindexing built on Le Page's lattice-symmetry search (Le Page, 1982; Sauter et al., 2004) returns one answer behind an angular gate. Emphasis (author): it falls short, for three reasons, each shown in Results (S7):
+  - two measurements of one crystal can idealise to different lattices, and the operator between them is then missing;
+  - 3 degrees prices a twofold at 14.8% strain, several times the spread between crystals of one form, and the gate gives no cost for what it admits;
+  - the gate is an angle, a unit foreign to the metric error of the data.
+- Near pseudo-symmetry a wrong indexing can fit the cell better than the true one, so a single answer can be wrong.
+- Failures are rare on average and close to certain for a form that sits near a reduction boundary, where frames land on either side (S9).
+- Such cases are solved one at a time with bespoke code and heuristics, without a guarantee (NearCell in the photosystem II case; citation pending). Other searches in use: Grosse-Kunstleve et al. (2002); error-stable Bravais determination: Oishi-Tomiyasu (2012).
+- Serial indexing ambiguity resolved from intensities, candidate citation Brehm & Diederichs (2014), to check.
+
+### Paragraph 4: what is needed, and the preview
+- Opens on the need: the complete list of indexings the geometry allows, each with its price, so that the intensities decide among them and nothing is left to chance.
 - The reduced cells of a lattice and the operators between them form a finite object, the Selling closure (the name is ours).
 - Widening the closure of a reference to a tolerance fixed beforehand lists every reindexing operator within it, each with a price, and the list is guaranteed complete.
-- The price measures each alternative, so the intensities receive a short, complete list.
 - A fixed set of matrices is a complete shortcut up to a limit computed for each cell; this explains why current shortcuts work and where they stop.
 - What the reader should look for: the complete, priced list near pseudo-symmetry and right angles.
 - No numbers from the Results appear here.

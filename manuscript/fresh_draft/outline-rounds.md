@@ -84,3 +84,7 @@ Author: no computing until the outline of the introduction and the structure of 
 ## NearCell, 2027-01-01
 
 Author: the heuristic in the photosystem II case is Aaron Brewster's software NearCell. No publication found in a first web search; citation route goes on the Aaron to-do.
+
+## Introduction in four steps, 2027-01-01
+
+Author agreed the four-step structure: need; where the geometry makes it hard (Figure 1); why current practice falls short (Le Page, conditional failure, bespoke heuristics); what is needed and the preview.
