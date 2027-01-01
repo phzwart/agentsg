@@ -164,3 +164,7 @@ Author: the comparison of two cells goes first in Methods, as a physical picture
 ## Methods opens on the comparison of cells, 2027-01-01
 
 Author confirmed Methods starts with how two cells are compared. Added: the Cartesian ball and the polar decomposition (no orthogonalisation convention), and the symmetry of the price between A to B and B to A (reciprocal axes, sign flip on the log scale); plain strain is not symmetric.
+
+## Prior art, 2027-01-01
+
+Author suspected the metric snap and ball picture are published. Quick lookup: Larsen et al. 2020 (minimum-strain symmetrization of Bravais lattices) is close prior art for the metric snap; Gildea & Winter 2018 frame indexing ambiguity as cosets, including beta near 90 degrees. No prior use found of the affine-invariant distance for cells, or of a complete, priced enumeration of reindexing operators. Recorded in To do.

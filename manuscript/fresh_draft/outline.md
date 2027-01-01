@@ -250,6 +250,12 @@ Claim-to-result map
 ## To do
 - Lean check of the widening step (Lemma A7 of the earlier draft), postponed by the author 2027-01-01. Scope: the scalar bound (squares of l_i summing to at most eps^2 give squares of exp(l_i) - 1 summing to at most (exp(eps) - 1)^2); the carrying-over step as an abstract statement, in the style of the existing displacement proofs; the eigenvalue link on paper. Build route open: on the author's Spark, or here once the Lean release server, GitHub release downloads and the Mathlib cache are allowed.
 - Talk to Aaron Brewster: the photosystem II case, the per-frame cells for Figure 1, NearCell and how to cite it.
+- Prior art found in a quick lookup (2027-01-01), to read in full and cite:
+  - Larsen, Pang, Parrilo et al. (2020), Phys. Rev. Research 2, 013077, doi:10.1103/PhysRevResearch.2.013077: minimum-strain symmetrization of Bravais lattices. Close to the metric snap: nearest lattice of each Bravais type by minimum strain (Biot strain, Frobenius norm), solved as a semidefinite program over bases near a Minkowski-reduced one. Not the affine-invariant (log) distance; no cosets or reindexing in the part read.
+  - Gildea & Winter (2018), Acta Cryst. D74, 405, doi:10.1107/S2059798318002978: indexing ambiguities as cosets within the lattice symmetry group, including accidental ones such as a monoclinic cell with beta near 90 degrees (abstract and snippets only).
+  - Carpenter & Salje (1998), Eur. J. Mineral. 10, 693, doi:10.1127/ejm/10/4/0693: spontaneous strain against a high-symmetry parent (not read).
+  - Pennec, Fillard & Ayache (2006), Int. J. Comput. Vision, doi:10.1007/s11263-005-3222-z: the affine-invariant distance, outside crystallography (not read).
+  - Not found so far: the affine-invariant distance used for unit cells, a complete enumeration of reindexing operators under a tolerance, or pricing of cosets.
 - Check the candidate citations against the original-paper rule: Chapman et al. (2011); Brehm & Diederichs (2014); for the distance, Forstner & Moonen (1999), Pennec, Fillard & Ayache (2006), Moakher (2005), Bhatia (2007).
 - Choose the real crystals for the band (S4), and set the cut-off for "few" indexings before that test.
 - Check Figure 2 panel b against the written proof before drawing.
