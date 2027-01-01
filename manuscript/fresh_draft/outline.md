@@ -152,7 +152,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
      - show that related conorms lie just across the boundary: a conorm's nearest neighbour among the related cell's conorms falls outside the strict closure;
      - show that widening enlarges the accepted region so those pairs come back inside.
    - Panel b (why widening is enough, following the proof): same plane. Draw a ball of radius the band around the reference. Every reduced-cell region the ball reaches is kept; that is the widened closure. A new cell within the band of the reference lies inside the ball, so the region of its reduced cell is among those kept, and its operator is on the list.
-     - Check before drawing: an earlier spoken version put balls around each image of the reference instead. The version above follows Lemma A7 as the draft states it; confirm against the proof.
+     - Confirmed by the author, 2027-01-01: one ball around the reference, as above. To be checked against the written proof before drawing.
    - Note: a 2D cell has three vectors and three conorms, so the plane can be drawn on a triangle.
 
 ### Procedures

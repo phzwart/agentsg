@@ -136,3 +136,7 @@ Author described a figure to make widening intuitive: panel a in 2D, all conorms
 ## Methods order and Figure 2, 2027-01-01
 
 Author agreed the chain in Methods: exact groupoid, why exact fails, price and band, widening, why widening the reference is enough, then Figure 2. The widening figure moved from R1 to Methods as Figure 2; panel b shows why widening is enough, following the proof. Census procedure added.
+
+## Figure 2 panel b confirmed, 2027-01-01
+
+Author confirmed: one ball of radius the band around the reference; every reduced-cell region it reaches is kept.
