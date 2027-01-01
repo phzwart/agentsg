@@ -160,3 +160,7 @@ Author: twofolds generate the holohedry; step outside the band to the lattice ca
 ## How cells are compared, 2027-01-01
 
 Author: the comparison of two cells goes first in Methods, as a physical picture: a real-space ball becomes an ellipsoid; the price is the root sum of squared log axis changes (sum of squares chosen over the largest axis change; volume alone rejected). The metric snap replaces the conorm snap on the to-do; the author sees it as essential. Whether one measure can replace two is to be checked against the proofs.
+
+## Methods opens on the comparison of cells, 2027-01-01
+
+Author confirmed Methods starts with how two cells are compared. Added: the Cartesian ball and the polar decomposition (no orthogonalisation convention), and the symmetry of the price between A to B and B to A (reciprocal axes, sign flip on the log scale); plain strain is not symmetric.

@@ -143,6 +143,9 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
    - Take a ball in real space and carry it through the change from one cell to the other. It becomes an ellipsoid.
    - The squared axes of that ellipsoid are the eigenvalues of one metric whitened by the other. This does not depend on the basis, and it is the continuum strain of the lattice.
    - The price is the square root of the sum of the squared logarithms of those eigenvalues: the axis changes on a log scale, so stretching and shrinking count alike. It equals twice the logarithmic (Hencky) strain (cite Neff et al., 2016; Moakher, 2005; Bhatia, 2007).
+   - The ball is round in ordinary Cartesian space, in angstroms. No orthogonalisation convention is needed: any choice maps one Cartesian frame to the other by a rotation times a pure stretch (polar decomposition); the ellipsoid comes from the stretch alone and the rotation drops out. Working with the metrics makes that split automatically.
+   - Both directions (author asked, 2027-01-01): a ball of cell A carried to cell B, and a ball of cell B carried to A. The squared axes one way are the reciprocals of the other way, so on a log scale they only change sign. The price is therefore the same in both directions, needs no symmetrising, and is a true distance with the triangle inequality: the affine-invariant distance on positive definite matrices (cite Forstner & Moonen, 1999; Pennec, Fillard & Ayache, 2006; to check as originals).
+   - Plain strain is not symmetric: a 10% stretch one way is a 9% shrink the other. That is why the earlier draft needs a lemma (A7 i) to pass from price to strain.
    - A limit on volume alone is not enough: a pure shear keeps the volume and flattens the ball.
    - The largest single axis change (the spectral norm) is the alternative reading, a limit on every radius of the ball; the sum of squares was chosen.
    - Possible simplification, to check against the proofs: one measure instead of two. The earlier draft admits cells by strain and prices by geodesic distance; both are this ellipsoid on different scales, and Lemma A7(i) converts between them.
@@ -247,7 +250,7 @@ Claim-to-result map
 ## To do
 - Lean check of the widening step (Lemma A7 of the earlier draft), postponed by the author 2027-01-01. Scope: the scalar bound (squares of l_i summing to at most eps^2 give squares of exp(l_i) - 1 summing to at most (exp(eps) - 1)^2); the carrying-over step as an abstract statement, in the style of the existing displacement proofs; the eigenvalue link on paper. Build route open: on the author's Spark, or here once the Lean release server, GitHub release downloads and the Mathlib cache are allowed.
 - Talk to Aaron Brewster: the photosystem II case, the per-frame cells for Figure 1, NearCell and how to cite it.
-- Check the introduction's candidate citations (Chapman et al., 2011; Brehm & Diederichs, 2014) against the original-paper rule.
+- Check the candidate citations against the original-paper rule: Chapman et al. (2011); Brehm & Diederichs (2014); for the distance, Forstner & Moonen (1999), Pennec, Fillard & Ayache (2006), Moakher (2005), Bhatia (2007).
 - Choose the real crystals for the band (S4), and set the cut-off for "few" indexings before that test.
 - Check Figure 2 panel b against the written proof before drawing.
 - New title once the claims are fixed.
