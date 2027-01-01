@@ -152,3 +152,7 @@ Author postponed the Lean check and asked for it as a to-do. A To do section now
 ## Cosets as explanation, 2027-01-01
 
 Author asked whether the twofold's delta is tied to the ball radius in the earlier draft. It is, exactly for twofolds (A9 i, ii): price = 2 x distance to the fixed metrics = 2 sqrt2 artanh(sin delta). Higher orders only to first order (A9 iii). A10 gives the coset sandwich and equality under a price gap. Recorded as Methods step 5a; the reverse direction in general stays open.
+
+## Stepping outside the band, 2027-01-01
+
+Author: twofolds generate the holohedry; step outside the band to the lattice carrying both cheap twofolds, take its groupoid and cosets, filter by price. Checked the earlier draft for the factor of two: A10 v (2 nu), A10 i and iii (2 epsilon window), A9 i (twofold = 2 x distance). The step-outside construction exists as Theorem S4.5 at 4 tau in the L-infinity conorm band, zeros only. A strain-norm bound for the lattice carrying both twofolds is open.
