@@ -1,0 +1,26 @@
+# Outline rounds: The Selling closure (theory paper)
+
+## Gate, 2027-01-01, agentsg commit b824e3a
+
+Phase: sandbox to claims
+Source material: manuscript/selling_reduction/zwart_selling_reduction.tex (17 pp. draft, 27 Oct 2026) and its supporting information; the applications paper in manuscript/submission/ is its sequel and stays out of scope.
+
+Claim as understood: for two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete.
+
+Decisions
+- The theory paper goes through the gate; the applications paper waits.
+- Measured cells and the widening are in scope; the exact case alone is too narrow.
+- The groupoid is the route to the claim, not the claim.
+- The tolerance must be fixed beforehand from something outside the indexing problem, or the guarantee is empty (S4).
+- The guarantees must translate into a shortcut that works in practice (S5).
+- Pseudo-symmetry and cells near right angles are the core cases, kept in the paper (S6, S7).
+- S7 is kept broad; the fresh test decides, and each existing search is recorded separately.
+- The formal test uses new simulated pairs generated after the claims are fixed, and real crystals the sandbox has not used for S4. The 1,560 development cases and the PDB numbers in the draft do not count.
+
+Open before formal tests
+- Name the official version of agentsg for the numbers.
+- Choose the source of unused real crystals for S4.
+- Set, before the S4 test, how many indexings count as "few".
+- New title once the claims are fixed.
+
+Declined by the author: none.

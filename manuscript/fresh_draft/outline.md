@@ -1,0 +1,77 @@
+# The Selling closure (theory paper, working title; to change once the claims are fixed)
+
+Phase: claims
+Gate passed: 2027-01-01
+Round: 0
+Official model or analysis version: to be named before the first formal test (the draft cites agentsg 0.5.0)
+
+## Main claim
+For two measured cells of the same lattice, every reindexing operator within a stated tolerance can be listed, each with its price, and the list is guaranteed complete.
+(Prices added with the author's go-ahead, 2027-01-01)
+
+- Would sink the paper: one pair of cells whose true operator lies within the tolerance but is missing from the list.
+- Data set aside (neither set exists yet, so the sandbox has not touched them):
+  - Simulated cell pairs with the true operator built in, for S1, S2, S3 and S5. Generated after the claims are fixed, run once, weighted towards needles, plates and cells near higher symmetry, checked by an independent brute-force search.
+  - Real crystals the sandbox has not used, for S4. Source to be chosen.
+- Carried over from the sandbox:
+  - Decisions
+    - The groupoid is the route to the claim: one short passage in theory, absent from the title, abstract and claim.
+    - The 1,560 constructed cases in the draft belong to development and do not count as the formal test.
+    - The PDB numbers already in the draft are illustration only.
+    - Scope: primitive cells related by a unimodular operator; strain below 25%; extremely thin cells at large tolerances are refused.
+  - Ruled out
+    - The fixed set of 6,096 matrices alone for measured cells at any tolerance: it misses the true operator for a thin plate.
+    - Walking from the reduced cell through near-zero conorms: a member can be reachable only through a non-member.
+    - Separate tolerances per conorm (construction B): refuted by a needle counterexample.
+  - Kept in this paper (author, 2027-01-01)
+    - Pseudo-symmetry and cells near right angles are the core cases: they are where existing methods fail.
+  - Moved to the applications paper
+    - Archive search and the sorted key, symmetry assignment, comparison of lattices.
+
+## Subclaims
+### S1: For an exact lattice, every operator between two reduced cells lies in one fixed set of 6,096 matrices.
+- Test: the proof, and the simulated pairs without error.
+- Would sink it: an operator between two reduced cells of one lattice that is outside the set.
+- Data used: new, simulated
+- Status: open (the draft reports a proof checked in Lean; not rerun here)
+
+### S2: For a measured cell, the reduced cells within the tolerance are finite in number and can all be listed.
+- Test: the proof, and the list against brute force.
+- Would sink it: a reduced cell within the tolerance that is missing from the list.
+- Data used: new, simulated
+- Status: open (the draft reports a proof by hand)
+
+### S3: Widening the reference alone is enough to find every operator within the tolerance.
+- Test: the proof, and recovery of the built-in operator.
+- Would sink it: a true operator within the tolerance that is missing from the candidates.
+- Data used: new, simulated
+- Status: open (the draft reports a proof by hand)
+
+### S4: At a tolerance fixed beforehand from the spread between crystals of one form, few distinct indexings remain.
+- Test: number of distinct indexings at that tolerance, on crystals the sandbox has not used.
+- Would sink it: many distinct indexings left open for ordinary cells. The number that counts as "many" is to be set before the test.
+- Data used: new
+- Status: open
+
+### S5: A fixed list of matrices is a complete shortcut up to a tolerance that can be computed for each cell.
+- Test: recovery of the built-in operator by the fixed list, below and above the computed limit; and the share of ordinary cells whose limit exceeds the S4 tolerance.
+- Would sink it: a miss below the computed limit, or a limit too small to be useful for ordinary cells.
+- Data used: new
+- Status: open
+- Wording agreed by the author, 2027-01-01.
+- From the sandbox: every one of 2,000 random PDB cells had a limit above 7.7% strain, which certifies the 7.4% default. For the Niggli window the proved limit starts at 1.9% (generic triclinic), though no miss was seen up to 7.7%.
+
+### S6: Near pseudo-symmetry and right angles, the list contains every alternative indexing, each with its price, so an ambiguity the cell cannot resolve is reported and never settled silently.
+- Test: on pairs built near higher symmetry and near right angles, every alternative within the tolerance is listed, and the price of each matches the distance to the symmetry it would make exact.
+- Would sink it: an alternative within the tolerance that is missing, or a price that disagrees with that distance.
+- Data used: new, simulated
+- Status: open
+- Wording agreed by the author, 2027-01-01 ("the price list").
+
+### S7: Searches in current use miss the true operator in exactly these cases.
+- Scope: kept broad; the fresh test decides (author, 2027-01-01). If some searches pass, S7 is narrowed to those that fail, and the passing ones are named.
+- Test: the same pairs given to re-implementations of the searches in use (reimplemented from their papers): the lattice-symmetry pipeline, the Niggli window, the cctbx similarity search. Each one is recorded separately, whatever it shows.
+- Would sink it: the searches find the true operator in these cases as reliably as the full list does.
+- Data used: new, simulated
+- Status: open
+- From the sandbox: the lattice-symmetry pipeline missed 19 of 1,560 cases, all near pseudo-symmetry or right angles (a needle that idealises at 3 degrees to different lattices; stress cases; cases near two or three right angles). The Niggli window and the cctbx similarity search missed none. In 38 of 780 cases a pseudo-symmetry was cheaper than the true operator, so the cheapest candidate was wrong.
