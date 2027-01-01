@@ -138,6 +138,7 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 (Author, 2027-01-01: the theory the results need is part of Methods, and Methods comes before Results. Definitions first, then procedures in the order of the results.)
 
 ### Definitions
+- The closure as a groupoid, exact cells only: groupoid.md (definitions and flow of thought, drafted 2027-01-01, for the author to check).
 - The Selling closure of a lattice: its reduced cells and the operators between them (the name is ours). One short passage on the groupoid, as the route.
 - The price of an operator: how far the measured cell must be strained to match the reference under that operator (the affine-invariant distance between the two metrics after the best common scale). Cited to its sources; the maths goes to an appendix.
 - The band: the largest price accepted, fixed beforehand; the strain it allows follows from it.

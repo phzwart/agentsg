@@ -120,3 +120,7 @@ Author agreed: the guarantee builds on the price and the band, so both are defin
 ## Theory folded into Methods, 2027-01-01
 
 Author: the theory the results need is part of Methods. The Theory section is gone; Methods now sits before Results, definitions first, then procedures.
+
+## Groupoid section, 2027-01-01
+
+Author asked for a definitions-and-flow section on the groupoid, for exact cells only, as a refresher and to fix how the closure is built. Drafted in groupoid.md; measured cells to follow separately.
