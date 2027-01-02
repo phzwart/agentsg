@@ -301,3 +301,7 @@ Author: implement the unimodular search with a settable maximum entry (2 and bey
 ## Outline locked, 2027-01-01
 
 Author: "lock this in as the final outline." Structure: Introduction (four steps); Background (price, Flack cosets, groupoids, reduction; no claims); Methods (tie rule, closure, procedure, Delone graph and face generator, baselines, real crystals, census); Results C1 to C6; short Discussion; Appendix (proofs, 6,096 shortcut, every edge); SI (code). Premise: groupoid cosets, not group cosets; baselines as context, not a contest; NCDist is related work only.
+
+## Outline v2, 2027-01-01
+
+From the call: Delone graph and its raising/blind table to Background (not claimed new; likely in Andrews & Bernstein, else a lookup table). C5 recast: raising edges are group-subgroup steps governed by cosets, blind edges are groupoid steps; mixed paths compose; blind pairs under a shared supersort factor through the supergroup, recovered by group methods once the snap reaches that face. Author: a wide enough snap always gets there, so the 6,096 list always holds the answer, far smaller than a range-3 search. Multiple-scoring point from intensities deliberately left out of the paper (author).
