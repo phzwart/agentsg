@@ -64,6 +64,11 @@ C4. A realistic band keeps the list short (old S4).
    - Test: run the procedure at that band (snap at twice it, about 29.6%, filter at 14.8%) and count the distinct indexings per cell.
    - Still to fix before the test: the cell set (real crystals the sandbox has not used), and the count that counts as "few".
    - Note: the 3 to 14.8% conversion is exact only for twofolds (A9).
+   - Worked extremes (author, 2027-01-01), each shown at 3 and 1 degrees (exhibits/extreme_cells_sweep.md):
+     - Needles, fats: beta'-CLC and beta'-MPM (van Langevelde et al. 2000). Body-centring keeps them at their symmetry; the same edges in a primitive lattice would not.
+     - Needle, silver behenate (Blanton et al. 2011): 30 operators at 3 degrees against a symmetry of 2; 4 at 1 degree (pseudo-monoclinic about the long axis).
+     - Plates: beta-Cu phthalocyanine (Brown 1968), coronene (Fawcett & Trotter), hexabenzocoronene (Kuebel et al. 2000). They stay at their symmetry; coronene adds one pseudo-symmetry at 3 degrees.
+     - Pseudo-symmetric cases in the middle (author: to find). Photosystem II (beta near 90) is in hand. Candidates from the twinning literature, cells still to be taken from the deposited entries: monoclinic fungal fatty acid synthase derived from an orthorhombic form (Jenni & Ban 2009; pseudo-orthorhombic); SIVmac239 Nef core in P212121 with a close to b (pseudo-tetragonal); Parkin's (2021) three monoclinic small-molecule twins that mimic orthorhombic, hexagonal and tetragonal metrics.
 
 C5. Heuristics in use miss the arrows between reduced cells, near boundaries (old S7); checking them against the list.
 

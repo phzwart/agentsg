@@ -257,3 +257,7 @@ Author asked for a sweep over lattice types with perturbations, at 3 deg (and 1 
 ## Extreme real cells, 2027-01-01
 
 Author asked for real extreme cells (fats, silver behenate, plates). extreme_cells_sweep.md: silver behenate 30 operators at 3 deg (symmetry 2), 4 at 1 deg; fats held at symmetry by centring; plates at symmetry (coronene one pseudo-symmetry at 3 deg). Search now exact (length-bounded, no range limit); procedure agrees everywhere.
+
+## C4 worked extremes, 2027-01-01
+
+Author: fats, silver behenate and plates are the worked extremes for C4; pseudo-symmetric cases in the middle are to be found. Candidates recorded in the outline; cells not yet taken.
