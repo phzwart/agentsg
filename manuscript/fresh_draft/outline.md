@@ -34,6 +34,47 @@ Reindexing operators are cosets of the crystal's groupoid in its lattice's group
   - Moved to the applications paper
     - Archive search and the sorted key, symmetry assignment, comparison of lattices.
 
+## Paper structure (locked by the author, 2027-01-01, final)
+
+Premise: reindexing is a groupoid-coset problem, not a group-coset problem. Baselines are context, not opponents: each comparison shows which of the proven guarantees a method already has. Cost is a remark, not a headline. NCDist is related work (a distance for database search), not a reindexing baseline.
+
+1. **Introduction**, four steps:
+   - Serial sets of lattices need reindexing.
+   - Photosystem II shows where the geometry makes it hard.
+   - Group-coset tools (Flack 1987; POINTLESS; cosym) stop at one reduced cell.
+   - The groupoid closes that gap with a guarantee.
+2. **Background**, no claims:
+   - The price between two cells: the affine-invariant distance (Pennec et al.; Moakher).
+   - Group cosets and twin laws (Flack 1987).
+   - Groupoids and their cosets (Higgins 1971; Brown).
+   - Selling and Niggli reduction.
+3. **Methods**:
+   - The tie rule: ties count only where H forces them, with a rounding epsilon only (Grosse-Kunstleve, Sauter & Adams 2004).
+   - Building the widened closure.
+   - The procedure: snap at 2δ, build the closure, sort by H, filter at δ.
+   - The Delone-sort graph and the face-offset generator.
+   - Baselines reimplemented from their papers (Le Page; the cosym coset method; the bounded unimodular search of Kabsch 1993 and cctbx).
+   - Real crystals (fats, silver behenate, plates, pseudo-symmetric middle cases).
+   - The PDB census.
+4. **Results**, one section per claim:
+   - C1: reindexing operators are cosets in the groupoid; free-action lemma (count = closure size / |H|).
+   - C2: a finite list, guaranteed complete.
+   - C3: the factor of two.
+   - C4: the list stays short: the face bound per Delone edge, with the fats, silver behenate and plates as extremes.
+   - C5: the blind-face map, 17 of 45 edges, with the three triclinic double-blind corners.
+   - C6: the census.
+5. **Discussion**, short:
+   - What the guarantee buys.
+   - The cost of checking against a bounded search.
+   - The open snap bound, which touches only the labels.
+6. **Appendix**:
+   - The proofs.
+   - The fixed list of 6,096 matrices as a shortcut.
+   - A worked example for every edge and corner of the Delone graph.
+7. **Supporting information**: code, scripts and file names, referenced by section.
+
+The older sections below (Subclaims S1 to S9, R1 to R6 and the section drafts) are superseded where they conflict with this structure and are folded into it in the next round.
+
 ## Claims, sorted (2027-01-01, worked through at the author's request; agreed by the author the same day)
 Notation: A is the reference cell, B the other cell, delta the band. The price d is the symmetric distance between metrics after the best scale, and it is unchanged when one operator is applied to both metrics. An operator P is within the band when d(A·P, B) ≤ delta. A loop of A is an operator h with small d(A·h, A); its price is that distance.
 

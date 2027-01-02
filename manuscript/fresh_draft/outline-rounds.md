@@ -297,3 +297,7 @@ Author asked for the reindexing choices of MOSFLM (Powell), DENZO and XDS. Notes
 ## Bounded unimodular search, 2027-01-01
 
 Author: implement the unimodular search with a settable maximum entry (2 and beyond), and check whether the generator exists. cctbx has scitbx.math.unimodular_generator(range) (det +1); agentsg has only the fixed 480 {-1,0,1} set. Re-implemented. Blind 18/18 at range 1; raising 17, 25, 28 of 28 at ranges 1, 2, 3; entries of 3 needed. Flack and Kabsch added to the outline prior art.
+
+## Outline locked, 2027-01-01
+
+Author: "lock this in as the final outline." Structure: Introduction (four steps); Background (price, Flack cosets, groupoids, reduction; no claims); Methods (tie rule, closure, procedure, Delone graph and face generator, baselines, real crystals, census); Results C1 to C6; short Discussion; Appendix (proofs, 6,096 shortcut, every edge); SI (code). Premise: groupoid cosets, not group cosets; baselines as context, not a contest; NCDist is related work only.
