@@ -391,3 +391,10 @@ Author: make sure boundary is defined. Background item 5 in outline v5: the wall
 - C7: proof for small strain, finite-strain gap stated; numerical check found no operator outside the 6,096 set.
 - C5 single-crystal check not started.
 - Figures and tables placed in the outline at the items they support: Figures 1 to 6, Tables 1 to 5, one optional baseline table in Discussion; SI list expanded. Outline PDF rebuilt.
+
+## Round: outline v7 (2027-01-02)
+
+- Author: talk about reindexing in general; only unassigned symmetry needs care; check whether that holds, e.g. a P1 frame against a C2 target.
+- Check (exhibits/mixed_p1_c2): with the frame's twofold transferred from its own metric, the map to the C2 target lies in 2/m whenever one twofold is found (one exception in 13,000 frames, at 5% strain); direct comparison of Niggli cells fails, on 2IVU in about half the frames.
+- Reframing: reindexing is group cosets wherever a lattice symmetry fixes the basis (assigned or found from the metric; point group not needed). The groupoid covers triclinic lattices, cells kept in reduced form, and cells whose symmetry the tolerance misses.
+- Introduction rewritten in five steps; Methods gains the transfer step; C6 widened to symmetry fixed on either side, with the P1-against-C2 test as evidence; C8 wording follows.
