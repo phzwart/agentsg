@@ -309,3 +309,7 @@ From the call: Delone graph and its raising/blind table to Background (not claim
 ## Outline v2 deduplicated, 2027-01-01
 
 Author: deduplicate; the 6,096 list goes into Results, as a to-do. Premise no longer repeats intro step 3; Methods procedure lists steps and points to C3 for tolerances; the 6,096 point is its own result (to do), the cost remark moved there from Discussion; Appendix keeps only the listing.
+
+## Outline v3, 2027-01-01
+
+Author: put the deduplicated version into v3. outline_v3.md holds it; outline_v2.md restored to its state before deduplication.
