@@ -317,3 +317,7 @@ Author: put the deduplicated version into v3. outline_v3.md holds it; outline_v2
 ## Outline v4, 2027-01-01
 
 Author agreed to four fixes: NCDist as related work in Background; the fixed list contains C2s list for every reference; the C5 supergroup explanation marked to check; PSII shows why it is hard, a triclinic blind face shows the failure. Author: the 6,096 result is algebraic, so it gets a proof, with the edge cases as illustration.
+
+## v4 intro step 3, 2027-01-01
+
+Author: yes, narrow step 3; "in reach" is relative to the Le Page delta.
