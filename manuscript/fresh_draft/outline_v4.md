@@ -8,7 +8,7 @@ Premise: reindexing is a groupoid-coset problem. Other methods enter as context,
 
 1. Sets of lattices from serial work need one common indexing.
 2. Photosystem II shows why the geometry makes this hard.
-3. Group-coset methods work inside one reduced cell. They reach across a blind face only when a higher sort lies within their Le Page tolerance, and miss it otherwise; Figure 1: real C2 crystals from the PDB near a blind face, where Le Page and the cosym coset method find none of the true operators (the list in exhibits/figure1_candidates.csv; the figure shows 2C90, the entry nearest the median face distance).
+3. Group-coset methods work inside one reduced cell. They reach across a blind face only when a higher sort shared by both sides lies within their Le Page tolerance, at least two steps up for every blind face, and miss it otherwise; Figure 1: real C2 crystals from the PDB near a blind face, where Le Page and the cosym coset method find none of the true operators (the list in exhibits/figure1_candidates.csv; the figure shows 2C90, the entry nearest the median face distance).
 4. The groupoid of reduced cells gives every operator, with a guarantee.
 
 ## 2. Background (no claims)
@@ -40,7 +40,7 @@ Premise: reindexing is a groupoid-coset problem. Other methods enter as context,
    - A raising edge is a group–subgroup step: the face carries the larger group, and the operators across it are cosets.
    - A blind edge is a groupoid step: both sides keep the same group, and the operator is an arrow between two reduced cells that lies in neither group.
    - A path that mixes both, such as the three double-blind triclinic corners, composes cosets and arrows.
-   - Where two blind-joined sorts share a higher sort, the arrow factors up to the supergroup face and back down. A group method recovers it once its snap is wide enough to reach that face (to do: check that this accounts for the blind cases the baselines catch).
+   - No blind-joined pair shares a higher sort one step up (raising face or equal-length link). The nearest shared supersort is two steps up on one side and one on the other (oI via cF, mC via tI or tP, aP 23–24 via oP), three and two for mC 17–21, and none within three steps for aP 22–23. So a group method can recover a blind arrow only at a tolerance of at least two face distances, and the generic triclinic sort is out of reach. The blind cases the baseline does catch come from its Niggli cell-choice transforms, not from a shared supersort.
 6. **The fixed list (to do).** Widened far enough, the snap always reaches back, so the fixed list of 6,096 matrices always holds the answer. The result is algebraic: a proof over the Delone graph, with the edge cases as illustration. It contains C2's list for every reference, and costs a fraction of a bounded search to entries of 3.
 7. **C6.** The census of the PDB.
 
@@ -62,4 +62,4 @@ Code and scripts, referenced by section.
 ## To do
 
 1. The fixed list of 6,096 as a result: write the proof; illustrate it on every edge and corner case, the extremes (fats, silver behenate, plates) and the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; give it a claim number.
-2. C5: check edge by edge that the blind cases the baselines catch are those with a shared higher sort within reach, and the missed ones are not.
+2. C5: check at the level of single crystals that a blind pair's two paths up reach the same instance of the shared supersort, and show which Niggli cell-choice transforms give the baseline its catches.

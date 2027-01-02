@@ -337,3 +337,7 @@ Author: we need the theory to explain the matched pairs. theory_symmetry_adapted
 ## Shared supersorts of blind pairs, 2027-01-01
 
 Author asked which nodes are not joined by a one-step up-and-down supergroup relation. Using raising faces plus equality links as one-step up: none of the 8 distinct blind pairs has a common one-step supersort. Nearest shared ancestors: oI11/oI12 with oI14 via cF02 (2 up + 1 up); mC16/mC17 with mC19 via tI06 (2+1); mC18 with mC21 via tP07 (2+1); mC17 with mC21 via cF02 (3+2); aP23 with aP24 via oP15 (2+1); aP22 with aP23 none within 3 steps (aP22 has no step up at all). Consequence: the C5 line that baselines catch blind cases by factoring through a shared supersort is not supported at one step; the 8 caught cases came from Niggli cell-choice transforms. To revise in outline v4.
+
+## C5 revised in outline v4, 2027-01-01
+
+Author: yes, rewrite the supergroup point. C5 now states that no blind pair shares a one-step supersort, gives the nearest shared supersort per pair, and credits the baseline catches to Niggli cell-choice transforms; intro step 3 and the to-do updated to match.
