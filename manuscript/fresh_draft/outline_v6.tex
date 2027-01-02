@@ -88,6 +88,18 @@ as context, to show which guarantees each already has.
   (Delone; Andrews \& Bernstein), with a table marking, for each
   boundary, whether the lattice symmetry rises across it or stays the
   same.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Figure 2: the Delone graph, sorts of one Bravais type boxed,
+    boundaries where the symmetry rises or stays the same, equal-length
+    links dotted (done).
+  \item
+    Table 1: the 45 boundaries, the sorts each joins, class size, and
+    whether the symmetry rises or stays the same (17 keep it, 28 raise
+    it).
+  \end{itemize}
 \item
   Equal-length links. Besides boundaries, the graph carries a second
   relation between sorts: two classes of Selling parameters become
@@ -95,6 +107,12 @@ as context, to show which guarantees each already has.
   same. These links are not boundaries. There are 33 of them, joining 20
   pairs of sorts (for example oP 15 to tP 07, mP 20 to oC 13, aP 24 to
   mC 21).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Shown as dotted lines in Figure 2.
+  \end{itemize}
 \item
   Related work: NCDist (Andrews \& Bernstein), a distance between
   lattices for database search, which meets the same boundary problem
@@ -143,18 +161,40 @@ as context, to show which guarantees each already has.
   \textbf{C1.} Reindexing operators are cosets of the crystal's groupoid
   in the lattice's groupoid; the crystal's symmetry acts freely, so the
   count is the closure size over its order.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Figure 3: a worked closure, the reduced cells of one lattice and the
+    arrows between them (the monoclinic ring of six cells); it also
+    shows C2's finite list.
+  \end{itemize}
 \item
   \textbf{C2.} For a reference cell and a tolerance, every reindexing
   operator lies in a finite list computed from the reference alone.
 \item
   \textbf{C3.} Snapping at twice the tolerance and filtering at the
   tolerance is sufficient, and the factor of two cannot be dropped.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Figure 4: a case where snapping at the tolerance misses an operator
+    and snapping at twice the tolerance finds it (PSII).
+  \end{itemize}
 \item
   \textbf{C4.} At a realistic band the list stays short. For each
   boundary of the Delone graph, the number of operators in the list has
   an upper bound; the extreme cases are cells with one axis much longer
   than the other two (crystals of long-chain fats, silver behenate) and
   plate-like cells.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Figure 5: list length against band for every boundary, with the
+    extreme cells marked (waits on the formal test of C4).
+  \end{itemize}
 \item
   \textbf{C5.} Steps along the Delone graph are of two kinds.
 
@@ -180,6 +220,10 @@ as context, to show which guarantees each already has.
     and none within three steps for aP 22--23. So a group method can
     recover such an arrow only at a tolerance of at least two boundary
     distances, and the generic triclinic sort is out of reach.
+  \item
+    Table 2: for each pair of sorts joined by a symmetry-keeping
+    boundary, the nearest shared sort of higher symmetry and the number
+    of steps up on each side.
   \end{itemize}
 \item
   \textbf{C6.} After the point group is assigned, a boundary that keeps
@@ -200,6 +244,10 @@ as context, to show which guarantees each already has.
   \item
     aP: the operator across each symmetry-keeping boundary lies outside
     the trivial group, by construction.
+  \item
+    Table 3: by Bravais type (mC, oI, aP), what the operator across a
+    symmetry-keeping boundary becomes after assignment, and the evidence
+    for each.
   \end{itemize}
 \item
   \textbf{C7 (to do). The fixed list.} Widened far enough, the snap
@@ -207,11 +255,29 @@ as context, to show which guarantees each already has.
   the answer. The result is algebraic: a proof over the Delone graph,
   with the edge cases as illustration. It contains C2's list for every
   reference, and costs a fraction of a bounded search to entries of 3.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Table 4: the 6,096 set against perturbed pairs by sort and strain,
+    and against bounded searches to entries of 1, 2 and 3.
+  \end{itemize}
 \item
   \textbf{C8.} The census of the PDB: how many deposited crystal forms
   sit within reach of a boundary that keeps the lattice symmetry, that
   is, how exposed a serial series of each form would be in P1. No claim
   is made about the deposited structures themselves.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Figure 6: distance of deposited entries to the nearest
+    symmetry-keeping boundary, by Bravais type, triclinic shown
+    separately.
+  \item
+    Table 5: entries within 0.5\%, 1\%, 3\% and 7.4\% of such a
+    boundary, and the median distance, by Bravais type (done).
+  \end{itemize}
 \end{enumerate}
 
 \section{Discussion}
@@ -225,6 +291,14 @@ as context, to show which guarantees each already has.
   Where group methods already succeed across a symmetry-keeping
   boundary: the cases the Le Page baseline catches come from its Niggli
   cell-choice transforms, not from a shared sort of higher symmetry.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Optional table, after the C5 single-crystal check: the cases the Le
+    Page baseline catches and the Niggli cell-choice transform behind
+    each.
+  \end{itemize}
 \item
   The open snap bound, which touches only the labels.
 \end{enumerate}
@@ -246,7 +320,9 @@ as context, to show which guarantees each already has.
 
 \section{Supporting information}
 
-Code and scripts, referenced by section.
+Code and scripts, referenced by section: every figure's and table's
+build script, the per-entry census, the C2 method-outcome tables, and
+the structure matches across boundaries.
 
 \section{To do}
 

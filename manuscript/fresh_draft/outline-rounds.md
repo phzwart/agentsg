@@ -390,3 +390,4 @@ Author: make sure boundary is defined. Background item 5 in outline v5: the wall
 - C6: oI proof written; International Tables Vol. A 2.2.16.5 checked: no rule within cell choice 1.
 - C7: proof for small strain, finite-strain gap stated; numerical check found no operator outside the 6,096 set.
 - C5 single-crystal check not started.
+- Figures and tables placed in the outline at the items they support: Figures 1 to 6, Tables 1 to 5, one optional baseline table in Discussion; SI list expanded. Outline PDF rebuilt.
