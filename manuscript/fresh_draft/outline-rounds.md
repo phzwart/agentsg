@@ -228,3 +228,7 @@ Author: eliminate everything above the band; closure at 8%. Result: 8 of 768 nod
 ## Twice the band shown on real numbers, 2027-01-01
 
 Author asked to show the 2 delta point. psii_two_delta: A at 91.2 deg, B at 90 deg, band 4%. Brute force: 8 operators, all 2.96%. Snap at the band finds 4 (misses one indexing); snap at twice the band finds all 8.
+
+## Procedure fixed, 2027-01-01
+
+Author agreed: snap at twice the band, build the closure, colour by H, filter at the band after the closure. Written into Methods, Procedures.

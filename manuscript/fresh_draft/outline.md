@@ -230,7 +230,12 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
    - Note: a 2D cell has three vectors and three conorms, so the plane can be drawn on a triangle.
 
 ### Procedures
-- Computing the widened closure
+- Computing the widened closure. Procedure (author, 2027-01-01), in this order:
+  1. Price the twofolds of the reference cell; those priced within twice the band generate the snapped group.
+  2. Build the closure on the snapped metric with the symmetry-aware Selling reduction (ties only where the snapped group forces them; a small epsilon for rounding, Grosse-Kunstleve, Sauter & Adams 2004).
+  3. Colour the arrows by H and take the cosets.
+  4. Filter at the band, after the closure is complete. Pruning during the walk loses nodes that are reachable only through nodes above the band.
+  - Illustrated on photosystem II (exhibits/psii_groupoid_example.md): one cell, 8 of 768 nodes within 8%, two indexings; two cells at 4%, where a snap at the band misses one indexing and a snap at twice the band finds all eight operators. This follows from C3; the numbers confirm it and prove nothing new.
 - Reindexing and pricing
 - Fresh simulated test pairs and the brute-force check
 - Re-implementations of the searches in use, from their papers
