@@ -1,5 +1,7 @@
 """Figure: the Delone-sort graph with blind faces coloured, and the Delone sorts of one Bravais type
-enclosed together in a thin box. Reads delone_graph.json and delone_bravais.json."""
+enclosed together in a thin box, and the equality links (symmetry raised by two classes of
+Selling parameters becoming equal) drawn dotted. Reads delone_graph.json, delone_bravais.json
+and delone_equality_edges.json."""
 import json
 import pathlib
 from collections import Counter
@@ -14,6 +16,7 @@ plt.rcParams.update({"font.size": 9, "legend.handlelength": 2.2, "axes.titlesize
                      "legend.fontsize": 8, "savefig.dpi": 400, "savefig.bbox": "tight"})
 d = json.load(open(here / "delone_graph.json"))
 brav = json.load(open(here / "delone_bravais.json"))  # computed by delone_bravais.py
+eq = json.load(open(here / "delone_equality_edges.json"))  # computed by delone_equality_edges.py
 orders = [48, 24, 16, 12, 8, 4, 2]
 family = {48: "cubic", 24: "hexagonal", 16: "tetragonal", 12: "rhombohedral", 8: "orthorhombic", 4: "monoclinic", 2: "triclinic"}
 ygap = {48: 0, 24: -1, 16: -2, 12: -3, 8: -4, 4: -5.1, 2: -6.4}
@@ -23,7 +26,7 @@ for o in orders:
     ss = sorted([s for s in d["sorts"] if s["order"] == o], key=lambda s: (brav[s["name"]]["bravais"], s["name"]))
     for i, s in enumerate(ss):
         pos[s["name"]] = ((i - (len(ss) - 1) / 2) * 1.35, ygap[o])
-BLIND, RAISE = "#C0392B", "#8A8A8A"
+BLIND, RAISE, EQUAL = "#C0392B", "#8A8A8A", "#2E6DA4"
 fig, ax = plt.subplots(figsize=(7.2, 7.0))
 for (a, b, kind), m in Counter((e["from"], e["to"], e["kind"]) for e in d["edges"]).items():
     (x0, y0), (x1, y1) = pos[a], pos[b]
@@ -39,6 +42,14 @@ for (a, b, kind), m in Counter((e["from"], e["to"], e["kind"]) for e in d["edges
     else:
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                     arrowprops=dict(arrowstyle="-|>", color=RAISE, lw=0.8, shrinkA=14, shrinkB=14, mutation_scale=8), zorder=2)
+for (a, b), m in Counter((e["from"], e["to"]) for e in eq).items():
+    ax.annotate("", xy=pos[b], xytext=pos[a],
+                arrowprops=dict(arrowstyle="-|>", color=EQUAL, lw=0.9, ls=(0, (1, 1.5)), shrinkA=14, shrinkB=14,
+                                connectionstyle="arc3,rad=0.18", mutation_scale=8), zorder=2)
+    if m > 1:
+        (x0, y0), (x1, y1) = pos[a], pos[b]
+        ax.text(0.72 * x0 + 0.28 * x1 + 0.12 * (y1 - y0), 0.72 * y0 + 0.28 * y1 - 0.12 * (x1 - x0), f"×{m}", color=EQUAL,
+                ha="center", va="center", fontsize=7, zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
 nblind = Counter(e["from"] for e in d["edges"] if e["kind"] == "blind")
 for s in d["sorts"]:
     x, y = pos[s["name"]]
@@ -58,16 +69,19 @@ for bt, members in groups.items():
 for o in orders:
     ax.text(-4.6, ygap[o], f"{family[o]}\n|H| = {o}", ha="right", va="center", fontsize=9)
 ax.set_xlim(-4.7, 4.2); ax.set_ylim(-7.4, 0.5); ax.axis("off")
-ax.set_title("Blind faces join Delone sorts of one Bravais type (aP, mC, oI)")
+ax.set_title("Blind faces join Delone sorts of one Bravais type; equal lengths raise symmetry inside a sort")
 handles = [Line2D([], [], color=RAISE, lw=0.9, label="face raises the symmetry (Le Page sees it)"),
+           Line2D([], [], color=EQUAL, lw=1.0, ls=(0, (1, 1.5)), label="equal lengths raise the symmetry inside a sort (Le Page sees it; ×n: n ways)"),
            Line2D([], [], color=BLIND, lw=1.6, ls=(0, (4, 2)), label="blind face: same symmetry, reduced cell changes (×n: n faces)"),
            Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor="#F6D5D1", markeredgecolor=BLIND, label="sort with at least one blind face"),
            Line2D([], [], color="#333333", lw=0.7, label="box: Delone sorts of one Bravais type")]
 fig.legend(handles=handles, loc="lower center", ncols=1, frameon=False, bbox_to_anchor=(0.5, -0.04))
-# Shows: Delone-sort graph: 24 sorts by lattice symmetry order, grey raising and red blind faces, sorts of one Bravais type boxed. Every blind face joins two sorts of the same Bravais type (aP, mC, oI).
+# Shows: Delone-sort graph: 24 sorts by symmetry order; grey raising faces, red blind faces, dotted blue equality links; one Bravais type per box. 33 equality links; oP to tP and tP to cP are equality links.
+# Changed: dotted equality links added (two classes of Selling parameters set equal).
 # Methods:
 # 1. The 24 Delone sorts of the Selling-reduced primitive cell, enumerated from scratch, each with its lattice symmetry order by exact enumeration.
 # 2. Faces: one class of Selling parameters set to zero; a face is raising if its symmetry order is larger, blind if equal.
 # 3. Bravais type of each sort from its lattice symmetry and centring (delone_bravais.py).
-# 4. Sorts of one Bravais type placed side by side and enclosed in one box.
+# 4. Equality links: two nonzero classes merged; a link where the generic symmetry order rises (delone_equality_edges.py).
+# 5. Sorts of one Bravais type placed side by side and enclosed in one box.
 fig.savefig(here / "delone_graph.png")
