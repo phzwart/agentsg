@@ -349,3 +349,7 @@ Author: after assignment it is group theory, apart from P1. Written into theory_
 ## Outline v5, 2027-01-01
 
 Author: the intro must change; this matters only when reindexing is done without assigned symmetry, in P1 by choice or physics; a serial PX problem; unclear whether it makes a difference for PDB structures. v5: premise narrowed to P1 reindexing; intro rewritten around serial P1 indexing, Figure 1 to be the 2IVU serial simulation; C6 recast as exposure, no claim on deposited structures.
+
+## mC blind faces under the IT rule, 2027-01-01
+
+Author: IT rules, always. Test (exhibits/mc_conventional_test.md): all six mC blind faces are gauge under the IT C 1 2 1 rule, on worked examples and 1,535 sampled points, no ties. Theory note and outline v5 updated: after assignment only P1 needs the groupoid. Proof of the rule-boundary argument still to write.

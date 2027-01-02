@@ -1,0 +1,16 @@
+face         T = V_A^-1 V_B                         kind      ties A / B   cell A (C2) -> cell B (C2)
+S16->S19     [[1.0, -0.0, -0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]] gauge     none / none   (np.float64(2.9), np.float64(2.93), np.float64(2.37), np.float64(90.0), np.float64(118.28), np.float64(90.0)) -> (np.float64(2.9), np.float64(2.87), np.float64(2.38), np.float64(90.0), np.float64(118.25), np.float64(90.0))
+S17->S19     [[1.0, -0.0, -0.0], [-0.0, 1.0, -0.0], [-0.0, -0.0, 1.0]] gauge     none / none   (np.float64(2.95), np.float64(2.92), np.float64(2.28), np.float64(90.0), np.float64(122.88), np.float64(90.0)) -> (np.float64(2.89), np.float64(2.92), np.float64(2.26), np.float64(90.0), np.float64(122.22), np.float64(90.0))
+S17->S21     [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]] gauge     none / none   (np.float64(3.32), np.float64(2.26), np.float64(1.88), np.float64(90.0), np.float64(118.91), np.float64(90.0)) -> (np.float64(3.29), np.float64(2.22), np.float64(1.84), np.float64(90.0), np.float64(118.2), np.float64(90.0))
+S17->S21     [[1.0, 0.0, 0.0], [-0.0, 1.0, -0.0], [-0.0, 0.0, 1.0]] gauge     none / none   (np.float64(2.74), np.float64(1.73), np.float64(2.03), np.float64(90.0), np.float64(114.98), np.float64(90.0)) -> (np.float64(2.71), np.float64(1.68), np.float64(1.98), np.float64(90.0), np.float64(113.98), np.float64(90.0))
+S17->S19     [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]] gauge     none / none   (np.float64(3.14), np.float64(3.12), np.float64(2.3), np.float64(90.0), np.float64(123.66), np.float64(90.0)) -> (np.float64(3.09), np.float64(3.12), np.float64(2.29), np.float64(90.0), np.float64(123.01), np.float64(90.0))
+S18->S21     [[1.0, 0.0, 0.0], [-0.0, 1.0, -0.0], [0.0, -0.0, 1.0]] gauge     none / none   (np.float64(2.69), np.float64(1.45), np.float64(1.82), np.float64(90.0), np.float64(120.43), np.float64(90.0)) -> (np.float64(2.63), np.float64(1.45), np.float64(1.82), np.float64(90.0), np.float64(121.25), np.float64(90.0))
+
+Sampling 300 points on each mC blind face (eps = 2% of the typical value)
+face         class  gauge survives  ties skipped
+S16->S19         1    272        0     0      28
+S17->S19         1    277        0     0      23
+S17->S21         2    238        0     0      62
+S17->S21         2    233        0     0      67
+S17->S19         1    264        0     0      36
+S18->S21         1    251        0     0      49
