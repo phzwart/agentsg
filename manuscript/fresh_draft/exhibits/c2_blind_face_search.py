@@ -122,3 +122,9 @@ print(f"\n{'face d %':>8s} {'pdb':6s} {'cell (a b c alpha beta gamma)':45s} {'cl
 for d, pdb, cell, ncl, h, lp in kept[:60]:
     print(f"{100 * d:8.3f} {pdb:6s} {str(cell):45s} {ncl:5d} {h:4d} {lp:6d}")
 
+import csv
+with open(here / "c2_blind_face_search.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["pdb_id", "a", "b", "c", "alpha", "beta", "gamma", "blind_face_distance_pct", "class_size", "lattice_order", "lepage_order_3deg"])
+    for d, pdb, cell, ncl, h, lp in kept:
+        w.writerow([pdb, *cell, f"{100 * d:.4f}", ncl, h, lp])
