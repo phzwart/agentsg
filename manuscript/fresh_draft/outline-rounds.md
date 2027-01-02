@@ -253,3 +253,7 @@ Author: set C4's band at Le Page's typical maximum of 3 degrees (about 14.8%); t
 ## C4 exploratory sweep, 2027-01-01
 
 Author asked for a sweep over lattice types with perturbations, at 3 deg (and 1 deg, agreed on the call). exhibits/c4_band_sweep.{py,md,txt}. At 3 deg the list is the lattice symmetry up to p = 4%; PSII gives its pseudo-orthorhombic 8; the needle grows to 40 to 54. Procedure equals brute force everywhere once the search range covers entries of 2. Exploratory, not the formal test.
+
+## Extreme real cells, 2027-01-01
+
+Author asked for real extreme cells (fats, silver behenate, plates). extreme_cells_sweep.md: silver behenate 30 operators at 3 deg (symmetry 2), 4 at 1 deg; fats held at symmetry by centring; plates at symmetry (coronene one pseudo-symmetry at 3 deg). Search now exact (length-bounded, no range limit); procedure agrees everywhere.

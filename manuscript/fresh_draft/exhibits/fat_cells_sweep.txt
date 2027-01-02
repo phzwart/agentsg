@@ -1,0 +1,30 @@
+
+beta'-CLC (oI 57.4 22.8 5.69): reduced primitive edges 30.99 5.69 30.99 A
+  3 deg (14.8%): p=0.0%: 8; p=0.5%: 8; p=1.0%: 8; p=2.0%: 8; p=4.0%: 8; p=8.0%: 6-8
+  1 deg (4.9%): p=0.0%: 8; p=0.5%: 8; p=1.0%: 8; p=2.0%: 8; p=4.0%: 0-6; p=8.0%: 0-4
+
+beta'-MPM (oI 76.2 22.6 5.67): reduced primitive edges 39.85 5.67 39.85 A
+  3 deg (14.8%): p=0.0%: 8; p=0.5%: 8; p=1.0%: 8; p=2.0%: 8; p=4.0%: 8; p=8.0%: 8-12 [max entry 2]
+  1 deg (4.9%): p=0.0%: 8; p=0.5%: 8; p=1.0%: 8; p=2.0%: 8; p=4.0%: 0-4; p=8.0%: 0-2
+
+same, as if primitive (oP 76.2 22.6 5.67): reduced primitive edges 76.21 22.63 5.67 A
+  3 deg (14.8%): p=0.0%: 24; p=0.5%: 24; p=1.0%: 24; p=2.0%: 24; p=4.0%: 20-24; p=8.0%: 12-20
+  1 deg (4.9%): p=0.0%: 8; p=0.5%: 8; p=1.0%: 8; p=2.0%: 8; p=4.0%: 0-8; p=8.0%: 0-2
+
+silver behenate (aP 4.18 4.72 58.34, 89.44 89.63 75.85): reduced primitive edges 5.49 4.18 58.34 A
+  3 deg (14.8%): p=0.0%: 30 [max entry 2]; p=0.5%: 28-30 [max entry 2]; p=1.0%: 26-30 [max entry 2]; p=2.0%: 24-28 [max entry 2]; p=4.0%: 18-28 [max entry 2]; p=8.0%: 14-24 [max entry 3]
+  1 deg (4.9%): p=0.0%: 4; p=0.5%: 4; p=1.0%: 4; p=2.0%: 4; p=4.0%: 0-2; p=8.0%: 0
+
+beta-CuPc (mP 19.41 4.79 14.63, b120.93): reduced primitive edges 19.41 4.79 14.63 A
+  3 deg (14.8%): p=0.0%: 4; p=0.5%: 4; p=1.0%: 4; p=2.0%: 4; p=4.0%: 4; p=8.0%: 4
+  1 deg (4.9%): p=0.0%: 4; p=0.5%: 4; p=1.0%: 4; p=2.0%: 4; p=4.0%: 0-4; p=8.0%: 0
+
+coronene (mP 16.11 4.70 10.10, b110.9): reduced primitive edges 16.11 4.70 10.10 A
+  3 deg (14.8%): p=0.0%: 8; p=0.5%: 8; p=1.0%: 8; p=2.0%: 8; p=4.0%: 4-8; p=8.0%: 2-6
+  1 deg (4.9%): p=0.0%: 4; p=0.5%: 4; p=1.0%: 4; p=2.0%: 4; p=4.0%: 0-4; p=8.0%: 0
+
+HBC (mC 45.38 5.18 18.27, b106.29): reduced primitive edges 24.95 5.18 22.84 A
+  3 deg (14.8%): p=0.0%: 4; p=0.5%: 4; p=1.0%: 4; p=2.0%: 4; p=4.0%: 4; p=8.0%: 2-4
+  1 deg (4.9%): p=0.0%: 4; p=0.5%: 4; p=1.0%: 4; p=2.0%: 4; p=4.0%: 0-2; p=8.0%: 0-2
+
+No range limit: candidates come from every lattice vector of admissible length. [max entry k] marks lists with operators whose entries reach k.
