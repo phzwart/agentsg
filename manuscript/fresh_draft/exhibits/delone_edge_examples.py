@@ -78,6 +78,7 @@ def price(G1, G2):
 
 
 rows = []
+cases = []  # (edge label, kind, GA, GB) for re-use by other scripts
 for key, d in sorted(sorts.items(), key=lambda kv: names[kv[0]]):
     typical = 2.0
     for e in [e for e in edges if e[0] == key]:
@@ -100,6 +101,7 @@ for key, d in sorted(sorts.items(), key=lambda kv: names[kv[0]]):
         else:
             print("no clean cell for", names[key], "->", names.get(tgt)); continue
         r = analyse(GA, GB, d["order"])
+        cases.append((f"{names[key]}->{names.get(tgt, '?')}", kind, GA, GB))
         rows.append((names[key], names.get(tgt, "?"), kind, len(cl), d["order"], r))
 
 print(f"Band {100 * DELTA:.1f}% (3 deg); frames at +/-{100 * EPS:.0f}% of a typical Selling parameter across the face.\n")

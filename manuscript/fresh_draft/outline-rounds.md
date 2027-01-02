@@ -285,3 +285,7 @@ Author asked whether the method gains anything over widening Le Page, and to mak
 ## Worked examples for every edge; multi-step hops, 2027-01-01
 
 Author: the blind-face map is a result; the appendix gets a worked example for every edge. Built for all 45 edges and all corners (exhibits/delone_edge_examples.md), clean cells only. Le Page sees a near-symmetry on all 28 raising edges and on none of the 17 blind ones. Multi-step: the only double-blind corners are 3 in the generic triclinic sort (opposite Selling parameters both near zero): frames split over 3 reduced cells and Le Page sees nothing.
+
+## agentsg baseline on the edges, 2027-01-01
+
+Author: the lattice symmetry and coset code is in agentsg; re-run the edge examples through it. Result (exhibits/agentsg_baseline_edges.md): blind cases complete 8, none 10 at both tolerances (misses: all six aP S22->S23, mC S16/S17->S19, triclinic case); raising complete 26 of 28 when widened (tI->cF S05/S06->S02 missed, to inspect).
