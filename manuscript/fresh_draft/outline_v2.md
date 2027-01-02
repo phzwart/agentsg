@@ -2,7 +2,7 @@
 
 Reindexing operators are the cosets of a crystal's symmetry within the groupoid of its lattice's reduced cells.
 
-Premise: reindexing is a groupoid-coset problem. Group cosets cover one reduced cell; the groupoid covers them all. Other methods enter as context, to show which guarantees each already has.
+Premise: reindexing is a groupoid-coset problem. Other methods enter as context, to show which guarantees each already has.
 
 ## 1. Introduction
 
@@ -23,7 +23,7 @@ Premise: reindexing is a groupoid-coset problem. Group cosets cover one reduced 
 
 1. The tie rule: a tie counts only where the crystal's symmetry forces it.
 2. Building the closure of reduced cells.
-3. The procedure: snap at twice the tolerance, build the closure, sort by the crystal's symmetry, filter at the tolerance.
+3. The procedure, in four steps: snap, build the closure, sort by the crystal's symmetry, filter (the tolerances are set in C3).
 4. The face-offset generator for test cells on each edge.
 5. Baselines, reimplemented from their papers.
 6. Real crystals.
@@ -40,21 +40,24 @@ Premise: reindexing is a groupoid-coset problem. Group cosets cover one reduced 
    - A blind edge is a groupoid step: both sides keep the same group, and the operator is an arrow between two reduced cells that lies in neither group.
    - A path that mixes both, such as the three double-blind triclinic corners, composes cosets and arrows.
    - Where two blind-joined sorts share a higher sort, the arrow factors up to the supergroup face and back down. A group method recovers it once its snap is wide enough to reach that face, which accounts for the blind cases the baselines catch.
-   - Widened far enough, the snap always reaches back, so the fixed list of 6,096 matrices always holds the answer, at a fraction of a bounded search to entries of 3.
-6. **C6.** The census of the PDB.
+6. **The fixed list (to do).** Widened far enough, the snap always reaches back, so the fixed list of 6,096 matrices always holds the answer, at a fraction of the cost of a bounded search to entries of 3.
+7. **C6.** The census of the PDB.
 
 ## 5. Discussion
 
 1. What the guarantee buys.
-2. The cost of checking against a bounded search.
-3. The open snap bound, which touches only the labels.
+2. The open snap bound, which touches only the labels.
 
 ## Appendix
 
 1. The proofs.
-2. The fixed list of 6,096 matrices.
+2. The 6,096 matrices, listed.
 3. A worked example for every edge and corner of the Delone graph.
 
 ## Supporting information
 
 Code and scripts, referenced by section.
+
+## To do
+
+1. The fixed list of 6,096 as a result: check that it holds every true operator on every edge and corner case, on the extremes (fats, silver behenate, plates) and on the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; give it a claim number.
