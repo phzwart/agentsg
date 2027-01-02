@@ -241,3 +241,7 @@ C2 reworded without coined terms and agreed: "For a reference cell and a toleran
 ## C3 reworded, 2027-01-01
 
 Author: the two delta / one delta point is the claim. C3 now reads: "Snapping at twice the tolerance, then filtering at the tolerance, is sufficient, and the factor of two cannot be dropped." Caveat recorded: the proof covers all loops within twice the tolerance; the procedure uses the twofolds among them (exact for twofolds, first order for 3, 4, 6).
+
+## C3 completeness, 2027-01-01
+
+Author: the snapped symmetry can sit more than twice the tolerance away (combined effect of several twofolds), and that does not matter, because the filter at the tolerance follows; completeness stays. Recorded under C3, with the one condition completeness needs: the group must contain every loop priced within twice the tolerance, guaranteed by generating it from all such loops (finite, A6/A7), not only the twofolds.
