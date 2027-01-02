@@ -1,0 +1,10 @@
+Face cell: 30, 40, 50 A, beta 126.87 deg; band 14.8% (3 deg)
+     t   A reduced to   B reduced to  truth  Le Page  missed    C3   cheapest true op
+  0.0%           same          other     16        0      16    ok     0.28% not in K
+  0.2%          other          other     16       16       0    ok         0.61% in K
+  0.5%           same          other     16        0      16    ok     0.75% not in K
+  1.0%           same          other     16        0      16    ok     1.50% not in K
+  2.0%           same          other     16        0      16    ok     2.51% not in K
+  4.0%           same          other     16        0      16    ok     4.60% not in K
+  6.0%           same          other     16        0      16    ok     8.01% not in K
+  8.0%           same          other     12        0      12    ok     9.99% not in K

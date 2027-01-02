@@ -269,3 +269,7 @@ Author: derive the onset on the Delone-sort graph, one first-order price-to-face
 ## C5 as a result, 2027-01-01
 
 Author: C5 is a result that follows from C1. Written up as a result to place: the closure exceeds Le Page when a path on the Delone-sort graph within the band uses a non-symmetry hop; procedure to generate such cases synthetically from unforced faces. Placement open.
+
+## First C5 synthetic case, 2027-01-01
+
+Monoclinic face case (exhibits/c5_face_case.md). The face turned out to be a hidden tetragonal lattice, so the naive Le Page miss is not fair. Finding: in mP every unforced zero raises the lattice symmetry, so Le Page sees every ambiguity near mP; real trouble must come from faces that raise no symmetry (triclinic accidental zeros, possibly centred monoclinic sorts). Le Page baseline must include the conventional-cell step.
