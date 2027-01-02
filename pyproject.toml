@@ -42,6 +42,7 @@ agentsg = [
   "serve/*.md",
   "serve/*.html",
   "cell/*.html",
+  "explorer/*.html",
   "cell/data/*.json",
 ]
 

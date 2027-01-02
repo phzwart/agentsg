@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space group explorer</title>
+<meta name="claude:search" content="Interactive 3D viewer for crystallographic space groups and unit cells. Choose any space group or setting, type the cell dimensions, and turn the cell with its symmetry axes, planes, inversion centres and symmetry-equivalent copies. Protein Data Bank cells can be chosen from a pull-down list. Click an element to watch its operation act. Like an International Tables diagram in three dimensions; a space-group simulator and unit cell visualiser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131014);--ink:light-dark(#1c1518,#f1ebee);--soft:light-dark(#665b60,#b3a6ac);--line:light-dark(#ddd5d8,#3a3036);--field:light-dark(#f6f2f3,#211a1f);--band:light-dark(#7a1230,#4d0c20);--key:light-dark(#7a1230,#ff9db3);
+--r2:light-dark(#1465d8,#6ea8ff);--r3:light-dark(#0a8a4a,#4fd08a);--r4:light-dark(#d9480f,#ff8a4c);--r6:light-dark(#7c3bd0,#b98cff);--mir:light-dark(#b07a00,#e8b93a);--gli:light-dark(#0088a0,#45c5da);--inv:light-dark(#1c1518,#f1ebee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.hm{font-family:"STIX Two Text",Georgia,serif}.hm i{font-style:italic}.hm .bar{text-decoration:overline;text-decoration-thickness:.06em}.hm sub{font-size:.62em;line-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:372px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;background:var(--band);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+header h1{margin:0;font-size:40px;font-weight:500;line-height:1.05}
+header p{margin:0;font-size:14px;max-width:70ch}
+header p b{font-weight:600}
+#find{position:relative;margin-left:auto;width:min(330px,100%)}
+#q{width:100%;height:44px;border:0;border-radius:6px;padding:0 14px;background:#fff;color:#1c1518;font-size:16px}
+#q::placeholder{color:#766a6f}
+#hits{position:absolute;z-index:9;top:48px;left:0;right:0;max-height:min(380px,60vh);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 28px #0004}
+#hits button{display:flex;gap:10px;width:100%;min-height:44px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 14px}
+#hits button:hover,#hits button.on{background:var(--field)}
+#hits .n{width:2.2em;color:var(--soft);font-size:14px}#hits .hm{font-size:18px}#hits small{margin-left:auto;color:var(--soft);font-size:13px;text-align:right}
+#hits p{margin:0;padding:12px 14px}
+</style>
+<div id="app">
+<header>
+  <h1 class="hm" id="sym">Space group explorer</h1>
+  <p id="facts">Loading the space-group tables…</p>
+  <div id="find"><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Find a space group, or paste a cell" placeholder="96, P21/c or a CRYST1 line"><div id="hits" hidden></div></div>
+</header>
+
+<style>
+#side{overflow:auto;border-right:1px solid var(--line);padding:4px 20px 28px}
+#side section{padding:16px 0;border-bottom:1px solid var(--line)}#side section:last-child{border:0}
+h2{font-size:15px;font-weight:600;margin:0 0 10px}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+select,.num{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:0 10px;font-size:16px;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.par label{font-size:14px;color:var(--soft);display:block;margin-bottom:3px}
+.par input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--key)}
+.par.tied .num{border-style:dashed;color:var(--soft);background:none}.par.tied input[type=range]{visibility:hidden}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:22px;background:none;font-size:15px}
+.chip::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--c,var(--key));flex:none}
+.chip[aria-pressed=true]{border-color:var(--c,var(--key))}.chip[aria-pressed=true]::before{background:var(--c,var(--key))}
+.chip small{color:var(--soft);font-size:13px}
+#err{color:var(--key);font-size:14px;margin:8px 0 0}
+#ops{columns:2;column-gap:12px;list-style:none;margin:0;padding:0;counter-reset:o}
+#ops li{break-inside:avoid}
+#ops button{width:100%;min-height:36px;text-align:left;background:none;border:0;border-radius:4px;padding:4px 6px;font-size:14px;overflow-wrap:anywhere}
+#ops button:hover{background:var(--field)}#ops button.on{background:var(--key);color:var(--bg)}
+#ops small{display:block;font-size:13px;opacity:.72}
+.plain{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 14px}
+.plain:hover{background:var(--field)}.plain[aria-pressed=true]{background:var(--key);color:var(--bg);border-color:var(--key)}
+</style>
+<div id="side">
+  <section id="pdb"><h2><label for="pq">Cell from the PDB</label></h2>
+    <div class="combo"><input class="num" id="pq" role="combobox" aria-expanded="false" aria-controls="plist" autocomplete="off" spellcheck="false" placeholder="Loading cells…"><button class="plain" id="pprev" aria-label="Previous PDB entry">‹</button><button class="plain" id="pnext" aria-label="Next PDB entry">›</button></div>
+    <div id="plist" hidden><select id="psort" aria-label="Order"><option value="id">By PDB ID</option><option value="up">Smallest volume first</option><option value="dn">Largest volume first</option><option value="near">Closest edges to the current cell</option></select><div id="pscroll" tabindex="-1"><div id="prow"></div></div></div>
+    <p class="note" id="pnote"></p>
+    <p class="note" id="psrc"></p>
+    <h2 style="margin-top:16px"><label for="preset">Small-molecule and mineral cells</label></h2><select id="preset"></select><p class="note">Typical published values, rounded.</p></section>
+  <section><h2><label for="setting">Setting</label></h2><select id="setting"></select><p class="note" id="hall"></p></section>
+  <section><h2>Unit cell</h2><div class="grid3" id="cell"></div><p id="err" hidden></p><p class="note" id="tie"></p>
+  </section>
+  <style>
+  #pdb{position:relative}.combo{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px}
+  #pq{background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23887' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:30px}
+  .combo .plain{padding:0;font-size:18px}
+  #plist{margin-top:6px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  #psort{border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14px}
+  #pscroll{height:308px;overflow-y:auto;position:relative}#pscroll p{margin:0;padding:12px;font-size:14px}
+  #prow button{position:absolute;left:0;right:0;height:44px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:3px 10px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 8px;align-items:center;line-height:1.2}
+  #prow button:hover,#prow button.on{background:var(--field)}#prow b{font-weight:600}#prow span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#prow small{font-size:13px;color:var(--soft);display:block}
+  </style>
+  <section><h2>Starting copy</h2><div class="grid3" id="pos"></div><p class="note" id="site"></p></section>
+  <section><h2>Symmetry elements</h2><div class="row" id="chips"></div><p class="note" id="elnote"></p></section>
+  <section><h2>Show</h2><div class="row" id="shows"></div><p class="note" id="asunote"></p></section>
+  <section><h2>General position</h2><ol id="ops"></ol><p class="note" id="opnote"></p></section>
+</div>
+
+<style>
+#stage{position:relative;overflow:hidden;background:var(--bg)}
+#stage canvas{display:block;position:absolute;left:0;touch-action:none}
+#views{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#views>*{pointer-events:auto;padding:0 12px;width:auto}
+#sel{position:absolute;left:12px;bottom:12px;max-width:min(560px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#sel p{margin:0;font-size:14px;flex:1 1 240px}#sel b{font-size:16px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:5px;padding:5px 9px;font-size:13px;white-space:nowrap}
+@media(max-width:860px){#app{display:block;height:auto}#stage{height:56vh;min-height:360px;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}#side{border:0;overflow:visible;padding-inline:16px}header{padding-inline:16px}header h1{font-size:34px}#app{display:flex;flex-direction:column}#stage{order:1}#side{order:2}header{position:relative;z-index:5}#find{margin-left:0}}
+@media(max-width:860px) and (max-height:700px){#stage{position:relative}}
+</style>
+<div id="stage" aria-label="Three-dimensional view of the unit cell">
+  <div id="views"></div><div id="sel" hidden></div><div id="tip" hidden></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z), D=720;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- symbols ---------- */
+// "P 1 21/c 1" -> italic letters, screw subscripts, overbars
+const hm=s=>s.split(' ').map(t=>t.split('/').map(u=>{
+  let m=/^([2346])([1-5])(.*)$/.exec(u); const it=x=>esc(x).replace(/[A-Za-z]+/g,'<i>$&</i>');
+  if(m) return m[1]+'<sub>'+m[2]+'</sub>'+it(m[3]);
+  m=/^-(\d)(.*)$/.exec(u); return m?'<span class="bar">'+m[1]+'</span>'+it(m[2]):it(u)}).join('/')).join('\u2009');
+const el2=s=>/_/.test(s)?s.replace(/(\d)_(\d)/,'$1<sub>$2</sub>'):s[0]=='-'?'<span class="bar">'+s[1]+'</span>':'<i>'+s+'</i>'.replace(/<i>(\d)<\/i>/,'$1');
+const symHtml=s=>'<span class="hm">'+(/^\d$/.test(s)?s:el2(s))+'</span>';
+const fr=v=>{v=Math.round(v)/D; if(Math.abs(v-Math.round(v))<1e-9) return ''+Math.round(v);
+  for(const d of [2,3,4,6,8,12,5,10,16,24]) if(Math.abs(v*d-Math.round(v*d))<1e-9) return Math.round(v*d)+'/'+d; return v.toFixed(3)};
+const TAG={1:'origin choice 1',2:'origin choice 2',H:'hexagonal axes',R:'rhombohedral axes'};
+const ORD=s=>+(/\d/.exec(s)||[0])[0];
+const col=s=>s=='-1'?'inv':s=='m'?'mir':/[a-z]/.test(s)?'gli':'r'+ORD(s);
+const probe=document.body.appendChild(document.createElement('i')); probe.hidden=true;
+const css=n=>{probe.style.color='var(--'+n+')'; const m=getComputedStyle(probe).color.match(/[\d.]+/g); return new T.Color(m[0]/255,m[1]/255,m[2]/255)};
+
+/* ---------- state ---------- */
+const PRE=[['α-Quartz',154,'',[4.91,4.91,5.41,90,90,120]],['Calcite',167,'H',[4.99,4.99,17.06,90,90,120]],['Ice Ih',194,'',[4.51,4.51,7.35,90,90,120]],['Rutile',136,'',[4.59,4.59,2.96,90,90,90]],['Rock salt',225,'',[5.64,5.64,5.64,90,90,90]],['Diamond',227,'1',[3.57,3.57,3.57,90,90,90]],['Garnet (pyrope)',230,'',[11.46,11.46,11.46,90,90,90]]];
+let S={hall:'P 4nw 2abw',pdb:'193L',cell:[78.54,78.54,37.77,90,90,90],x:[.17,.09,.06],off:null,show:{copies:1,asu:0,outline:1,atoms:0},n:1,persp:0};
+let MAT=[],G=[],g=null,sel=null,drawn=[],M=null,Mi=null,R0=1,last=null;
+
+const NAMES=['a','b','c','α','β','γ'];
+// representative index for each of the six parameters, or a fixed angle
+const TIE={tric:[0,1,2,3,4,5],monoa:[0,1,2,3,-90,-90],monob:[0,1,2,-90,4,-90],monoc:[0,1,2,-90,-90,5],ortho:[0,1,2,-90,-90,-90],tetra:[0,0,2,-90,-90,-90],hex:[0,0,2,-90,-90,-120],rhomb:[0,0,0,3,3,3],cubic:[0,0,0,-90,-90,-90]};
+const TIETXT={tric:'All six parameters are free.',monoa:'α is free; β and γ are fixed at 90°.',monob:'β is free; α and γ are fixed at 90°.',monoc:'γ is free; α and β are fixed at 90°.',ortho:'Three free lengths, all angles 90°.',tetra:'The four-fold axis makes b equal a.',hex:'The axis along c makes b equal a and γ 120°.',rhomb:'The three-fold along [1 1 1] leaves one length and one angle.',cubic:'The four body-diagonal three-folds leave one length.'};
+const tie=c=>TIE[g.cls].map(t=>t<0?-t:c[t]);
+const metric=c=>{const[a,b,cc]=c,[ca,cb,cg]=c.slice(3).map(d=>Math.abs(d-90)<1e-12?0:Math.cos(d*Math.PI/180)),sg=Math.sqrt(1-cg*cg),k=1-ca*ca-cb*cb-cg*cg+2*ca*cb*cg;
+  if(!(k>1e-4)||!c.every(v=>v>0)) return null; const v=Math.sqrt(k);
+  return new T.Matrix3().set(a,b*cg,cc*cb,0,b*sg,cc*(ca-cb*cg)/sg,0,0,cc*v/sg)};
+const C=f=>V(...f).applyMatrix3(M);
+const row=(m,i,v)=>m[i]*v[0]+m[i+1]*v[1]+m[i+2]*v[2];
+const mul=(W,v)=>[row(W,0,v),row(W,3,v),row(W,6,v)];
+const cart=W=>new T.Matrix3().set(...W).premultiply(M).multiply(Mi);
+const mod=x=>{x-=Math.floor(x);return x>1-1e-7?0:x};
+
+/* ---------- three ---------- */
+const stage=$('stage'),scene=new T.Scene(),cam=new T.PerspectiveCamera(9,1,.01,1e6);cam.up.set(0,0,1);
+let ren; try{ren=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('tip').hidden=false;$('tip').textContent='This browser cannot start WebGL, so the 3D view is off.'}
+const ctl={target:V(0,0,0)}; let orbit=null;
+if(ren){ren.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(ren.domElement);orbit=new T.OrbitControls(cam,ren.domElement);orbit.enableDamping=false;orbit.addEventListener('change',()=>dirty=true)}
+scene.add(cam,new T.HemisphereLight(0xffffff,0x8a8088,.75));const sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(-1,1.4,1);cam.add(sun);
+const gCell=new T.Group,gEl=new T.Group,gCopy=new T.Group,gAsu=new T.Group,gSel=new T.Group;scene.add(gCell,gEl,gCopy,gAsu,gSel);
+let dirty=true;
+const wipe=o=>{for(const c of [...o.children]){o.remove(c);c.traverse(k=>{k.geometry&&!k.geometry.keep&&k.geometry.dispose();k.material&&!k.material.keep&&(k.material.map&&k.material.map.dispose(),k.material.dispose())})}};
+const cyl=new T.CylinderGeometry(1,1,1,10,1);cyl.keep=1;const ball=new T.SphereGeometry(1,20,14);ball.keep=1;const cone=new T.ConeGeometry(1,1,14);cone.keep=1;
+const rod=(p,q,r,mat,geo=cyl)=>{const d=q.clone().sub(p),m=new T.Mesh(geo,mat);m.position.copy(p).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());m.scale.set(r,d.length(),r);return m};
+const label=(t,c)=>{const k=document.createElement('canvas');k.width=k.height=96;const x=k.getContext('2d');x.font='italic 500 76px "STIX Two Text",Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#'+c.getHexString();x.fillText(t,48,48);
+  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(k),depthTest:false}));s.scale.setScalar(R0*.16);s.renderOrder=9;return s};
+
+// A chiral marker: four unequal arms, so a mirrored copy looks different.
+function merge(parts,flip){const P=[],N=[],K=[],I=[];let o=0;
+  for(const[geo,mx,c]of parts){const q=geo.clone().applyMatrix4(mx),p=q.attributes.position,n=q.attributes.normal;
+    for(let i=0;i<p.count;i++){P.push(flip?-p.getX(i):p.getX(i),p.getY(i),p.getZ(i));N.push(flip?-n.getX(i):n.getX(i),n.getY(i),n.getZ(i));K.push(c.r,c.g,c.b)}
+    const x=q.index.array;for(let i=0;i<x.length;i+=3)I.push(o+x[i],o+x[i+(flip?2:1)],o+x[i+(flip?1:2)]);o+=p.count}
+  const b=new T.BufferGeometry;b.setAttribute('position',new T.Float32BufferAttribute(P,3));b.setAttribute('normal',new T.Float32BufferAttribute(N,3));b.setAttribute('color',new T.Float32BufferAttribute(K,3));b.setIndex(I);b.keep=1;return b}
+const HAND=[new T.Color('#b3173f'),new T.Color('#5b7c8d')];
+function marker(h){const c=HAND[h],w=new T.Color('#f4eef0'),k=new T.Color('#3a2e33'),l=c.clone().lerp(w,.5),s=new T.SphereGeometry(1,16,12),y=new T.CylinderGeometry(.11,.11,1,8),out=[];
+  const put=(v,r,cc)=>{out.push([s,new T.Matrix4().compose(v,new T.Quaternion,V(r,r,r)),cc]);const L=v.length();if(L>.01)out.push([y,new T.Matrix4().compose(v.clone().multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(V(0,1,0),v.clone().normalize()),V(1,L,1)),c])};
+  put(V(0,0,0),.36,c);put(V(0,0,1),.42,c);put(V(.94,0,-.33),.3,k);put(V(-.47,.82,-.33),.27,w);put(V(-.38,-.66,-.27),.2,l);return merge(out,h)}
+const MK=[marker(0),marker(1)];
+const lam=(c,o={})=>new T.MeshLambertMaterial({color:c,...o});
+const mkMat=new T.MeshLambertMaterial({vertexColors:true});mkMat.keep=1;
+const FL=new T.Matrix4().makeScale(-1,1,1);
+
+/* ---------- geometry of the elements inside the closed cell ---------- */
+const inCell=p=>p.every(v=>v>-1e-6&&v<1+1e-6), SH=[];for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)for(let k=-2;k<3;k++)SH.push([i,j,k]);
+const CORN=[0,1,2,3,4,5,6,7].map(i=>[i&1,i>>1&1,i>>2&1]),EDGE=[];CORN.forEach((a,i)=>[1,2,4].forEach(b=>i&b||EDGE.push([a,CORN[i|b]])));
+const kind=s=>s[0]=='-'?'point':/^\d/.test(s)?'line':'plane';
+function place(){ // fractional geometry only, independent of the cell metric
+  const out=[],seen=new Set;
+  g.els.forEach((e,ei)=>{const[s,,ax,loc,,host]=e,k=kind(s);
+    // A 2 or 3 sitting on a higher axis of the same line is drawn as that axis.
+    if(host&&!/^-/.test(host)) return;
+    const l=loc.map(v=>v/D), add=(key,o)=>{key=s+key;if(!seen.has(key)){seen.add(key);out.push({e,ei,s,k,...o})}}, r=p=>p.map(v=>Math.round(v*1e4)||0).join();
+    if(k=='plane'){const dot=p=>ax[0]*p[0]+ax[1]*p[1]+ax[2]*p[2],c0=dot(l),vals=CORN.map(dot),lo=Math.min(...vals),hi=Math.max(...vals);
+      for(let c=c0-Math.floor(c0-lo+1e-9);c<hi+1e-6;c++){const pts=[];
+        for(const[a,b]of EDGE){const u=dot(a)-c,w=dot(b)-c;if(Math.abs(u)<1e-7)pts.push(a);if(Math.abs(w)<1e-7)pts.push(b);if(u*w<-1e-12){const t=u/(u-w);pts.push(a.map((v,i)=>v+t*(b[i]-v)))}}
+        const uq=[...new Map(pts.map(p=>[r(p),p])).values()];if(uq.length<3)continue;
+        const sh=SH.find(L=>Math.abs(dot(L)-(c-c0))<1e-6)||[0,0,0];add(r([...ax,c]),{poly:uq,at:l.map((v,i)=>v+sh[i])})}
+    }else for(const L of SH){const p=l.map((v,i)=>v+L[i]);
+      if(k=='point'){if(inCell(p))add(r(p)+ax.join(),{at:p});continue}
+      let t0=-1e9,t1=1e9;for(let i=0;i<3;i++){if(!ax[i]){if(p[i]<-1e-7||p[i]>1+1e-7)t1=-2e9;continue}const u=-p[i]/ax[i],w=(1-p[i])/ax[i];t0=Math.max(t0,Math.min(u,w));t1=Math.min(t1,Math.max(u,w))}
+      if(t1-t0>1e-6){const P=p.map((v,i)=>v+t0*ax[i]),Q=p.map((v,i)=>v+t1*ax[i]);add(r(P)<r(Q)?r(P)+r(Q):r(Q)+r(P),{p:P,q:Q,at:P})}}
+  });return out}
+
+/* ---------- International Tables glyphs for the axis ends ---------- */
+const glyphs={};
+function glyph(s){if(glyphs[s])return glyphs[s];const n=ORD(s),k=+(s.split('_')[1]||0),shp=[];
+  const poly=a=>new T.Shape(a.map(p=>new T.Vector2(...p))),bar=(a,b,w=.13)=>{const d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(...d),u=[-d[1]/L*w,d[0]/L*w];shp.push(poly([[a[0]+u[0],a[1]+u[1]],[a[0]-u[0],a[1]-u[1]],[b[0]-u[0],b[1]-u[1]],[b[0]+u[0],b[1]+u[1]]]))};
+  if(n==2){const a=[];for(let i=0;i<=16;i++){const t=i/16*2-1;a.push([t*1.3,.55*(1-t*t)])}for(let i=15;i>0;i--){const t=i/16*2-1;a.push([t*1.3,-.55*(1-t*t)])}shp.push(poly(a));
+    if(k)for(const q of[1,-1]){bar([0,0],[0,q*1.7]);bar([0,q*1.7],[q*.8,q*1.25])}}
+  else{shp.push(poly([...Array(n)].map((_,i)=>[Math.cos(2*Math.PI*i/n),Math.sin(2*Math.PI*i/n)])));
+    if(k)for(let i=0;i<n;i++){const a=2*Math.PI*i/n,x=Math.cos(a),y=Math.sin(a),h=n/2-k,sg=h?-Math.sign(h):i%2?-1:1,L=1.1,hk=h?L*(.35+.25*Math.abs(h)):.55;bar([x*.9,y*.9],[x*(1+L),y*(1+L)]);bar([x*(1+L),y*(1+L)],[x*(1+L*.78)-y*sg*hk,y*(1+L*.78)+x*sg*hk])}}
+  const q=new T.ShapeGeometry(shp);q.keep=1;return glyphs[s]=q}
+function frame(nv){let best=null;for(const f of[[1,0,0],[0,1,0],[0,0,1]]){const u=C(f).normalize();if(Math.abs(u.dot(nv))<.9){best=u;break}}const u=best.addScaledVector(nv,-best.dot(nv)).normalize();return[u,nv.clone().cross(u)]}
+function glyphAt(s,p,nv,size,mat){const o=new T.Group,q=glyph(s);for(const d of[1,-1]){const n=nv.clone().multiplyScalar(d),[u,v]=frame(n),m=new T.Mesh(q,mat);m.matrixAutoUpdate=false;m.matrix.makeBasis(u.multiplyScalar(size),v.multiplyScalar(size),n.multiplyScalar(size)).setPosition(p);o.add(m)}return o}
+
+function shape(o,c,bold){ // one element, as a group carrying its pick target
+  const grp=new T.Group,r=R0*(bold?.0075:.0038),mat=new T.MeshBasicMaterial({color:c}),pick=(mesh,pr)=>{mesh.visible=false;mesh.userData={o,pr};grp.add(mesh);if(!bold)picks.push(mesh)};
+  if(o.k=='line'){const p=C(o.p),q=C(o.q),d=q.clone().sub(p).normalize(),x=R0*.035,A=p.addScaledVector(d,-x),B=q.addScaledVector(d,x),gs=R0*(bold?.036:.027)*(ORD(o.s)==2?.85:1);
+    grp.add(rod(A,B,r,mat));grp.add(glyphAt(o.s,A,d,gs,mat),glyphAt(o.s,B,d,gs,mat));pick(rod(A,B,R0*.022,mat),1)}
+  else if(o.k=='point'){const p=C(o.at),m=new T.Mesh(ball,mat);m.position.copy(p);m.scale.setScalar(R0*(bold?.026:.016));grp.add(m);
+    if(o.e[2].length){const d=C(o.e[2]).normalize().multiplyScalar(R0*.07);grp.add(rod(p.clone().sub(d),p.clone().add(d),r,mat))}
+    const h=new T.Mesh(ball,mat);h.position.copy(p);h.scale.setScalar(R0*.032);pick(h,2)}
+  else{const P=o.poly.map(C),c0=P.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/P.length);let nv=null;
+      for(let i=1;i<P.length&&!nv;i++)for(let j=i+1;j<P.length;j++){const x=P[i].clone().sub(P[0]).cross(P[j].clone().sub(P[0]));if(x.length()>1e-6*R0*R0){nv=x.normalize();break}}
+      const[u,v]=frame(nv),an=p=>{const d=p.clone().sub(c0);return Math.atan2(d.dot(v),d.dot(u))};P.sort((a,b)=>an(a)-an(b));
+      const b=new T.BufferGeometry().setFromPoints(P),I=[];for(let i=1;i<P.length-1;i++)I.push(0,i,i+1);b.setIndex(I);
+      const m=new T.Mesh(b,new T.MeshBasicMaterial({color:c,transparent:true,opacity:bold?.3:.13,side:T.DoubleSide,depthWrite:false}));m.userData={o,pr:0};grp.add(m);if(!bold)picks.push(m);
+      P.forEach((p,i)=>grp.add(rod(p,P[(i+1)%P.length],r*.7,mat)));
+      if(o.e[4]){const t=C(o.e[4].map(x=>x/D)),q=c0.clone().add(t),L=t.length(),h=Math.min(L*.4,R0*.06);grp.add(rod(c0,q,r*1.3,mat),rod(q.clone().addScaledVector(t,-h/L),q,h*.35,mat,cone))}}
+  return grp}
+
+/* ---------- drawing ---------- */
+let picks=[];
+const groupsOf=()=>{const m=new Map;for(const o of drawn){if(!m.has(o.s))m.set(o.s,[]);m.get(o.s).push(o)}return m};
+const RANK=s=>{const k=kind(s);return k=='line'?10-ORD(s)+(s.includes('_')?.5:0):k=='plane'?(s=='m'?11:12):s=='-1'?13:14};
+function defaults(){const m=groupsOf(),off={};let left=34;for(const[s,a]of[...m].sort((p,q)=>RANK(p[0])-RANK(q[0]))){const big=kind(s)=='plane'?a.length*3:kind(s)=='point'?a.length*.8:a.length;if(big<=left||left==34)left-=Math.min(big,left);else off[s]=1}return off}
+function drawEls(){wipe(gEl);picks=[];for(const o of drawn)if(!S.off[o.s])gEl.add(shape(o,css(col(o.s))));dirty=true}
+function drawCell(){wipe(gCell);const ink=css('ink'),sf=css('line'),N=S.n,A=[ink,ink,ink];
+  const mat=lam(ink),thin=new T.LineBasicMaterial({color:sf}),pts=[];
+  if(S.show.outline){if(N>1)for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)pts.push(C([i,j,0]),C([i,j,N]),C([i,0,j]),C([i,N,j]),C([0,i,j]),C([N,i,j]));
+    if(pts.length)gCell.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),thin));
+    for(const[a,b]of EDGE){const ax=a.every(v=>!v)?b.indexOf(1):-1;gCell.add(rod(C(a),C(b),R0*(ax<0?.003:.0065),ax<0?mat:lam(A[ax])))}}
+  [[1,0,0],[0,1,0],[0,0,1]].forEach((f,i)=>{const p=C(f),d=p.clone().normalize(),l=label('abc'[i],A[i]);l.position.copy(p).addScaledVector(d,R0*.13);gCell.add(l)});
+  dirty=true}
+let mult=1,scaleM=1;
+function drawCopies(){wipe(gCopy);const N=S.n,uq=new Map,lists=[[],[]];
+  for(const o of g.ops){const f=mul(o.W,S.x).map((v,i)=>mod(v+o.w[i])),k=f.map(v=>mod(Math.round(v*2e4)/2e4).toFixed(4)).join();uq.has(k)||uq.set(k,f);
+    const h=o.det<0?1:0;if(S.show.atoms&&uq.get(k)!==f)continue;
+    const a=f.map(v=>{const r=[];for(let i=0;i<=N;i++)if(v+i<=N+1e-6)r.push(v+i);return r});
+    for(const x of a[0])for(const y of a[1])for(const z of a[2])lists[h].push([o,[x,y,z]])}
+  mult=uq.size;const V0=M.determinant();scaleM=Math.cbrt(V0/g.ops.length)*.2;scaleM=Math.min(scaleM,R0*.075);
+  if(S.show.copies)lists.forEach((a,h)=>{if(!a.length)return;const at=S.show.atoms,im=new T.InstancedMesh(at?ball:MK[h],at?lam(HAND[0]):mkMat,a.length),s=at?scaleM*.7:scaleM;
+    a.forEach(([o,f],i)=>{const m=new T.Matrix4;if(!at){m.setFromMatrix3?m.setFromMatrix3(o.Q):0;if(h)m.multiply(FL)}m.scale(V(s,s,s)).setPosition(C(f));im.setMatrixAt(i,m)});im.frustumCulled=false;gCopy.add(im)});
+  const nn=g.ops.length,st=nn/mult;
+  $('site').textContent=`${mult} equivalent position${mult>1?'s':''} per cell. `+(st>1?`Special position: ${st} operations leave this point where it is.`:'General position: no operation but the identity leaves this point where it is.');
+  drawAsu();dirty=true}
+
+/* Dirichlet domain of the starting copy: all points nearer to it than to any equivalent (agentsg.asu). */
+function domain(){const p0=C(S.x),im=[];for(const o of g.ops){const f=mul(o.W,S.x).map((v,i)=>mod(v+o.w[i])-S.x[i]);for(const L of SH){const d=C(f.map((v,i)=>v+L[i])),l=d.length();if(l>R0*1e-4)im.push([d,l])}}
+  im.sort((a,b)=>a[1]-b[1]);const B=R0*4,c=CORN.map(k=>V(...k.map(v=>(v*2-1)*B)));let F=[[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6],[0,1,3,2],[4,5,7,6]].map(f=>f.map(i=>c[i].clone()));
+  for(const[d,l]of im){let rad=0;for(const f of F)for(const v of f)rad=Math.max(rad,v.length());if(l/2>rad+1e-9)break;const n=d.clone().multiplyScalar(1/l),h=l/2,eps=R0*1e-7,nf=[],cap=[];let cut=false;
+    for(const f of F)for(const v of f)if(v.dot(n)>h+eps)cut=true;if(!cut)continue;
+    for(const f of F){const q=[];f.forEach((a,i)=>{const b=f[(i+1)%f.length],u=a.dot(n)-h,w=b.dot(n)-h;if(u<=eps)q.push(a);if(Math.abs(u)<=eps)cap.push(a);if(u<-eps&&w>eps||u>eps&&w<-eps){const x=a.clone().lerp(b,u/(u-w));q.push(x);cap.push(x)}});if(q.length>2)nf.push(q)}
+    const uq=[];for(const a of cap)if(!uq.some(b=>b.distanceTo(a)<eps*20))uq.push(a);
+    if(uq.length>2){const m=uq.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/uq.length),u=uq[0].clone().sub(m).normalize(),w=n.clone().cross(u);uq.sort((a,b)=>Math.atan2(a.clone().sub(m).dot(w),a.clone().sub(m).dot(u))-Math.atan2(b.clone().sub(m).dot(w),b.clone().sub(m).dot(u)));nf.push(uq)}
+    F=nf}
+  let vol=0;for(const f of F)for(let i=1;i<f.length-1;i++)vol+=Math.abs(f[0].dot(f[i].clone().cross(f[i+1])))/6;return{F,vol,p0}}
+function drawAsu(){wipe(gAsu);const t=$('asunote');t.textContent='';if(!S.show.asu)return;const{F,vol,p0}=domain(),P=[],E=[],k=css('key');
+  for(const f of F){for(let i=1;i<f.length-1;i++)P.push(f[0],f[i],f[i+1]);f.forEach((a,i)=>E.push(a,f[(i+1)%f.length]))}
+  const m=new T.Mesh(new T.BufferGeometry().setFromPoints(P),new T.MeshBasicMaterial({color:k,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}));
+  gAsu.add(m,new T.LineSegments(new T.BufferGeometry().setFromPoints(E),new T.LineBasicMaterial({color:k})));gAsu.position.copy(p0);
+  const r=M.determinant()/vol;t.textContent=`The region nearer to the starting copy than to any other copy: ${F.length} faces, ${fmt(vol)} Å³, 1/${r.toFixed(Math.abs(r-Math.round(r))<.01?0:2)} of the cell.`+(mult<g.ops.length?' On a special position it holds more than one asymmetric unit.':'')}
+const fmt=v=>v>=1000?Math.round(v).toLocaleString('en-US'):v.toPrecision(4);
+
+/* ---------- operation in motion ---------- */
+let mover=null,act=null;
+function motion(){ // cartesian decomposition of the selected element's operation
+  const W=MAT[sel.e[1]],Q=cart(W),q=Q.elements,s=Math.round(Q.determinant()),c=C(sel.at),d=sel.e[4]?C(sel.e[4].map(v=>v/D)):V(0,0,0);
+  const R=q.map(v=>v*s),cos=T.MathUtils.clamp((R[0]+R[4]+R[8]-1)/2,-1,1),th=Math.acos(cos);let u=V(R[5]-R[7],R[6]-R[2],R[1]-R[3]);
+  if(u.length()<1e-6){const k=sel.k=='plane'?0:1;u=k&&sel.e[2].length?C(sel.e[2]):V(0,0,1);if(!k){const b=[V(R[0]+1,R[1],R[2]),V(R[3],R[4]+1,R[5]),V(R[6],R[7],R[8]+1)];u=b.sort((a,z)=>z.length()-a.length())[0]}}
+  u.normalize();const n=ORD(sel.s)||2,per=sel.k=='plane'||sel.s=='-1'?2:sel.s=='-3'?6:n;
+  act={c,d,u,th,s,per,plane:sel.k=='plane'}}
+function step(t){const{c,d,u,th,s,plane}=act,m=new T.Matrix4,o=new T.Matrix4().makeTranslation(-c.x,-c.y,-c.z);
+  if(plane){const k=-2*t,a=u.x,b=u.y,e=u.z;m.set(1+k*a*a,k*a*b,k*a*e,0,k*a*b,1+k*b*b,k*b*e,0,k*a*e,k*b*e,1+k*e*e,0,0,0,0,1)}
+  else if(s>0)m.makeRotationAxis(u,th*t);
+  else{const a=th>1e-6?Math.min(1,t*2):1,b=th>1e-6?Math.max(0,t*2-1):t;m.makeRotationAxis(u,th*a);const k=1-2*b;m.premultiply(new T.Matrix4().makeScale(k,k,k))}
+  return m.multiply(o).premultiply(new T.Matrix4().makeTranslation(c.x+d.x*t,c.y+d.y*t,c.z+d.z*t))}
+let t0=0,playing=true;
+function pose(t){const p=Math.floor(t)%act.per,f=t-Math.floor(t),e=Math.min(1,f/.72),z=e*e*(3-2*e),m=new T.Matrix4,w=step(1);for(let i=0;i<p;i++)m.premultiply(w);m.premultiply(step(z));
+  const s=scaleM*1.25;mover.matrix.copy(m.multiply(new T.Matrix4().makeScale(s,s,s).setPosition(C(S.x))));dirty=true}
+function select(o,quiet){sel=o;wipe(gSel);mover=null;act=null;const b=$('sel');b.hidden=!o;dirty=true;
+  document.querySelectorAll('#ops button').forEach((k,i)=>k.classList.toggle('on',!!o&&o.op===i));if(!o)return;
+  motion();gSel.add(shape(o,css(col(o.s)),true));mover=new T.Mesh(MK[0],new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));mover.matrixAutoUpdate=false;mover.frustumCulled=false;gSel.add(mover);
+  if(!quiet){t0=performance.now();playing=!still}pose(still?.9:0);
+  b.innerHTML=`<p><b>${symHtml(o.s)}</b> ${describe(o)}</p><button class="plain" id="play" aria-pressed="${playing}">${playing?'Pause':'Play'}</button><button class="plain" id="snap">Move copy onto it</button><button class="plain" id="nosel">Close</button>`;
+  $('play').onclick=()=>{playing=!playing;if(playing)t0=performance.now();$('play').textContent=playing?'Pause':'Play';$('play').setAttribute('aria-pressed',playing)};$('nosel').onclick=()=>select(null);$('snap').onclick=snap}
+const WORD={line:s=>s.includes('_')?'screw axis':'rotation axis',point:s=>s=='-1'?'inversion centre':'rotoinversion point',plane:s=>s=='m'?'mirror plane':'glide plane'};
+const vec=a=>'['+a.join(' ')+']';
+function describe(o){const[s,,ax,,t]=o.e,at='('+o.at.map(v=>fr(v*D)).join(', ')+')',tr=t?'. Translation ('+t.map(fr).join(', ')+')':'';
+  return WORD[o.k](s)+(o.k=='plane'?` through ${at}, equation ${ax.map((v,i)=>v?(v<0?'−':'+')+(Math.abs(v)>1?Math.abs(v):'')+'xyz'[i]:'').join(' ').trim().replace(/^\+/,'').replace(/ +/g,' ')} = ${fr(ax.reduce((a,v,i)=>a+v*o.at[i],0)*D)}`:o.k=='line'?` along ${vec(ax)} through ${at}`:` at ${at}`+(ax.length?`, axis ${vec(ax)}`:''))+tr}
+function snap(){const o=sel,at=C(o.at),p=C(S.x);let q=at;if(o.k=='line'){const d=C(o.e[2]).normalize();q=at.clone().addScaledVector(d,p.clone().sub(at).dot(d))}
+  else if(o.k=='plane'){q=p.addScaledVector(act.u,-p.clone().sub(at).dot(act.u))}
+  S.x=q.applyMatrix3(Mi).toArray().map(v=>{const f=mod(v);for(const d of[1,2,3,4,6,8])if(Math.abs(f*d-Math.round(f*d))<1e-6)return mod(Math.round(f*d)/d);return f});showPos();drawCopies();select(sel,true);save()}
+
+/* ---------- camera ---------- */
+const DIR={a:[1,0,0],b:[0,1,0],c:[0,0,1]};
+function fit(dir){if(!ren||!M)return;const c=C([S.n/2,S.n/2,S.n/2]);let rad=0;for(const k of CORN)rad=Math.max(rad,C(k.map(v=>v*S.n)).distanceTo(c));
+  cam.fov=S.persp?42:7;const as=cam.aspect||1,half=cam.fov*Math.PI/360,dist=rad*1.16/Math.sin(Math.min(half,Math.atan(Math.tan(half)*as)));
+  const d=dir?dir.clone().normalize():cam.position.clone().sub(orbit.target).normalize();cam.near=dist*.02;cam.far=dist*4;cam.updateProjectionMatrix();orbit.target.copy(c);cam.position.copy(c).addScaledVector(d,dist);orbit.update();dirty=true}
+const ISO=()=>V(1,.42,.38);
+// Looking down c: a points down the page and b to the right, as in International Tables.
+const view=k=>{if(k=='r')return fit(ISO());const d=C(DIR[k]).normalize();if(k=='c')d.add(V(1e-4,0,0));fit(d)};
+function size(){if(!ren)return;const top=$('views').offsetHeight+14,w=stage.clientWidth,h=stage.clientHeight-top;if(!w||h<50)return;ren.domElement.style.top=top+'px';ren.setSize(w,h);cam.aspect=w/h;fit()}
+function loop(now){requestAnimationFrame(loop);if(sel&&playing&&mover)pose((now-t0)/1900%act.per);if(dirty&&ren){dirty=false;ren.render(scene,cam)}}
+
+/* ---------- panel ---------- */
+const parse=s=>{s=String(s).trim().replace(',','.');const m=/^(-?[\d.]+)\s*\/\s*([\d.]+)$/.exec(s);return m?m[1]/m[2]:s===''?NaN:+s};
+const LO=Math.log(2),HI=Math.log(400);
+$('cell').innerHTML=NAMES.map((n,i)=>`<div class="par" id="p${i}"><label for="c${i}">${n} ${i<3?'(Å)':'(°)'}</label><input class="num" id="c${i}" inputmode="decimal"><input type="range" id="s${i}" aria-label="${n} slider" ${i<3?`min="${LO}" max="${HI}" step=".002"`:'min="40" max="140" step=".1"'}></div>`).join('');
+$('pos').innerHTML=['x','y','z'].map((n,i)=>`<div class="par"><label for="x${i}">${n}</label><input class="num" id="x${i}" inputmode="text"><input type="range" id="y${i}" min="0" max="1" step=".001" aria-label="${n} slider"></div>`).join('');
+const nice=v=>+v.toFixed(3);
+function showCell(skip){const t=TIE[g.cls];for(let i=0;i<6;i++){const fixed=t[i]!==i;$('p'+i).classList.toggle('tied',fixed);$('c'+i).readOnly=fixed;$('c'+i).tabIndex=fixed?-1:0;if(skip!=='c'+i)$('c'+i).value=nice(S.cell[i]);if(skip!=='s'+i)$('s'+i).value=i<3?Math.log(S.cell[i]):S.cell[i]}$('tie').textContent=TIETXT[g.cls]}
+function showPos(skip){S.x.forEach((v,i)=>{let t=nice(v);for(const d of[3,6])if(Math.abs(v*d-Math.round(v*d))<1e-6&&Math.round(v*d)%d)t=Math.round(v*d)+'/'+d;if(skip!=='x'+i)$('x'+i).value=t;if(skip!=='y'+i)$('y'+i).value=v})}
+for(let i=0;i<6;i++)for(const k of'cs')$(k+i).oninput=e=>{S.pdb='';pdbNote();let v=parse(e.target.value);if(k=='s'&&i<3)v=Math.exp(v);if(k=='s')v=i<3?+v.toPrecision(3):v;const c=[...S.cell];c[i]=v;setCell(tie(c),k+i)};
+for(let i=0;i<3;i++)for(const k of'xy')$(k+i).oninput=e=>{const v=parse(e.target.value);if(!isFinite(v))return;S.x[i]=mod(v);showPos(k+i);drawCopies();if(sel)select(sel,true);save()};
+function setCell(c,skip){const m=c.every(isFinite)&&metric(c),er=$('err');er.hidden=!!m;if(!m){er.textContent=c.every(v=>v>0)?'No cell closes with these three angles. The last valid cell is still drawn.':'Lengths and angles must be positive numbers. The last valid cell is still drawn.';return}
+  S.cell=c;M=m;Mi=m.clone().invert();R0=Math.cbrt(m.determinant())*1.25;showCell(skip);redraw();fit();save()}
+function redraw(){for(const o of g.ops)o.Q=cart(o.W);drawCell();drawEls();drawCopies();if(sel)select(sel,true);facts()}
+function facts(){const v=M.determinant(),n=g.ops.length,im=g.ops.some(o=>o.det<0),ce=g.ops.some(o=>o.xyz=='-x,-y,-z')||g.els.some(e=>e[0]=='-1');
+  $('facts').innerHTML=`No. <b>${g.n}</b>, ${g.sys}, Laue class <span class="hm">${hm(g.laue)}</span>, ${ce?'centrosymmetric':im?'non-centrosymmetric with mirror-image copies':'one hand only (Sohncke)'}<br><b>${n}</b> operation${n>1?'s':''} per cell. Cell volume <b>${fmt(v)}</b> Å³, asymmetric unit <b>${fmt(v/n)}</b> Å³`}
+function chips(){const m=[...groupsOf()].sort((a,b)=>RANK(a[0])-RANK(b[0]));$('chips').innerHTML=m.map(([s,a])=>`<button class="chip" style="--c:var(--${col(s)})" data-s="${s}" aria-pressed="${!S.off[s]}" aria-label="${s} ${WORD[kind(s)](s)}, ${a.length} in the cell">${symHtml(s)}<small>${a.length}</small></button>`).join('');
+  $('elnote').textContent=m.length?'Counts include elements on the cell faces and edges. Click one in the view to run its operation.':'This group has lattice translations only.'}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;S.off[s]=S.off[s]?0:1;b.setAttribute('aria-pressed',!S.off[s]);drawEls();save()};
+const SHOW=[['copies','Copies'],['atoms','As plain atoms'],['asu','Asymmetric unit'],['outline','Cell edges']];
+const shows=()=>$('shows').innerHTML=SHOW.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.show[k]}">${t}</button>`).join('');
+$('shows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S.show[k]=S.show[k]?0:1;shows();k=='outline'?drawCell():drawCopies();save()};
+const VW=[['r','3D'],['a','Down a'],['b','Down b'],['c','Down c']];
+$('views').innerHTML=VW.map(([k,t])=>`<button class="plain" data-v="${k}">${t}</button>`).join('')+'<button class="plain" id="persp">Perspective</button><select id="reps" aria-label="Number of cells shown"><option value="1">1 cell</option><option value="2">2 × 2 × 2</option><option value="3">3 × 3 × 3</option></select>';
+$('views').onclick=e=>{const v=e.target.dataset.v;if(v)view(v)};
+$('persp').onclick=()=>{S.persp=S.persp?0:1;$('persp').setAttribute('aria-pressed',!!S.persp);fit();save()};
+$('reps').onchange=e=>{S.n=+e.target.value;drawCell();drawCopies();fit();save()};
+
+function ops(){const big=g.ops.length>48;$('ops').innerHTML=g.ops.map((o,i)=>{const s=o.ei>=0?g.els[o.ei][0]:i?'t':'1';return`<li><button data-i="${i}"${o.ei<0?' disabled':''}>${esc(o.xyz)}<small>${s=='t'?'centring translation':s=='1'?'identity':symHtml(s)+' '+WORD[kind(s)](s)}</small></button></li>`}).join('');
+  $('opnote').textContent='Click an operation to see it act on the starting copy.'}
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,o=g.ops[i],e0=g.els[o.ei],d=drawn.find(k=>k.ei===o.ei)||drawn.find(k=>k.e[2].join()==e0[2].join()&&k.k!='point'&&k.e[5]!==0)||null;
+  const host=d&&d.ei===o.ei?d:hosted(o.ei);if(host)select({...host,op:i})};
+// An axis drawn as part of a higher one still runs its own operation.
+function hosted(ei){const e=g.els[ei],l=e[3].map(v=>v/D),ax=e[2];for(const o of drawn){if(o.k!='line'&&o.k!='point')continue;for(const L of SH){const d=o.at.map((v,i)=>v-l[i]-L[i]);const x=[d[1]*ax[2]-d[2]*ax[1],d[2]*ax[0]-d[0]*ax[2],d[0]*ax[1]-d[1]*ax[0]];if(x.every(v=>Math.abs(v)<1e-6)&&o.k=='line'&&(o.e[2].join()==ax.join()||o.e[2].map(v=>-v).join()==ax.join()))return{...o,e,ei,s:e[0],at:l.map((v,i)=>v+L[i])}}}return null}
+
+let want=0;
+async function setGroup(n,keep){const me=++want;if(!n.ops){$('facts').textContent='agentsg is working out the operators and elements of '+n.hm+'…';
+    try{const q=await fetch('group?hall='+encodeURIComponent(n.hall));if(!q.ok)throw 0;const j=await q.json();if(!n.ops){n.els=j.els.map(e=>{const k=e[1].join();let i=MAT.findIndex(m=>m.join()==k);if(i<0)i=MAT.push(e[1])-1;return[e[0],i,...e.slice(2)]});n.ops=j.ops}}
+    catch(e){if(me==want)$('facts').textContent='agentsg did not answer for '+n.hm+'. Check that the viewer server is still running.';return false}
+    if(me!=want)return false}
+  const old=g;g=n;if(!g.ready){g.ready=1;g.ops=g.ops.map(([xyz,ei])=>{const W=[],w=[];xyz.split(',').forEach(t=>{const r=[0,0,0];let c=0;for(const m of t.matchAll(/([+-]?)(?:(\d+)\/(\d+)|(\d*)\*?([xyz]))/g)){const s=m[1]=='-'?-1:1;if(m[5])r['xyz'.indexOf(m[5])]+=s*(m[4]||1);else c+=s*m[2]/m[3]}W.push(...r);w.push(c)});
+    return{xyz,ei,W,w,det:Math.round(new T.Matrix3().set(...W).determinant())}})}
+  S.hall=g.hall;sel=null;wipe(gSel);$('sel').hidden=true;$('tip').hidden=true;drawn=place();if(!keep||!S.off)S.off=defaults();
+  let c=[...S.cell];
+  if(old&&old.n==g.n&&old.cls!=g.cls){ // same lattice in the other axes
+    if(g.cls=='rhomb'&&old.cls=='hex'){const a=Math.sqrt(c[0]**2/3+c[2]**2/9),al=2*Math.asin(c[0]/(2*a))*180/Math.PI;c=[a,a,a,al,al,al]}
+    else if(g.cls=='hex'&&old.cls=='rhomb'){const a=2*c[0]*Math.sin(c[3]*Math.PI/360),h=3*Math.sqrt(Math.max(0,c[0]**2-a*a/3));c=[a,a,h,90,90,120]}
+    else if(/^mono/.test(g.cls)&&/^mono/.test(old.cls)){const f='abc'.indexOf(old.cls[4]),t='abc'.indexOf(g.cls[4]);c[3+t]=c[3+f]}}
+  else if(!keep){const t=TIE[g.cls];if(g.cls=='rhomb'&&c[3]==90)c[3]=75;if(/^mono/.test(g.cls)){const i=3+'abc'.indexOf(g.cls[4]);if(c[i]==90||c[i]==120)c[i]=105}if(g.cls=='tric'&&c.slice(3).every(v=>v==90||v==120))c=[c[0],c[1],c[2],82,98,106]}
+  c=tie(c);if(!metric(c))c=tie([60,70,80,90,90,90]);
+  $('sym').innerHTML=hm(g.hm);document.title='Space group explorer';
+  const all=G.filter(x=>x.n==g.n),un=x=>{const q=x.hm.split(' ');return x.n>2&&x.n<16&&q.length==4?', unique axis '+'abc'[q.slice(1).findIndex(t=>t!='1')]:''};
+  $('setting').innerHTML=all.map(x=>`<option value="${esc(x.hall)}"${x==g?' selected':''}>${esc(x.hm)}${TAG[x.tag]?', '+TAG[x.tag]:un(x)}${x.std?' (standard)':''}</option>`).join('');$('setting').disabled=all.length<2;
+  $('hall').textContent='Hall symbol '+g.hall+(g.old?'. Before 2016: '+g.old:'');
+  showPos();chips();shows();ops();setCell(c);pdbGroup();return true}
+$('setting').onchange=e=>{S.pdb='';setGroup(G.find(x=>x.hall==e.target.value));$('preset').value=''};
+$('preset').innerHTML='<option value="">Choose…</option>'+PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$('preset').onchange=e=>{const p=PRE[e.target.value];if(!p)return;S.pdb='';S.cell=[...p[3]];setGroup(G.find(x=>x.n==p[1]&&(p[2]?x.tag==p[2]:x.std)),false)};
+
+/* ---------- PDB cells ---------- */
+// Rows of pdb.csv: id, index into G, the free cell parameters, deposited symbol if the setting was changed.
+let P=null,inG=new Map,list=[],cur=-1;
+const ROW=44,rowCell=r=>{if(r.c)return r.c;const f=r.t.split(','),t=TIE[G[r.g].cls],raw=f.slice(2,8).map(v=>v===''||v===undefined?NaN:+v);while(raw.length<6)raw.push(NaN);r.dep=f[8]||'';
+  r.c=t.map(k=>k<0?-k:raw[k]);r.off=raw.some((v,i)=>v===v&&Math.abs(v-r.c[i])>.0015);r.raw=raw;const m=metric(r.c);r.v=m?m.determinant():0;return r.c};
+async function loadPdb(){try{const q=await fetch('pdb.csv');if(!q.ok)throw 0;const rd=q.body.getReader(),b=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;$('pq').placeholder=`Loading cells, ${(n/1048576).toFixed(1)} MB`}
+    const L=(await new Blob(b).text()).trim().split('\n');P=[];for(let i=1;i<L.length;i++){const a=L[i].indexOf(','),z=L[i].indexOf(',',a+1),r={id:L[i].slice(0,a),g:+L[i].slice(a+1,z),t:L[i]};P.push(r);inG.has(r.g)?inG.get(r.g).push(r):inG.set(r.g,[r])}
+    $('psrc').textContent=`${P.length.toLocaleString('en-US')} cells in the database. Placeholder cells under 2 Å are left out.`;
+    pdbGroup()}catch(e){$('pq').placeholder='Unavailable';$('pq').disabled=true;$('pnote').textContent='No cell database. Start the viewer with --db and the path of pdb_cells.duckdb.'}}
+function pdbGroup(){if(!P)return;const n=(inG.get(G.indexOf(g))||[]).length;$('pq').placeholder=n?`${n.toLocaleString('en-US')} cells, or type any ID`:'None in this setting, type any ID';pdbNote();if(!$('plist').hidden)fill()}
+function pdbNote(){const n=$('pnote'),r=S.pdb&&P&&P.find(k=>k.id==S.pdb);$('pq').value=S.pdb||'';
+  if(!r){n.innerHTML=P?'Choose an entry to load its space group and cell.':'';return}rowCell(r);
+  n.innerHTML=`<a style="color:inherit" href="https://www.rcsb.org/structure/${r.id}">${r.id} at RCSB</a>.`+(r.dep?` Deposited as ${esc(r.dep)}, shown in the tabulated setting ${esc(G[r.g].hm)}${/^[CF] 4/.test(r.dep)?' with a and b divided by √2':'; the origin may differ'}.`:'')+(r.off?` The deposited cell, ${r.raw.map((v,i)=>v===v?nice(v):nice(r.c[i])).join(' ')}, does not obey its own space group, so the tied values were reset.`:'')}
+function fill(keep){const q=$('pq').value.trim().toUpperCase(),gi=G.indexOf(g),o=$('psort').value,here=inG.get(gi)||[];
+  if(q&&q!==S.pdb){const a=P.filter(r=>r.id.startsWith(q)),b=q.length>1?P.filter(r=>r.id.indexOf(q)>0):[];list=a.concat(b)}else list=here.slice();
+  if(o!='id'){list.forEach(rowCell);const c=S.cell,d=r=>Math.hypot(r.c[0]-c[0],r.c[1]-c[1],r.c[2]-c[2]),key=o=='near'?new Map(list.map(r=>[r,d(r)])):null;list.sort(o=='up'?(a,b)=>a.v-b.v:o=='dn'?(a,b)=>b.v-a.v:(a,b)=>key.get(a)-key.get(b))}
+  cur=list.findIndex(r=>r.id==S.pdb);$('prow').style.height=list.length*ROW+'px';if(!keep)$('pscroll').scrollTop=Math.max(0,(cur-2)*ROW);rows()}
+function rows(){const b=$('pscroll'),w=$('prow');if(!list.length){w.style.height='auto';w.innerHTML='<p>'+($('pq').value.trim()&&$('pq').value!==S.pdb?'No PDB ID matches.':'The PDB has no cell in this setting. Type an ID to search all of them.')+'</p>';return}
+  w.style.height=list.length*ROW+'px';const a=Math.max(0,Math.floor(b.scrollTop/ROW)-4);w.innerHTML=list.slice(a,a+16).map((r,i)=>{const c=rowCell(r),x=G[r.g];return`<button role="option" style="top:${(a+i)*ROW}px" data-i="${a+i}" class="${a+i==cur?'on':''}"><b>${esc(r.id)}</b><span>${c.slice(0,3).map(v=>v.toFixed(1)).join(' × ')}<small>${x==g?c.slice(3).map(v=>+v.toFixed(1)+'°').join(' '):'<span class="hm">'+hm(x.hm)+'</span>'}</small></span></button>`}).join('')}
+const openP=on=>{if(on&&!P)return;$('plist').hidden=!on;$('pq').setAttribute('aria-expanded',!!on);if(on)fill();else pdbNote()};
+async function load(r,stay){const c=rowCell(r);S.pdb=r.id;S.cell=[...c];$('preset').value='';const same=G[r.g]==g;if(same)setCell([...c]);else{if(!stay)openP(false);if(!await setGroup(G[r.g],false))return;setCell([...c])}S.pdb=r.id;pdbNote();save();if(!stay)openP(false)}
+$('pq').onfocus=e=>{e.target.select();openP(true)};$('pq').onclick=()=>{if($('plist').hidden)openP(true)};$('pq').oninput=()=>{$('plist').hidden?openP(true):fill()};$('psort').onchange=()=>{fill();$('pscroll').scrollTop=0;rows()};$('pscroll').onscroll=rows;
+$('pq').onkeydown=e=>{if(e.key=='Escape'){openP(false)}else if(e.key=='Enter'){e.preventDefault();const r=list[Math.max(0,cur)];if(r){load(r);e.target.blur()}}else if(/^Arrow(Up|Down)$/.test(e.key)&&list.length){e.preventDefault();if($('plist').hidden)openP(true);cur=Math.max(0,Math.min(list.length-1,cur+(e.key=='ArrowDown'?1:-1)));const b=$('pscroll'),y=cur*ROW;if(y<b.scrollTop)b.scrollTop=y;else if(y+ROW>b.scrollTop+308)b.scrollTop=y+ROW-308;rows()}};
+$('prow').onclick=e=>{const b=e.target.closest('button');if(b)load(list[+b.dataset.i])};
+// The arrows walk through the entries of the current space group, in the chosen order.
+const walk=d=>{if(!P)return;$('pq').value='';fill();if(!list.length)return;cur=cur<0?0:(cur+d+list.length)%list.length;load(list[cur],true);if(!$('plist').hidden)rows()};
+$('pprev').onclick=()=>walk(-1);$('pnext').onclick=()=>walk(1);
+addEventListener('pointerdown',e=>{if(!$('pdb').contains(e.target)&&!$('plist').hidden)openP(false)});
+
+/* ---------- search and paste ---------- */
+const nm=s=>s.toLowerCase().replace(/[\s_()]/g,''),shrt=x=>{const p=x.hm.split(' ');return p.length==4&&x.n>2&&x.n<16?nm(p[0]+p.slice(1).filter(t=>t!='1').join('')):''};
+function look(q){q=nm(q).replace(/^h(?=-?3)/,'r');if(!q)return[];const sc=x=>{const a=nm(x.hm),o=nm(x.old),h=nm(x.hall),s=shrt(x);return''+x.n==q?0:a==q||o==q?1:s==q?2:h==q?3:a.replace(/-/g,'')==q?4:a.startsWith(q)||s&&s.startsWith(q)?5:a.includes(q)?6:9};
+  return G.map(x=>[sc(x)+(x.std?0:.5),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}
+function pasted(t){const m=/^\s*(?:CRYST1)?[\s,]*((?:\d+(?:\.\d+)?[\s,°Å]+){5}\d+(?:\.\d+)?)°?(?:[\s,]+(.*?))?\s*$/i.exec(t);if(!m)return null;const c=m[1].split(/[\s,°Å]+/).map(Number).slice(0,6);let s=(m[2]||'').trim(),x=null;
+  if(s){const f=s.replace(/^["']|["']$/g,'');x=look(f)[0]||look(f.replace(/\s+\d+$/,''))[0];if(x&&/^\s*[HR]\s*-?3/i.test(f)){const rh=Math.abs(c[5]-120)>.5;x=G.find(k=>k.n==x.n&&k.tag==(rh?'R':'H'))||x}
+    // pick the setting whose free angle matches the pasted cell
+  }return{c,x,s}}
+let hits=[],hi=0;
+function showHits(){const h=$('hits'),t=$('q').value,p=pasted(t);if(!t.trim()){h.hidden=true;return}h.hidden=false;
+  if(p){hits=[];h.innerHTML=`<p>${p.s&&!p.x?'No space group matches “'+esc(p.s)+'”. Enter applies the cell to the current group.':'Press Enter to use this cell'+(p.x?' in <span class="hm">'+hm(p.x.hm)+'</span>.':' in the current group.')}</p>`;return}
+  hits=look(t).slice(0,60);hi=Math.min(hi,Math.max(0,hits.length-1));h.innerHTML=hits.length?hits.map((x,i)=>`<button data-i="${i}" class="${i==hi?'on':''}"><span class="n">${x.n}</span><span class="hm">${hm(x.hm)}</span><small>${TAG[x.tag]||(x.std?x.sys:'other setting')}</small></button>`).join(''):'<p>No space group matches. Try a number from 1 to 230 or a symbol such as P21/c.</p>'}
+async function take(i){S.pdb='';const p=pasted($('q').value),q=$('q');if(p){const tg=p.x||g;S.cell=p.c;const was=p.c.join();if(!await setGroup(tg,false))return;S.cell=p.c;const t=tie(p.c);setCell(t);if(t.some((v,k)=>Math.abs(v-p.c[k])>.011)){$('err').hidden=false;$('err').textContent='The pasted cell does not obey this group’s metric, so the tied parameters were reset.'}}else if(hits[i])setGroup(hits[i],false);else return;q.value='';$('hits').hidden=true;$('preset').value='';q.blur()}
+$('q').oninput=()=>{hi=0;showHits()};$('q').onfocus=showHits;
+$('q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();take(hi)}else if(e.key=='Escape')$('hits').hidden=true;else if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();hi=Math.max(0,Math.min(hits.length-1,hi+(e.key=='ArrowDown'?1:-1)));showHits();$('hits').querySelector('.on')?.scrollIntoView({block:'nearest'})}};
+$('hits').onclick=e=>{const b=e.target.closest('button');if(b)take(+b.dataset.i)};
+addEventListener('pointerdown',e=>{if(!$('find').contains(e.target))$('hits').hidden=true});
+
+/* ---------- picking ---------- */
+const ray=new T.Raycaster;let down=null;
+function hit(e){const r=ren.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const h=ray.intersectObjects(picks);return h.sort((a,b)=>b.object.userData.pr-a.object.userData.pr||a.distance-b.distance)[0]?.object.userData.o}
+if(ren){const k=ren.domElement;k.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+  k.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5&&g){const o=hit(e);if(o)select(o)}down=null});
+  k.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||!g)return;const o=hit(e),t=$('tip');k.style.cursor=o?'pointer':'grab';t.hidden=!o;if(o){t.innerHTML=symHtml(o.s)+' '+describe(o);const r=stage.getBoundingClientRect();t.style.left=Math.max(4,Math.min(e.clientX-r.left+14,r.width-t.offsetWidth-6))+'px';t.style.top=(e.clientY-r.top+18)+'px'}});
+  k.addEventListener('pointerleave',()=>$('tip').hidden=true)}
+
+/* ---------- start ---------- */
+const KEY='sgx1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+async function start(d){try{const old=d&&d.hall?d:JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.hall)S={...S,...old,show:{...S.show,...old.show}}}catch(e){}
+  try{const r=await fetch('settings');if(!r.ok)throw 0;G=(await r.json()).map(a=>({n:a[0],hm:a[1],old:a[2],hall:a[3],tag:a[4],std:a[5],sys:a[6],laue:a[7],cls:a[8]}))}
+  catch(e){$('facts').textContent='agentsg did not answer. Start the viewer server and reload the page.';return}
+  $('reps').value=S.n;$('persp').setAttribute('aria-pressed',!!S.persp);size();
+  const kept=!!S.off;cam.position.copy(ISO());await setGroup(G.find(x=>x.hall==S.hall)||G.find(x=>x.n==96),kept);fit(ISO());loadPdb();
+  const ro=new ResizeObserver(size);ro.observe(stage);requestAnimationFrame(loop);document.fonts?.ready.then(()=>drawCell());
+  const re=()=>{redraw()};new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
+  window.sgx={get P(){return P},load,rowCell,get G(){return G},get S(){return S},get g(){return g},get drawn(){return drawn},setGroup,setCell,domain,motion,step,select,mul,C,mod,get act(){return act},get M(){return M},get mult(){return mult},metric,tie}}
+window.claude?.hot?.ready?claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

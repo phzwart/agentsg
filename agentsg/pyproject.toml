@@ -26,6 +26,7 @@ where = ["src"]
 "agentsg.serve" = ["*.md"]
 agentsg = [
   "cell/data/*.json",
+  "explorer/*.html",
   "kg/out/*.json",
   "kg/out/*.jsonld",
   "kg/out/*.md",

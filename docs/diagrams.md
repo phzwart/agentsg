@@ -30,3 +30,18 @@ and draws the corresponding glyph: rotation axes, screws, rotoinversions,
 mirrors, and glides. `full_cell=True` (the default) tiles every copy across
 the cell. `symbol_legend` draws the glyph alphabet; `element_legend` draws
 only the glyphs present in one group.
+
+## Interactive 3D viewer
+
+```bash
+pip install -e ".[db]"
+python -m agentsg.explorer.viewer --db data/pdb_cells.duckdb
+```
+
+Open `http://127.0.0.1:8770`. Choose a space group and setting, enter the cell,
+and turn it with its symmetry elements and equivalent copies. Clicking an
+element runs its operation on the starting copy. The menu lists the cells of
+the [PDB snapshot](database.md); without `--db` (or `$AGENTSG_DB`) it is off and
+the rest works with NumPy alone. Each group is computed by the package when it
+is opened, which takes a few seconds for the F-centred cubic groups. The 3D
+library loads from a public CDN.
