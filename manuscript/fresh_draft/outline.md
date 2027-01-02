@@ -265,6 +265,11 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 
 ## Results and discussion
 
+### Result (author, 2027-01-01): the blind-face map of the Delone-sort graph
+- The 24 Delone sorts and their 45 faces; 17 faces are blind (the reduced cell changes, the symmetry does not), the rest raise the symmetry. Blind faces lie only in triclinic, centred monoclinic and two orthorhombic sorts (exhibits/delone_graph.md, Figure: delone_graph.png). This map is the backbone of the Le Page result below; the triclinic case is its worked example.
+- Appendix (author): a worked example for every edge, and for every corner where two faces meet (exhibits/delone_edge_examples).
+- Open: centring labels of the monoclinic and orthorhombic sorts, against the International Tables.
+
 ### Result to place (author, 2027-01-01): when the closure gives more than Le Page
 C5 is a result, following from C1, not a claim of its own (author). Where it goes is open.
 - Statement: at a given tolerance, the Selling closure gives more operators than Le Page's search exactly when there is more than one coset within the band. That happens when the cell lies within the band of a reduction boundary that its symmetry does not force: some Selling parameter is near zero without the group making it zero, and a second reduced cell is in reach. Le Page sees only the twofolds, so it finds the group and stops.

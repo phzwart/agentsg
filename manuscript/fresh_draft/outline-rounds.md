@@ -281,3 +281,7 @@ Author asked for the problematic hubs on the Delone-sort graph. Built from scrat
 ## Triclinic accidental-zero case, 2027-01-01
 
 Author asked whether the method gains anything over widening Le Page, and to make the triclinic case happen. exhibits/c5_triclinic_case.md: frames across an accidental gamma = 90 face Niggli-reduce to type I vs type II cells; the 2 true operators (0.4 to 12%) are missed by Le Page at 3, 5 and 10 deg; widening adds only a spurious twofold. Cell-distance searches not yet tested on it.
+
+## Worked examples for every edge; multi-step hops, 2027-01-01
+
+Author: the blind-face map is a result; the appendix gets a worked example for every edge. Built for all 45 edges and all corners (exhibits/delone_edge_examples.md), clean cells only. Le Page sees a near-symmetry on all 28 raising edges and on none of the 17 blind ones. Multi-step: the only double-blind corners are 3 in the generic triclinic sort (opposite Selling parameters both near zero): frames split over 3 reduced cells and Le Page sees nothing.

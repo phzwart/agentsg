@@ -212,7 +212,7 @@ for key, d in sorts.items():
             continue
         tgt, order2 = sort_of(z2, rest)
         kind = "blind" if order2 == d["order"] else "raising"
-        edges.append((key, tgt, len(cl), kind))
+        edges.append((key, tgt, len(cl), kind, cl))
 
 # ------------------------------------------------ report
 voronoi = {6: "truncated octahedron", 5: "hexa-rhombic dodecahedron", 4: "4 nonzero", 3: "3 nonzero"}
@@ -228,7 +228,7 @@ nb = sum(e[3] == "blind" for e in edges)
 print(f"\nEdges: {len(edges)} ({nb} blind, {len(edges) - nb} raising)")
 # blind chains: longest path of blind edges from each sort
 adj = defaultdict(set)
-for a, b, _, kind in edges:
+for a, b, _, kind, *_ in edges:
     if kind == "blind" and b in sorts:
         adj[a].add(b)
 
@@ -246,5 +246,5 @@ json.dump({
     "sorts": [{"name": names[k], "order": d["order"], "zeros": len(d["zeros"]),
                "classes": sorted((len(c) for c in d["classes"]), reverse=True)}
               for k, d in sorts.items()],
-    "edges": [{"from": names[a], "to": names.get(b, "?"), "kind": kind} for a, b, _, kind in edges],
+    "edges": [{"from": names[a], "to": names.get(b, "?"), "kind": kind} for a, b, _, kind, *_ in edges],
 }, open(here / "delone_graph.json", "w"), indent=1)

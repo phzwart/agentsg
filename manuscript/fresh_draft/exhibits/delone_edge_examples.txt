@@ -1,0 +1,85 @@
+Band 14.8% (3 deg); frames at +/-2% of a typical Selling parameter across the face.
+
+edge       kind     |cl| |H_S|  flip truth  cheapest LePage |K|  sees missed
+S05->S02   raising     2    16  True    48     1.59%         48  True      0
+S06->S02   raising     1    16  True    48     1.49%         48  True      0
+S08->S03   raising     3    12  True    48     5.51%         48  True     48
+S09->S03   raising     1    12  True    36     9.19%         48  True     36
+S10->S06   raising     1     8  True    16     2.55%         16  True      0
+S10->S06   raising     1     8  True    16     2.16%         16  True      0
+S11->S14   blind       2     8  True     8     5.25%          8 False      8
+S11->S14   blind       2     8  True     8     3.55%          8 False      8
+S11->S14   blind       2     8  True     8     4.85%          8 False      8
+S12->S14   blind       1     8  True     8     4.08%          8 False      8
+S13->S07   raising     1     8  True    16     2.62%         16  True     16
+S16->S13   raising     2     4  True     8     3.42%          8  True      0
+S16->S13   raising     2     4  True     8     7.50%          8  True      0
+S16->S12   raising     1     4  True     8     2.03%          8  True      0
+S16->S19   blind       1     4  True     4     3.35%          4 False      4
+S17->S19   blind       1     4  True     4     3.13%          4 False      4
+S17->S21   blind       2     4  True     4     3.30%          4 False      4
+S17->S21   blind       2     4  True     4     4.13%          4 False      4
+S17->S19   blind       1     4  True     4     2.83%          4 False      4
+S18->S13   raising     1     4  True     8     3.72%          8  True      8
+S18->S13   raising     1     4  True     8     4.49%          8  True      8
+S18->S21   blind       1     4  True     4     4.97%          4 False      4
+S19->S14   raising     1     4  True     8     2.24%          8  True      0
+S19->S07   raising     2     4  True    16     0.67%         16  True     16
+S19->S07   raising     2     4  True    16     3.52%         16  True     16
+S20->S15   raising     1     4  True     8     3.65%          8  True      8
+S20->S15   raising     1     4  True     8     5.05%          8  True      8
+S20->S15   raising     1     4  True     8     4.70%          8  True      8
+S21->S07   raising     1     4  True    16     4.58%         16  True     16
+S21->S07   raising     1     4  True    16     4.89%         16  True     16
+S22->S23   blind       1     2  True     2     3.91%          2 False      2
+S22->S23   blind       1     2  True     2     3.91%          2 False      2
+S22->S23   blind       1     2  True     2     2.85%          2 False      2
+S22->S23   blind       1     2  True     2     3.37%          2 False      2
+S22->S23   blind       1     2  True     2     3.28%          2 False      2
+S22->S23   blind       1     2  True     2     2.94%          2 False      2
+S23->S20   raising     1     2  True     4     2.88%          4  True      4
+S23->S20   raising     1     2  True     4     4.66%          4  True      4
+S23->S20   raising     1     2  True     4     3.03%          4  True      4
+S23->S24   blind       1     2  True     2     3.20%          2 False      2
+S23->S20   raising     1     2  True     4     4.00%          4  True      4
+S24->S15   raising     1     2  True     8     5.98%          8  True      8
+S24->S15   raising     1     2  True     8     5.65%          8  True      8
+S24->S15   raising     1     2  True     8     4.38%          8  True      8
+S24->S15   raising     1     2  True     8     6.11%          8  True      8
+
+Corners where two faces of a sort meet (frames in the four sign quadrants):
+sort  classes  corner sort raises distinct reduced cells LePage sees
+S10   1,1      S02           True                      3        True
+S16   1,1      S14           True                      3        True
+S16   2,1      S07           True                      4        True
+S16   2,1      S07           True                      4        True
+S17   1,2      S07           True                      4        True
+S17   1,2      S07           True                      4        True
+S17   1,1      S14           True                      3        True
+S17   2,1      S07           True                      4        True
+S17   2,1      S07           True                      4        True
+S18   1,1      S07           True                      4        True
+S18   1,1      S07           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S24          False                      3       False
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S24          False                      3       False
+S22   1,1      S20           True                      4        True
+S22   1,1      S24          False                      3       False
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S22   1,1      S20           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
+S23   1,1      S15           True                      4        True
