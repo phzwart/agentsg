@@ -7,9 +7,9 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 ## 1. Introduction
 
 1. Serial crystallography indexes each frame on its own and must bring thousands of frames onto one common indexing, often before the point group is known. The reindexing then happens in P1: by choice, while the symmetry is still undetermined, or by physics, for a triclinic crystal.
-2. In P1 the reduced cell sets the basis. Near a blind wall, frames of one crystal form reduce to different cells, with angles several degrees apart and no near-symmetry to flag the relation (Figure 1: a real C2 form from the PDB, 2IVU, simulated as a serial series in P1, splits into two Niggli clusters related by a blind flip; after 2/m is assigned the clusters coincide).
-3. Group-coset methods work inside one reduced cell. They reach across a blind wall only when a higher sort shared by both sides lies within their Le Page tolerance, at least two steps up for every blind wall, and miss it otherwise.
-4. The groupoid of reduced cells gives every operator in P1, with a guarantee. Once the point group is assigned and anchors the axes, the remaining ambiguities are group cosets with a tolerance; the groupoid is still needed for triclinic crystals (mC blind faces are gauge faces in the standard setting C 1 2 1, cell choice 1, the convention the paper adopts: proof written, to be checked). Whether this changes any structure in the PDB is left open; what the census can show is how many deposited forms sit close enough to a blind wall to split a serial series.
+2. In P1 the reduced cell sets the basis. Near a reduction boundary that keeps the lattice symmetry, frames of one crystal form reduce to different cells, with angles several degrees apart and no near-symmetry to flag the relation (Figure 1: a real C2 form from the PDB, 2IVU, simulated as a serial series in P1, splits into two Niggli clusters related by the change of cell across such a boundary; after 2/m is assigned the clusters coincide).
+3. Group-coset methods work inside one reduced cell. They reach across a boundary that keeps the symmetry only when a Delone sort of higher symmetry, shared by both sides, lies within their Le Page tolerance, at least two steps up for every such boundary, and miss it otherwise.
+4. The groupoid of reduced cells gives every operator in P1, with a guarantee. Once the point group is assigned and anchors the axes, the remaining ambiguities are group cosets with a tolerance; the groupoid is still needed for triclinic crystals (in mC, every boundary that keeps the symmetry leaves the conventional cell unchanged in the standard setting C 1 2 1, cell choice 1, the convention the paper adopts: proof written, to be checked). Whether this changes any structure in the PDB is left open; what the census can show is how many deposited forms sit close enough to such a boundary to split a serial series.
 
 ## 2. Background (no claims)
 
@@ -17,7 +17,7 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 2. Group cosets and twin laws.
 3. Groupoids and their cosets.
 4. Selling and Niggli reduction.
-5. The 24 Delone sorts and the faces that join them, as a graph (Delone; Andrews & Bernstein), with a table marking each edge as raising or blind.
+5. The 24 Delone sorts and the faces that join them, as a graph (Delone; Andrews & Bernstein), with a table marking, for each boundary, whether the lattice symmetry rises across it or stays the same.
 6. Related work: NCDist (Andrews & Bernstein), a distance between lattices for database search, which meets the same boundary problem for a distance rather than for operators.
 
 ## 3. Methods
@@ -38,12 +38,12 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 3. **C3.** Snapping at twice the tolerance and filtering at the tolerance is sufficient, and the factor of two cannot be dropped.
 4. **C4.** At a realistic band the list stays short: a face bound per edge of the Delone graph, with fats, silver behenate and plates as extremes.
 5. **C5.** Steps along the Delone graph are of two kinds.
-   - A raising edge is a group–subgroup step: the face carries the larger group, and the operators across it are cosets.
-   - A blind edge is a groupoid step: both sides keep the same group, and the operator is an arrow between two reduced cells that lies in neither group.
-   - A path that mixes both, such as the three double-blind triclinic corners, composes cosets and arrows.
-   - No blind-joined pair shares a higher sort one step up (raising face or equal-length link). The nearest shared supersort is two steps up on one side and one on the other (oI via cF, mC via tI or tP, aP 23–24 via oP), three and two for mC 17–21, and none within three steps for aP 22–23. So a group method can recover a blind arrow only at a tolerance of at least two face distances, and the generic triclinic sort is out of reach. The blind cases the baseline does catch come from its Niggli cell-choice transforms, not from a shared supersort.
+   - Across a boundary where the symmetry rises, the step is group–subgroup: the boundary carries the larger group, and the operators across it are cosets.
+   - Across a boundary where the symmetry stays the same, the step is a groupoid step: both sides keep the same group, and the operator is an arrow between two reduced cells that lies in neither group.
+   - A path that mixes both, such as the three triclinic corners where two symmetry-keeping boundaries meet, composes cosets and arrows.
+   - No two sorts joined by a symmetry-keeping boundary share a sort of higher symmetry one step up (a boundary where the symmetry rises, or two lengths becoming equal). The nearest shared sort of higher symmetry is two steps up on one side and one on the other (oI via cF, mC via tI or tP, aP 23–24 via oP), three and two for mC 17–21, and none within three steps for aP 22–23. So a group method can recover such an arrow only at a tolerance of at least two boundary distances, and the generic triclinic sort is out of reach. The cases of this kind that the baseline does catch come from its Niggli cell-choice transforms, not from a shared sort of higher symmetry.
 6. **The fixed list (to do).** Widened far enough, the snap always reaches back, so the fixed list of 6,096 matrices always holds the answer. The result is algebraic: a proof over the Delone graph, with the edge cases as illustration. It contains C2's list for every reference, and costs a fraction of a bounded search to entries of 3.
-7. **C6.** The census of the PDB: how many deposited crystal forms sit within reach of a blind wall, that is, how exposed a serial series of each form would be in P1. No claim is made about the deposited structures themselves.
+7. **C6.** The census of the PDB: how many deposited crystal forms sit within reach of a boundary that keeps the lattice symmetry, that is, how exposed a serial series of each form would be in P1. No claim is made about the deposited structures themselves.
 
 ## 5. Discussion
 
@@ -64,5 +64,5 @@ Code and scripts, referenced by section.
 
 1. The fixed list of 6,096 as a result: write the proof; illustrate it on every edge and corner case, the extremes (fats, silver behenate, plates) and the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; give it a claim number.
 2. Figure 1: build it from the 2IVU serial simulation (exhibits/p1_perturb_cells and p1_to_c2_cells), replacing the deposited-C2 panel of v4 (exhibits/figure1.png, 2C90), which shows no problem once 2/m is assigned.
-3. C6: recast the census as exposure (distance of each deposited form to its nearest blind wall), with triclinic forms separated from the rest; the Figure 1 candidate list and the 447 cross-face pairs (all consistent in the C2 setting) feed it.
-4. C5: check at the level of single crystals that a blind pair's two paths up reach the same instance of the shared supersort, and show which Niggli cell-choice transforms give the baseline its catches.
+3. C6: recast the census as exposure (distance of each deposited form to its nearest symmetry-keeping boundary), with triclinic forms separated from the rest; the Figure 1 candidate list and the 447 cross-face pairs (all consistent in the C2 setting) feed it.
+4. C5: check at the level of single crystals that the two paths up from a pair joined by a symmetry-keeping boundary reach the same instance of the shared sort of higher symmetry, and show which Niggli cell-choice transforms give the baseline its catches.

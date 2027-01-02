@@ -69,14 +69,15 @@ for bt, members in groups.items():
 for o in orders:
     ax.text(-4.6, ygap[o], f"{family[o]}\n|H| = {o}", ha="right", va="center", fontsize=9)
 ax.set_xlim(-4.7, 4.2); ax.set_ylim(-7.4, 0.5); ax.axis("off")
-ax.set_title("Blind faces join Delone sorts of one Bravais type; equal lengths raise symmetry inside a sort")
-handles = [Line2D([], [], color=RAISE, lw=0.9, label="face raises the symmetry (Le Page sees it)"),
-           Line2D([], [], color=EQUAL, lw=1.0, ls=(0, (1, 1.5)), label="equal lengths raise the symmetry inside a sort (Le Page sees it; ×n: n ways)"),
-           Line2D([], [], color=BLIND, lw=1.6, ls=(0, (4, 2)), label="blind face: same symmetry, reduced cell changes (×n: n faces)"),
-           Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor="#F6D5D1", markeredgecolor=BLIND, label="sort with at least one blind face"),
+ax.set_title("Boundaries that keep the symmetry join Delone sorts of one Bravais type")
+handles = [Line2D([], [], color=RAISE, lw=0.9, label="boundary where the symmetry rises (Le Page sees it)"),
+           Line2D([], [], color=EQUAL, lw=1.0, ls=(0, (1, 1.5)), label="two lengths become equal and the symmetry rises (Le Page sees it; ×n: n ways)"),
+           Line2D([], [], color=BLIND, lw=1.6, ls=(0, (4, 2)), label="boundary where the symmetry stays the same and the reduced cell changes (×n: n boundaries)"),
+           Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor="#F6D5D1", markeredgecolor=BLIND, label="sort with at least one such boundary"),
            Line2D([], [], color="#333333", lw=0.7, label="box: Delone sorts of one Bravais type")]
 fig.legend(handles=handles, loc="lower center", ncols=1, frameon=False, bbox_to_anchor=(0.5, -0.04))
-# Shows: Delone-sort graph: 24 sorts by symmetry order; grey raising faces, red blind faces, dotted blue equality links; one Bravais type per box. 33 equality links; oP to tP and tP to cP are equality links.
+# Shows: Delone-sort graph: 24 sorts by symmetry order; grey boundaries where symmetry rises, red where it stays, dotted blue equal-length links; one Bravais type per box. Red boundaries stay inside aP, mC, oI.
+# Changed: wording only; coined terms replaced by plain descriptions.
 # Changed: dotted equality links added (two classes of Selling parameters set equal).
 # Methods:
 # 1. The 24 Delone sorts of the Selling-reduced primitive cell, enumerated from scratch, each with its lattice symmetry order by exact enumeration.

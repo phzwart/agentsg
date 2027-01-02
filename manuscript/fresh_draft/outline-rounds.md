@@ -365,3 +365,7 @@ Author asked for Lean, a reference, or a 2D reduction Kurlin solved. Found: Kurl
 ## Rule for mC, 2027-01-01
 
 Author: use 1, the standard setting C 1 2 1, cell choice 1. Recorded in theory_mc_it_rule.md (with the metric tie-break flagged as our convention, to state in Methods), the theory note, and outline v5 (new Methods item 2, Conventions).
+
+## No coined terms, 2027-01-01
+
+Author: we are not going to coin terms. "Blind", "raising", "gauge", "surviving", "supersort" replaced by plain descriptions in outline v5 and the Delone graph figure (title, legend). Working notes and exhibit write-ups still use the old words; they are not draft text.
