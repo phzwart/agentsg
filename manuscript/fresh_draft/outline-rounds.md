@@ -265,3 +265,7 @@ Author: fats, silver behenate and plates are the worked extremes for C4; pseudo-
 ## C4 proof plan locked, 2027-01-01
 
 Author: derive the onset on the Delone-sort graph, one first-order price-to-face bound per edge type, the price being the geodesic distance; tested on the needles and plates.
+
+## C5 as a result, 2027-01-01
+
+Author: C5 is a result that follows from C1. Written up as a result to place: the closure exceeds Le Page when a path on the Delone-sort graph within the band uses a non-symmetry hop; procedure to generate such cases synthetically from unforced faces. Placement open.

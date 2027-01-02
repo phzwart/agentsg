@@ -264,6 +264,19 @@ Flow (author, 2027-01-01): four steps, agreed. Every paragraph opens on a need o
 - Census of the PDB crystal-form clusters (S8, S9): criteria fixed before counting; at risk, realized, band; Le Page failure rate per group.
 
 ## Results and discussion
+
+### Result to place (author, 2027-01-01): when the closure gives more than Le Page
+C5 is a result, following from C1, not a claim of its own (author). Where it goes is open.
+- Statement: at a given tolerance, the Selling closure gives more operators than Le Page's search exactly when there is more than one coset within the band. That happens when the cell lies within the band of a reduction boundary that its symmetry does not force: some Selling parameter is near zero without the group making it zero, and a second reduced cell is in reach. Le Page sees only the twofolds, so it finds the group and stops.
+- Condition on the Delone-sort graph: trouble arises when a path on the graph within the band uses a hop that is not a near-symmetry. Several small hops add up, so the cost is the geodesic distance to the end cell, not the cheapest single hop. It can be checked per cell by pricing the faces and asking whether any non-symmetry path fits within twice the band (C3).
+- Procedure to generate problem cases synthetically:
+  1. Pick a Delone sort and its symmetry group.
+  2. Pick an edge whose face is not forced by that group, and place an exact cell on the face: that Selling parameter at zero, not forced there by the group.
+  3. Push the cell off the face by a set price, from zero up to the band. Add noise only in the directions the group leaves free, so that Le Page sees exactly the group.
+  4. For trouble over several hops, place the cell where two or more such faces meet.
+  5. For each case, list the operators by brute force, by the closure, and by the Le Page search (re-implemented from the paper). Report the extra cosets against the offset: this gives the onset curve, which is the same first-order face-distance bound on the Delone graph as C4, applied to the non-symmetry faces.
+- Would sink it: a case where the closure finds an extra coset with no non-symmetry face within the band, or where a non-symmetry face within the band gives no extra coset.
+- Existing evidence: photosystem II (the beta flip is an extra coset that a monoclinic Le Page search does not return); the sandbox pipeline's misses, 1 of 780 general and 10 of 120 stress cases, concentrated by case family.
 (Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
 
 Claim-to-result map (sorted and agreed 2027-01-01)
