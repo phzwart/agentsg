@@ -232,3 +232,8 @@ Author asked to show the 2 delta point. psii_two_delta: A at 91.2 deg, B at 90 d
 ## Procedure fixed, 2027-01-01
 
 Author agreed: snap at twice the band, build the closure, colour by H, filter at the band after the closure. Written into Methods, Procedures.
+
+## C1 proof route and C2 wording, 2027-01-01
+
+C1: citations plus one lemma; the closure exceeds the symmetry group whenever a Selling move or relabelling is not a symmetry; exhaustive check over the 24 Delone sorts on symbolic metrics (Lean candidate). The argument: Le Page at twice the band gives the group, the closure gives the indexing solutions, the cosets of H give the operators.
+C2 reworded without coined terms and agreed: "For a reference cell and a tolerance on the affine-invariant distance between metric tensors, every reindexing operator to a cell within that tolerance lies in a finite list computed from the reference alone."
