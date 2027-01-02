@@ -381,3 +381,4 @@ Author: make sure boundary is defined. Background item 5 in outline v5: the wall
 - Conventions in Methods cite International Tables Vol. A, Mighell 2003 and Grimmer 1975; the tie-break is stated as this paper's convention.
 - Kurlin 2022 and Bright, Cooper & Kurlin 2023 cited with the mC proof in the appendix.
 - Numbering: fixed list is C7, census C8.
+- Wording fixes in v6: "the tie rule" replaced by a plain statement of when ties count; C4's "face bound" and "fats" replaced by a per-boundary upper bound and a description of the extreme cells; the baseline remark moved from C5 to Discussion item 2, since Results hold guarantees and comparisons with other methods are context.

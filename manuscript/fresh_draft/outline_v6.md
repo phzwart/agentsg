@@ -24,7 +24,7 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 
 ## 3. Methods
 
-1. The tie rule: a tie counts only where the crystal's symmetry forces it.
+1. Ties: two candidate operators are treated as equal in price only where the crystal's symmetry forces the equality; any other near-equality is broken by the price.
 2. Conventions: International Tables standard settings; for centred monoclinic, C 1 2 1, cell choice 1, with a shortest in the centring class, c shortest completing the basis, and β ≥ 90° (International Tables Vol. A; the rule for choosing between the C and I settings of a centred monoclinic lattice, Mighell 2003; the lattice characters of the reduced cells, Grimmer 1975). The tie-break between equally short vectors is a metric convention of this paper, stated here.
 3. Building the closure of reduced cells.
 4. The procedure, in four steps: snap, build the closure, sort by the crystal's symmetry, filter (the tolerances are set in C3).
@@ -38,12 +38,12 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 1. **C1.** Reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid; the crystal's symmetry acts freely, so the count is the closure size over its order.
 2. **C2.** For a reference cell and a tolerance, every reindexing operator lies in a finite list computed from the reference alone.
 3. **C3.** Snapping at twice the tolerance and filtering at the tolerance is sufficient, and the factor of two cannot be dropped.
-4. **C4.** At a realistic band the list stays short: a face bound per edge of the Delone graph, with fats, silver behenate and plates as extremes.
+4. **C4.** At a realistic band the list stays short. For each boundary of the Delone graph, the number of operators in the list has an upper bound; the extreme cases are cells with one axis much longer than the other two (crystals of long-chain fats, silver behenate) and plate-like cells.
 5. **C5.** Steps along the Delone graph are of two kinds.
    - Across a boundary where the symmetry rises, the step is group–subgroup: the boundary carries the larger group, and the operators across it are cosets.
    - Across a boundary where the symmetry stays the same, the step is a groupoid step: both sides keep the same group, and the operator is an arrow between two reduced cells that lies in neither group.
    - A path that mixes both, such as the three triclinic corners where two symmetry-keeping boundaries meet, composes cosets and arrows.
-   - No two sorts joined by a symmetry-keeping boundary share a sort of higher symmetry one step up (a boundary where the symmetry rises, or two lengths becoming equal). The nearest shared sort of higher symmetry is two steps up on one side and one on the other (oI via cF, mC via tI or tP, aP 23–24 via oP), three and two for mC 17–21, and none within three steps for aP 22–23. So a group method can recover such an arrow only at a tolerance of at least two boundary distances, and the generic triclinic sort is out of reach. The cases of this kind that the baseline does catch come from its Niggli cell-choice transforms, not from a shared sort of higher symmetry.
+   - No two sorts joined by a symmetry-keeping boundary share a sort of higher symmetry one step up (a boundary where the symmetry rises, or two lengths becoming equal). The nearest shared sort of higher symmetry is two steps up on one side and one on the other (oI via cF, mC via tI or tP, aP 23–24 via oP), three and two for mC 17–21, and none within three steps for aP 22–23. So a group method can recover such an arrow only at a tolerance of at least two boundary distances, and the generic triclinic sort is out of reach.
 6. **C6.** After the point group is assigned, a boundary that keeps the lattice symmetry leaves the conventional cell unchanged in the International Tables standard setting, so the remaining ambiguities are group cosets; triclinic crystals are the exception, where the flip across such a boundary stays.
    - mC, in C 1 2 1, cell choice 1: proof written, to be checked; consistent with 1,535 sampled points on the six mC boundaries and with all 447 pairs of PDB deposits on opposite sides of a boundary, whose operator in the C2 setting lies in 2/m.
    - oI: the axes are fixed by the symmetry; proof to be written.
@@ -54,7 +54,8 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 ## 5. Discussion
 
 1. What the guarantee buys.
-2. The open snap bound, which touches only the labels.
+2. Where group methods already succeed across a symmetry-keeping boundary: the cases the Le Page baseline catches come from its Niggli cell-choice transforms, not from a shared sort of higher symmetry.
+3. The open snap bound, which touches only the labels.
 
 ## Appendix
 
@@ -68,7 +69,7 @@ Code and scripts, referenced by section.
 
 ## To do
 
-1. The fixed list of 6,096 as a result: write the proof; illustrate it on every edge and corner case, the extremes (fats, silver behenate, plates) and the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; state it as C7.
+1. The fixed list of 6,096 as a result: write the proof; illustrate it on every edge and corner case, the extreme cells of C4 and the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; state it as C7.
 2. Figure 1: build it from the 2IVU serial simulation (exhibits/p1_perturb_cells and p1_to_c2_cells), replacing the deposited-C2 panel of v4 (exhibits/figure1.png, 2C90), which shows no problem once 2/m is assigned.
 3. C8: recast the census as exposure (distance of each deposited form to its nearest symmetry-keeping boundary), with triclinic forms separated from the rest; the Figure 1 candidate list and the 447 cross-face pairs (all consistent in the C2 setting) feed it.
 5. C6: check the mC proof; write the oI proof; check the tie-break against the International Tables text.
