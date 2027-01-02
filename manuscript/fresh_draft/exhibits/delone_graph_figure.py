@@ -1,4 +1,5 @@
-"""Figure: the Delone-sort graph with blind faces coloured. Reads delone_graph.json."""
+"""Figure: the Delone-sort graph with blind faces coloured, and the Delone sorts of one Bravais type
+enclosed together in a thin box. Reads delone_graph.json and delone_bravais.json."""
 import json
 import pathlib
 from collections import Counter
@@ -6,10 +7,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import FancyBboxPatch
 
 here = pathlib.Path(__file__).parent
-plt.rcParams.update({"font.size": 11, "legend.handlelength": 2.2, "axes.titlesize": 11, "axes.titlelocation": "left",
-                     "legend.fontsize": 10, "savefig.dpi": 400, "savefig.bbox": "tight"})
+plt.rcParams.update({"font.size": 9, "legend.handlelength": 2.2, "axes.titlesize": 9, "axes.titlelocation": "left",
+                     "legend.fontsize": 8, "savefig.dpi": 400, "savefig.bbox": "tight"})
 d = json.load(open(here / "delone_graph.json"))
 brav = json.load(open(here / "delone_bravais.json"))  # computed by delone_bravais.py
 orders = [48, 24, 16, 12, 8, 4, 2]
@@ -17,7 +19,8 @@ family = {48: "cubic", 24: "hexagonal", 16: "tetragonal", 12: "rhombohedral", 8:
 ygap = {48: 0, 24: -1, 16: -2, 12: -3, 8: -4, 4: -5.1, 2: -6.4}
 pos = {}
 for o in orders:
-    ss = sorted([s for s in d["sorts"] if s["order"] == o], key=lambda s: s["name"])
+    # sorts of one Bravais type sit next to each other, so that one box can enclose them
+    ss = sorted([s for s in d["sorts"] if s["order"] == o], key=lambda s: (brav[s["name"]]["bravais"], s["name"]))
     for i, s in enumerate(ss):
         pos[s["name"]] = ((i - (len(ss) - 1) / 2) * 1.35, ygap[o])
 BLIND, RAISE = "#C0392B", "#8A8A8A"
@@ -43,12 +46,28 @@ for s in d["sorts"]:
     ax.scatter([x], [y], s=760, facecolor="#F6D5D1" if hot else "white", edgecolor=BLIND if hot else "#333333", lw=1.4 if hot else 0.9, zorder=4)
     ax.text(x, y + 0.08, brav[s["name"]]["bravais"], ha="center", va="center", fontsize=9, zorder=6)
     ax.text(x, y - 0.13, s["name"].replace("S", ""), ha="center", va="center", fontsize=8, color="#555555", zorder=6)
+groups = {}
+for s in d["sorts"]:
+    groups.setdefault(brav[s["name"]]["bravais"], []).append(s["name"])
+for bt, members in groups.items():
+    if len(members) < 2:
+        continue
+    xs = [pos[m][0] for m in members]; y = pos[members[0]][1]
+    ax.add_patch(FancyBboxPatch((min(xs) - 0.42, y - 0.38), max(xs) - min(xs) + 0.84, 0.76,
+                                boxstyle="round,pad=0,rounding_size=0.3", fill=False, lw=0.7, ec="#333333", zorder=1))
 for o in orders:
-    ax.text(-4.6, ygap[o], f"{family[o]}\n|H| = {o}", ha="right", va="center", fontsize=10)
+    ax.text(-4.6, ygap[o], f"{family[o]}\n|H| = {o}", ha="right", va="center", fontsize=9)
 ax.set_xlim(-4.7, 4.2); ax.set_ylim(-7.4, 0.5); ax.axis("off")
-ax.set_title("Blind reduction boundaries sit only in the aP, mC and oI Delone sorts")
+ax.set_title("Blind faces join Delone sorts of one Bravais type (aP, mC, oI)")
 handles = [Line2D([], [], color=RAISE, lw=0.9, label="face raises the symmetry (Le Page sees it)"),
            Line2D([], [], color=BLIND, lw=1.6, ls=(0, (4, 2)), label="blind face: same symmetry, reduced cell changes (×n: n faces)"),
-           Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor="#F6D5D1", markeredgecolor=BLIND, label="sort with at least one blind face")]
+           Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor="#F6D5D1", markeredgecolor=BLIND, label="sort with at least one blind face"),
+           Line2D([], [], color="#333333", lw=0.7, label="box: Delone sorts of one Bravais type")]
 fig.legend(handles=handles, loc="lower center", ncols=1, frameon=False, bbox_to_anchor=(0.5, -0.04))
+# Shows: Delone-sort graph: 24 sorts by lattice symmetry order, grey raising and red blind faces, sorts of one Bravais type boxed. Every blind face joins two sorts of the same Bravais type (aP, mC, oI).
+# Methods:
+# 1. The 24 Delone sorts of the Selling-reduced primitive cell, enumerated from scratch, each with its lattice symmetry order by exact enumeration.
+# 2. Faces: one class of Selling parameters set to zero; a face is raising if its symmetry order is larger, blind if equal.
+# 3. Bravais type of each sort from its lattice symmetry and centring (delone_bravais.py).
+# 4. Sorts of one Bravais type placed side by side and enclosed in one box.
 fig.savefig(here / "delone_graph.png")
