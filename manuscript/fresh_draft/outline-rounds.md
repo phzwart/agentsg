@@ -293,3 +293,7 @@ Author: the lattice symmetry and coset code is in agentsg; re-run the edge examp
 ## Prior art, indexing programs, 2027-01-01
 
 Author asked for the reindexing choices of MOSFLM (Powell), DENZO and XDS. Notes in prior_art_indexing_programs.md. Headline: all three test the 44 IT A lattice characters; XDS alone avoids fixing one reduced cell and searches a -1/0/+1 neighbourhood of same-volume cells, the nearest prior art to the closure.
+
+## Bounded unimodular search, 2027-01-01
+
+Author: implement the unimodular search with a settable maximum entry (2 and beyond), and check whether the generator exists. cctbx has scitbx.math.unimodular_generator(range) (det +1); agentsg has only the fixed 480 {-1,0,1} set. Re-implemented. Blind 18/18 at range 1; raising 17, 25, 28 of 28 at ranges 1, 2, 3; entries of 3 needed. Flack and Kabsch added to the outline prior art.

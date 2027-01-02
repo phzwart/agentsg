@@ -1,0 +1,60 @@
+max entry 1: 3480 matrices of determinant +1 (0.0 s)
+max entry 2: 67704 matrices of determinant +1 (0.0 s)
+max entry 3: 640824 matrices of determinant +1 (0.2 s)
+
+Band 14.8% (3 deg). Counts are operators of determinant +1.
+case                           kind     true max |entry| | range 1 found | range 2 found | range 3 found
+S05->S02                       raising    24           1 |            24 |            24 |            24
+S06->S02                       raising    24           1 |            24 |            24 |            24
+S08->S03                       raising    24           2 |            10 |            24 |            24
+S09->S03                       raising    18           2 |            12 |            18 |            18
+S10->S06                       raising     8           1 |             8 |             8 |             8
+S10->S06                       raising     8           1 |             8 |             8 |             8
+S11->S14                       blind       4           1 |             4 |             4 |             4
+S11->S14                       blind       4           1 |             4 |             4 |             4
+S11->S14                       blind       4           1 |             4 |             4 |             4
+S12->S14                       blind       4           1 |             4 |             4 |             4
+S13->S07                       raising     8           1 |             8 |             8 |             8
+S16->S13                       raising     4           2 |             2 |             4 |             4
+S16->S13                       raising     4           2 |             2 |             4 |             4
+S16->S12                       raising     4           1 |             4 |             4 |             4
+S16->S19                       blind       2           1 |             2 |             2 |             2
+S17->S19                       blind       2           1 |             2 |             2 |             2
+S17->S21                       blind       2           1 |             2 |             2 |             2
+S17->S21                       blind       2           1 |             2 |             2 |             2
+S17->S19                       blind       2           1 |             2 |             2 |             2
+S18->S13                       raising     4           1 |             4 |             4 |             4
+S18->S13                       raising     4           1 |             4 |             4 |             4
+S18->S21                       blind       2           1 |             2 |             2 |             2
+S19->S14                       raising     4           1 |             4 |             4 |             4
+S19->S07                       raising     8           1 |             8 |             8 |             8
+S19->S07                       raising     8           1 |             8 |             8 |             8
+S20->S15                       raising     4           1 |             4 |             4 |             4
+S20->S15                       raising     4           1 |             4 |             4 |             4
+S20->S15                       raising     4           2 |             2 |             4 |             4
+S21->S07                       raising     8           3 |             4 |             6 |             8
+S21->S07                       raising     8           2 |             4 |             8 |             8
+S22->S23                       blind       1           1 |             1 |             1 |             1
+S22->S23                       blind       1           1 |             1 |             1 |             1
+S22->S23                       blind       1           1 |             1 |             1 |             1
+S22->S23                       blind       1           1 |             1 |             1 |             1
+S22->S23                       blind       1           1 |             1 |             1 |             1
+S22->S23                       blind       1           1 |             1 |             1 |             1
+S23->S20                       raising     2           1 |             2 |             2 |             2
+S23->S20                       raising     2           1 |             2 |             2 |             2
+S23->S20                       raising     2           1 |             2 |             2 |             2
+S23->S24                       blind       1           1 |             1 |             1 |             1
+S23->S20                       raising     2           1 |             2 |             2 |             2
+S24->S15                       raising     4           2 |             2 |             4 |             4
+S24->S15                       raising     4           3 |             2 |             3 |             4
+S24->S15                       raising     4           2 |             2 |             4 |             4
+S24->S15                       raising     4           3 |             2 |             3 |             4
+triclinic 40 50 60 (gamma 90)  blind       1           1 |             1 |             1 |             1
+
+blind    range 1: 18 cases; complete 18, partial 0, none 0
+blind    range 2: 18 cases; complete 18, partial 0, none 0
+blind    range 3: 18 cases; complete 18, partial 0, none 0
+raising  range 1: 28 cases; complete 17, partial 11, none 0
+raising  range 2: 28 cases; complete 25, partial 3, none 0
+raising  range 3: 28 cases; complete 28, partial 0, none 0
+largest entry needed, over all cases: 3
