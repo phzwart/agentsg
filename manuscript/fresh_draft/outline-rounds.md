@@ -341,3 +341,7 @@ Author asked which nodes are not joined by a one-step up-and-down supergroup rel
 ## C5 revised in outline v4, 2027-01-01
 
 Author: yes, rewrite the supergroup point. C5 now states that no blind pair shares a one-step supersort, gives the nearest shared supersort per pair, and credits the baseline catches to Niggli cell-choice transforms; intro step 3 and the to-do updated to match.
+
+## Group versus groupoid, 2027-01-01
+
+Author: after assignment it is group theory, apart from P1. Written into theory_symmetry_adapted.md (paper section) and outline v4 intro step 4: groupoid problem before assignment in every system; group problem with a tolerance after, except P1 and possibly monoclinic cell-choice walls; C3 and the priced list still matter after assignment.

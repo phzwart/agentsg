@@ -49,6 +49,11 @@ Blind faces occur only in the aP, mC and oI Delone sorts.
   - after it is assigned, for triclinic crystals, and for monoclinic faces that coincide with a cell-choice boundary.
 - The groupoid of reduced cells is the right object before H is known. After H is known, the right object is its image in the groupoid of symmetry-adapted cells, and the closure built on the snapped metric, with ties decided by H, already works there.
 - The real C2 crystals in Figure 1 illustrate the first situation only.
+- The position in one statement:
+  - **Before the point group is assigned,** reindexing is a groupoid problem in every crystal system. This is the state at the start of serial processing.
+  - **After assignment, where the point group anchors the axes,** every remaining ambiguity is a coset in a group written in one conventional cell: merohedral (cosets of the point group in the lattice's group) and pseudo-merohedral (cosets in the snapped group of the nearby higher symmetry). That is group theory with a tolerance.
+  - **The exceptions** are P1, where nothing anchors the axes and the blind walls remain, and possibly monoclinic cell-choice walls (open item 1).
+- The guarantees still matter after assignment: the group must be the snapped group, complete within twice the tolerance (C3), and the priced list (C2, C4) says how many alternatives to test.
 
 ## Still open
 
