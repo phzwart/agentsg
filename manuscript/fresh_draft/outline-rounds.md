@@ -333,3 +333,7 @@ Author: reindex five cross-face pairs to one cell and origin/symmetry match with
 ## Theory: gauge versus surviving faces, 2027-01-01
 
 Author: we need the theory to explain the matched pairs. theory_symmetry_adapted.md: the conventional basis is chosen from H first; across a face the conventional flip is T = P_A g P_B^-1, in H when the conventional basis does not jump (gauge face), in N(H) minus H otherwise (surviving face). Tested: all 447 cross-face C2 pairs give T in 2/m. Prediction: oI blind faces gauge, mC gauge except at cell-choice boundaries, aP all survive. Outline not yet changed.
+
+## Shared supersorts of blind pairs, 2027-01-01
+
+Author asked which nodes are not joined by a one-step up-and-down supergroup relation. Using raising faces plus equality links as one-step up: none of the 8 distinct blind pairs has a common one-step supersort. Nearest shared ancestors: oI11/oI12 with oI14 via cF02 (2 up + 1 up); mC16/mC17 with mC19 via tI06 (2+1); mC18 with mC21 via tP07 (2+1); mC17 with mC21 via cF02 (3+2); aP23 with aP24 via oP15 (2+1); aP22 with aP23 none within 3 steps (aP22 has no step up at all). Consequence: the C5 line that baselines catch blind cases by factoring through a shared supersort is not supported at one step; the 8 caught cases came from Niggli cell-choice transforms. To revise in outline v4.
