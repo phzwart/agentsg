@@ -237,3 +237,7 @@ Author agreed: snap at twice the band, build the closure, colour by H, filter at
 
 C1: citations plus one lemma; the closure exceeds the symmetry group whenever a Selling move or relabelling is not a symmetry; exhaustive check over the 24 Delone sorts on symbolic metrics (Lean candidate). The argument: Le Page at twice the band gives the group, the closure gives the indexing solutions, the cosets of H give the operators.
 C2 reworded without coined terms and agreed: "For a reference cell and a tolerance on the affine-invariant distance between metric tensors, every reindexing operator to a cell within that tolerance lies in a finite list computed from the reference alone."
+
+## C3 reworded, 2027-01-01
+
+Author: the two delta / one delta point is the claim. C3 now reads: "Snapping at twice the tolerance, then filtering at the tolerance, is sufficient, and the factor of two cannot be dropped." Caveat recorded: the proof covers all loops within twice the tolerance; the procedure uses the twofolds among them (exact for twofolds, first order for 3, 4, 6).

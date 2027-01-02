@@ -46,7 +46,10 @@ C1. Structure, exact lattices (S10). Reindexing operators are cosets of the crys
 C2. Guarantee, measured cells (old S2, S3). Wording agreed (author, 2027-01-01; no coined terms): "For a reference cell and a tolerance on the affine-invariant distance between metric tensors, every reindexing operator to a cell within that tolerance lies in a finite list computed from the reference alone." (Lemmas A6, A7.)
    - "Price" is that distance; the ball is how the proof runs, not a term of the claim.
 
-C3. Structure, measured cells (replaces the "snap at twice the band" step; old S6 becomes its exhibit). Take any one operator P0 within the band, with price p0. Then every operator within the band is a loop of A priced within delta + p0, times P0; and every loop priced within delta − p0, times P0, is within the band. Since p0 ≤ delta, one coset of A's loops priced within 2 delta holds the whole list.
+C3. The factor of two (author, 2027-01-01: stated outright as the claim). "Snapping at twice the tolerance, then filtering at the tolerance, is sufficient, and the factor of two cannot be dropped."
+   - Sufficient: the two-line triangle-inequality proof below (A10). Cannot be dropped: the tight case below, shown on two photosystem II cells (exhibits/psii_groupoid_example.md), where a snap at the tolerance misses one whole indexing.
+   - Caveat to state in the proof: the proof covers every loop of the reference priced within twice the tolerance. The procedure builds the group from the twofolds among them. That matches exactly for twofolds (A9) and to first order for threefold, fourfold and sixfold axes. Either close the gap or state the claim for the loop set.
+   Earlier heading, kept: Structure, measured cells (replaces the "snap at twice the band" step; old S6 becomes its exhibit). Take any one operator P0 within the band, with price p0. Then every operator within the band is a loop of A priced within delta + p0, times P0; and every loop priced within delta − p0, times P0, is within the band. Since p0 ≤ delta, one coset of A's loops priced within 2 delta holds the whole list.
    - Proof in two lines, by the triangle inequality (Proposition A10 of the earlier draft); Methods, widening.md Section 11.
    - The factor of two is needed: B exactly symmetric under a twofold g, A at distance delta from B. Then the identity and g both cost delta, and the loop g on A costs exactly 2 delta (Proposition A9). A band of delta on the loops misses one of the two indexings.
    - The factor is counted once, in prices. In distance to the symmetric lattice it is delta: a twofold priced 2 delta has its symmetric lattice at distance delta (A9). The earlier route, a lattice within delta of B lies within 2 delta of A, is true but counts in distances, so it reaches loops priced 4 delta: looser than needed.
@@ -255,7 +258,7 @@ Claim-to-result map (sorted and agreed 2027-01-01)
 | --- | --- | --- |
 | C1 reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid | S10 (S1 to Methods) | R1 |
 | C2 every operator within the band is listed, and the list is complete | S2, S3 | R2 |
-| C3 the list is one coset of A's loops priced within twice the band; with a gap, an exact coset of the snapped symmetry | S6 | R3 |
+| C3 snapping at twice the tolerance, then filtering at the tolerance, is sufficient, and the factor of two cannot be dropped | S6 | R3 |
 | C4 a realistic band keeps the list short | S4 | R4 |
 | C5 heuristics in use miss the arrows between cells | S7 | R5 |
 | supporting: the fixed-list shortcut | S5 (S1) | Appendix |
