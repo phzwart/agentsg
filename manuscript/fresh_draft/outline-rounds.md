@@ -357,3 +357,7 @@ Author: IT rules, always. Test (exhibits/mc_conventional_test.md): all six mC bl
 ## Proof for the mC case, 2027-01-01
 
 Author: numerical trial is not proof; derive it. theory_mc_it_rule.md: the IT C2 cell depends only on |b|, the net metric and the centring class; its only ties are r = 0 in class (1,1) (exact check, exhibits/mc_it_rule_ties.py), 2a.c = -|a|^2, and a.c = 0; each tie admits a reflection that keeps the centring, raising 2/m to mmm. Hence blind mC faces are gauge off raising walls. Notes relabelled: sampling is evidence, the proof awaits the author and a check of the rule against IT A.
+
+## Literature check on the mC rule, 2027-01-01
+
+Author asked for Lean, a reference, or a 2D reduction Kurlin solved. Found: Kurlin 2022 (2D lattices, FoCM, doi:10.1007/s10208-022-09601-8), Bright, Cooper & Kurlin 2023 (doi:10.1107/S2053273322010075), Mighell 2003 (IT conventional monoclinic cell: a, c the shortest net translations, C or I), Grimmer 1975. Correction recorded in theory_mc_it_rule.md: the proof covers the C 1 2 1 cell-choice-1 rule, not the IT conventional (C or I) rule, under which a C/I switch at a symmetry-neutral wall looks possible.
