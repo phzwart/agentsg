@@ -1,0 +1,52 @@
+"""Figure: the Delone-sort graph with blind faces coloured. Reads delone_graph.json."""
+import json
+import pathlib
+from collections import Counter
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+here = pathlib.Path(__file__).parent
+plt.rcParams.update({"font.size": 11, "axes.titlesize": 11, "axes.titlelocation": "left",
+                     "legend.fontsize": 10, "savefig.dpi": 400, "savefig.bbox": "tight"})
+d = json.load(open(here / "delone_graph.json"))
+orders = [48, 24, 16, 12, 8, 4, 2]
+family = {48: "cubic", 24: "hexagonal", 16: "tetragonal", 12: "rhombohedral", 8: "orthorhombic", 4: "monoclinic", 2: "triclinic"}
+ygap = {48: 0, 24: -1, 16: -2, 12: -3, 8: -4, 4: -5.1, 2: -6.4}
+pos = {}
+for o in orders:
+    ss = sorted([s for s in d["sorts"] if s["order"] == o], key=lambda s: s["name"])
+    for i, s in enumerate(ss):
+        pos[s["name"]] = ((i - (len(ss) - 1) / 2) * 1.35, ygap[o])
+BLIND, RAISE = "#C0392B", "#8A8A8A"
+fig, ax = plt.subplots(figsize=(7.2, 7.0))
+for (a, b, kind), m in Counter((e["from"], e["to"], e["kind"]) for e in d["edges"]).items():
+    (x0, y0), (x1, y1) = pos[a], pos[b]
+    if kind == "blind":
+        dx = x1 - x0
+        dip = 0.16 + 0.07 * abs(dx)
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="-|>", color=BLIND, lw=1.1 + 0.4 * (m - 1), ls=(0, (4, 2)),
+                                    shrinkA=11, shrinkB=11, connectionstyle=f"arc3,rad={2 * dip / dx}", mutation_scale=10), zorder=3)
+        if m > 1:
+            ax.text((x0 + x1) / 2, y0 - dip - 0.05, f"×{m}", color=BLIND, ha="center", va="top", fontsize=9, zorder=5,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
+    else:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="-|>", color=RAISE, lw=0.8, shrinkA=11, shrinkB=11, mutation_scale=8), zorder=2)
+nblind = Counter(e["from"] for e in d["edges"] if e["kind"] == "blind")
+for s in d["sorts"]:
+    x, y = pos[s["name"]]
+    hot = nblind.get(s["name"], 0) > 0
+    ax.scatter([x], [y], s=520, facecolor="#F6D5D1" if hot else "white", edgecolor=BLIND if hot else "#333333", lw=1.4 if hot else 0.9, zorder=4)
+    ax.text(x, y, s["name"].replace("S", ""), ha="center", va="center", fontsize=9, zorder=6)
+for o in orders:
+    ax.text(-4.6, ygap[o], f"{family[o]}\n|H| = {o}", ha="right", va="center", fontsize=10)
+ax.set_xlim(-4.7, 4.2); ax.set_ylim(-7.4, 0.5); ax.axis("off")
+ax.set_title("Blind reduction boundaries sit only in triclinic, centred monoclinic\nand two orthorhombic Delone sorts")
+handles = [Line2D([], [], color=RAISE, lw=0.9, label="face raises the symmetry (Le Page sees it)"),
+           Line2D([], [], color=BLIND, lw=1.6, ls=(0, (4, 2)), label="blind face: same symmetry, reduced cell changes (×n: n faces)"),
+           Line2D([], [], marker="o", ls="", markersize=11, markerfacecolor="#F6D5D1", markeredgecolor=BLIND, label="sort with at least one blind face")]
+fig.legend(handles=handles, loc="lower center", ncols=1, frameon=False, bbox_to_anchor=(0.5, -0.04))
+fig.savefig(here / "delone_graph.png")

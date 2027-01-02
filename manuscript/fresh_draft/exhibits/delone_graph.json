@@ -1,0 +1,468 @@
+{
+ "sorts": [
+  {
+   "name": "S01",
+   "order": 48,
+   "zeros": 0,
+   "classes": [
+    6
+   ]
+  },
+  {
+   "name": "S08",
+   "order": 12,
+   "zeros": 0,
+   "classes": [
+    3,
+    3
+   ]
+  },
+  {
+   "name": "S05",
+   "order": 16,
+   "zeros": 0,
+   "classes": [
+    4,
+    2
+   ]
+  },
+  {
+   "name": "S10",
+   "order": 8,
+   "zeros": 0,
+   "classes": [
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S16",
+   "order": 4,
+   "zeros": 0,
+   "classes": [
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S11",
+   "order": 8,
+   "zeros": 0,
+   "classes": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "S17",
+   "order": 4,
+   "zeros": 0,
+   "classes": [
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S22",
+   "order": 2,
+   "zeros": 0,
+   "classes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S06",
+   "order": 16,
+   "zeros": 1,
+   "classes": [
+    4,
+    1
+   ]
+  },
+  {
+   "name": "S19",
+   "order": 4,
+   "zeros": 1,
+   "classes": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "S12",
+   "order": 8,
+   "zeros": 1,
+   "classes": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "S18",
+   "order": 4,
+   "zeros": 1,
+   "classes": [
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S23",
+   "order": 2,
+   "zeros": 1,
+   "classes": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S04",
+   "order": 24,
+   "zeros": 2,
+   "classes": [
+    3,
+    1
+   ]
+  },
+  {
+   "name": "S13",
+   "order": 8,
+   "zeros": 2,
+   "classes": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S20",
+   "order": 4,
+   "zeros": 2,
+   "classes": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S02",
+   "order": 48,
+   "zeros": 2,
+   "classes": [
+    4
+   ]
+  },
+  {
+   "name": "S09",
+   "order": 12,
+   "zeros": 2,
+   "classes": [
+    3,
+    1
+   ]
+  },
+  {
+   "name": "S14",
+   "order": 8,
+   "zeros": 2,
+   "classes": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "S21",
+   "order": 4,
+   "zeros": 2,
+   "classes": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S24",
+   "order": 2,
+   "zeros": 2,
+   "classes": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "S03",
+   "order": 48,
+   "zeros": 3,
+   "classes": [
+    3
+   ]
+  },
+  {
+   "name": "S07",
+   "order": 16,
+   "zeros": 3,
+   "classes": [
+    2,
+    1
+   ]
+  },
+  {
+   "name": "S15",
+   "order": 8,
+   "zeros": 3,
+   "classes": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "S08",
+   "to": "S03",
+   "kind": "raising"
+  },
+  {
+   "from": "S05",
+   "to": "S02",
+   "kind": "raising"
+  },
+  {
+   "from": "S10",
+   "to": "S06",
+   "kind": "raising"
+  },
+  {
+   "from": "S10",
+   "to": "S06",
+   "kind": "raising"
+  },
+  {
+   "from": "S16",
+   "to": "S13",
+   "kind": "raising"
+  },
+  {
+   "from": "S16",
+   "to": "S13",
+   "kind": "raising"
+  },
+  {
+   "from": "S16",
+   "to": "S12",
+   "kind": "raising"
+  },
+  {
+   "from": "S16",
+   "to": "S19",
+   "kind": "blind"
+  },
+  {
+   "from": "S11",
+   "to": "S14",
+   "kind": "blind"
+  },
+  {
+   "from": "S11",
+   "to": "S14",
+   "kind": "blind"
+  },
+  {
+   "from": "S11",
+   "to": "S14",
+   "kind": "blind"
+  },
+  {
+   "from": "S17",
+   "to": "S19",
+   "kind": "blind"
+  },
+  {
+   "from": "S17",
+   "to": "S21",
+   "kind": "blind"
+  },
+  {
+   "from": "S17",
+   "to": "S21",
+   "kind": "blind"
+  },
+  {
+   "from": "S17",
+   "to": "S19",
+   "kind": "blind"
+  },
+  {
+   "from": "S22",
+   "to": "S23",
+   "kind": "blind"
+  },
+  {
+   "from": "S22",
+   "to": "S23",
+   "kind": "blind"
+  },
+  {
+   "from": "S22",
+   "to": "S23",
+   "kind": "blind"
+  },
+  {
+   "from": "S22",
+   "to": "S23",
+   "kind": "blind"
+  },
+  {
+   "from": "S22",
+   "to": "S23",
+   "kind": "blind"
+  },
+  {
+   "from": "S22",
+   "to": "S23",
+   "kind": "blind"
+  },
+  {
+   "from": "S06",
+   "to": "S02",
+   "kind": "raising"
+  },
+  {
+   "from": "S19",
+   "to": "S14",
+   "kind": "raising"
+  },
+  {
+   "from": "S19",
+   "to": "S07",
+   "kind": "raising"
+  },
+  {
+   "from": "S19",
+   "to": "S07",
+   "kind": "raising"
+  },
+  {
+   "from": "S12",
+   "to": "S14",
+   "kind": "blind"
+  },
+  {
+   "from": "S18",
+   "to": "S13",
+   "kind": "raising"
+  },
+  {
+   "from": "S18",
+   "to": "S13",
+   "kind": "raising"
+  },
+  {
+   "from": "S18",
+   "to": "S21",
+   "kind": "blind"
+  },
+  {
+   "from": "S23",
+   "to": "S20",
+   "kind": "raising"
+  },
+  {
+   "from": "S23",
+   "to": "S20",
+   "kind": "raising"
+  },
+  {
+   "from": "S23",
+   "to": "S20",
+   "kind": "raising"
+  },
+  {
+   "from": "S23",
+   "to": "S24",
+   "kind": "blind"
+  },
+  {
+   "from": "S23",
+   "to": "S20",
+   "kind": "raising"
+  },
+  {
+   "from": "S13",
+   "to": "S07",
+   "kind": "raising"
+  },
+  {
+   "from": "S20",
+   "to": "S15",
+   "kind": "raising"
+  },
+  {
+   "from": "S20",
+   "to": "S15",
+   "kind": "raising"
+  },
+  {
+   "from": "S20",
+   "to": "S15",
+   "kind": "raising"
+  },
+  {
+   "from": "S09",
+   "to": "S03",
+   "kind": "raising"
+  },
+  {
+   "from": "S21",
+   "to": "S07",
+   "kind": "raising"
+  },
+  {
+   "from": "S21",
+   "to": "S07",
+   "kind": "raising"
+  },
+  {
+   "from": "S24",
+   "to": "S15",
+   "kind": "raising"
+  },
+  {
+   "from": "S24",
+   "to": "S15",
+   "kind": "raising"
+  },
+  {
+   "from": "S24",
+   "to": "S15",
+   "kind": "raising"
+  },
+  {
+   "from": "S24",
+   "to": "S15",
+   "kind": "raising"
+  }
+ ]
+}

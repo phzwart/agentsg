@@ -239,3 +239,12 @@ def depth(k, seen=()):
 
 print("Longest chain of blind faces from each sort (number of sorts on it):")
 print("  " + ", ".join(f"{names[k]}:{depth(k)}" for k in sorted(sorts, key=lambda k: names[k]) if adj[k]))
+
+# ------------------------------------------------ data for the figure
+import json
+json.dump({
+    "sorts": [{"name": names[k], "order": d["order"], "zeros": len(d["zeros"]),
+               "classes": sorted((len(c) for c in d["classes"]), reverse=True)}
+              for k, d in sorts.items()],
+    "edges": [{"from": names[a], "to": names.get(b, "?"), "kind": kind} for a, b, _, kind in edges],
+}, open(here / "delone_graph.json", "w"), indent=1)
