@@ -40,3 +40,14 @@ Cell: PDB 2WSC, P 1 21 1, 120.7, 189.1, 129.4 Å, β = 91.2°. Script: `psii_gro
 - The snapped group K builds the nodes; H only colours the arrows.
 - The alternative indexing inside the band is an arrow that is not in H.
 - Le Page's 3° gate corresponds to 14.8%; this cell sits at 1.2°, or 5.92%, well inside it. Whether a given search finds this operator for every frame is for R5 to test, not this example.
+
+## Why the snap is taken at twice the band: two cells
+
+Script: `psii_two_delta.py`; output: `psii_two_delta.txt`.
+
+- A is the 2WSC Niggli cell (angle 91.2°). B is a second frame of the same form whose angle sits at exactly 90°. The band is 4%.
+- A and B are 2.96% apart, half the price of A's pseudo-orthorhombic twofold (5.92%), as A9 says.
+- Brute force over every unimodular matrix with entries −1 to 1 finds 8 operators from A to B within the band. All 8 cost 2.96%: both indexings tie, and only the intensities can decide between them.
+- Snap at the band (4%): only the twofold in H qualifies, giving a group of order 4. Its 4 operators are within the band, and the other 4 are missed: one whole indexing is lost.
+- Snap at twice the band (8%): the pseudo-orthorhombic twofolds qualify, giving a group of order 8. All 8 operators are found, and the list is complete.
+- This is the tight case of C3 on real numbers: B symmetric, A at distance p0 from B. Each operator costs p0, while the loop that relates them costs 2 p0, which is more than the band.

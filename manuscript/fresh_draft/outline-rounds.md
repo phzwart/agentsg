@@ -224,3 +224,7 @@ Author asked for the two-groupoid picture worked on the pseudo-symmetric PSII ce
 ## Band filter, 2027-01-01
 
 Author: eliminate everything above the band; closure at 8%. Result: 8 of 768 nodes, 2 clusters, exactly K applied to N. A walk pruned at the band reaches only 2 nodes, so elimination must follow the closure.
+
+## Twice the band shown on real numbers, 2027-01-01
+
+Author asked to show the 2 delta point. psii_two_delta: A at 91.2 deg, B at 90 deg, band 4%. Brute force: 8 operators, all 2.96%. Snap at the band finds 4 (misses one indexing); snap at twice the band finds all 8.
