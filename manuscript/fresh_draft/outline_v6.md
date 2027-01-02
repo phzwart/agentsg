@@ -69,8 +69,8 @@ Code and scripts, referenced by section.
 
 ## To do
 
-1. The fixed list of 6,096 as a result: write the proof; illustrate it on every edge and corner case, the extreme cells of C4 and the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; state it as C7.
-2. Figure 1: build it from the 2IVU serial simulation (exhibits/p1_perturb_cells and p1_to_c2_cells), replacing the deposited-C2 panel of v4 (exhibits/figure1.png, 2C90), which shows no problem once 2/m is assigned.
-3. C8: recast the census as exposure (distance of each deposited form to its nearest symmetry-keeping boundary), with triclinic forms separated from the rest; the Figure 1 candidate list and the 447 cross-face pairs (all consistent in the C2 setting) feed it.
-5. C6: check the mC proof; write the oI proof; check the tie-break against the International Tables text.
-4. C5: check at the level of single crystals that the two paths up from a pair joined by a symmetry-keeping boundary reach the same instance of the shared sort of higher symmetry, and show which Niggli cell-choice transforms give the baseline its catches.
+1. C7: proof written for small strain (theory_fixed_list.md); the finite-strain step is open. Numerical check: every operator in 43,200 perturbed pairs up to 14.8%, and 2,400 at 50%, lies in the 6,096 set. Still to do: close the gap or find a counterexample; count against bounded searches to entries of 1, 2 and 3.
+2. Figure 1: done (exhibits/figure1.png, built by figure1_2ivu.py). The 2C90 figure is kept as figure1_2c90.png.
+3. C8: census as exposure done (exhibits/census_exposure.md). Still to do: deduplicate by crystal form; relate distance to the spread of a real serial series.
+4. C5: check at the level of single crystals that the two paths up from a pair joined by a symmetry-keeping boundary reach the same instance of the shared sort of higher symmetry, and show which Niggli cell-choice transforms give the baseline its catches. Not started.
+5. C6: oI proof written (theory_oI_rule.md); International Tables text checked (Vol. A, 2.2.16.5 gives no rule for a and c within cell choice 1, so the tie-break is this paper's convention, as Methods says). Still to do: the author's check of the mC and oI proofs; numerical check of the four oI edge cases.

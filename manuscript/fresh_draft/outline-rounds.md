@@ -382,3 +382,11 @@ Author: make sure boundary is defined. Background item 5 in outline v5: the wall
 - Kurlin 2022 and Bright, Cooper & Kurlin 2023 cited with the mC proof in the appendix.
 - Numbering: fixed list is C7, census C8.
 - Wording fixes in v6: "the tie rule" replaced by a plain statement of when ties count; C4's "face bound" and "fats" replaced by a per-boundary upper bound and a description of the extreme cells; the baseline remark moved from C5 to Discussion item 2, since Results hold guarantees and comparisons with other methods are context.
+
+## Round: to-do items worked (2027-01-01)
+
+- Figure 1 rebuilt from the 2IVU serial simulation.
+- C8 census run on all 206,214 entries as exposure; aP most exposed (1,918 of 8,522 within 1%), then mC (509 of 21,484) and oI (130 of 5,044).
+- C6: oI proof written; International Tables Vol. A 2.2.16.5 checked: no rule within cell choice 1.
+- C7: proof for small strain, finite-strain gap stated; numerical check found no operator outside the 6,096 set.
+- C5 single-crystal check not started.
