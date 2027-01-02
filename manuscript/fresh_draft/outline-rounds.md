@@ -289,3 +289,7 @@ Author: the blind-face map is a result; the appendix gets a worked example for e
 ## agentsg baseline on the edges, 2027-01-01
 
 Author: the lattice symmetry and coset code is in agentsg; re-run the edge examples through it. Result (exhibits/agentsg_baseline_edges.md): blind cases complete 8, none 10 at both tolerances (misses: all six aP S22->S23, mC S16/S17->S19, triclinic case); raising complete 26 of 28 when widened (tI->cF S05/S06->S02 missed, to inspect).
+
+## Prior art, indexing programs, 2027-01-01
+
+Author asked for the reindexing choices of MOSFLM (Powell), DENZO and XDS. Notes in prior_art_indexing_programs.md. Headline: all three test the 44 IT A lattice characters; XDS alone avoids fixing one reduced cell and searches a -1/0/+1 neighbourhood of same-volume cells, the nearest prior art to the closure.
