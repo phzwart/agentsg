@@ -11,7 +11,7 @@ Cell: PDB 2WSC, P 1 21 1, 120.7, 189.1, 129.4 Å, β = 91.2°. Script: `psii_gro
    - 5.92%: the twofolds along a and along b, which are the pseudo-orthorhombic ones. Proposition A9 gives 2√2 artanh(sin 1.2°) = 5.92%, so the two agree.
    - 19.69%: the pseudo-tetragonal swap of a and b (120.7 against 129.4 Å).
    - 88.8% and up: everything else.
-4. Band 7.4%. Three twofolds fall within it and generate the snapped group K, which is mmm, order 8.
+4. Band 8% (author, 2027-01-01; earlier run at 7.4% gave the same result). Three twofolds fall within it and generate the snapped group K, which is mmm, order 8.
    - The next loop costs 19.69%, above twice the band (14.8%). The prices therefore show a gap, and K is unique.
 5. Snap: the metric averaged over K gives 120.70, 129.40, 189.10 Å, 90, 90, 90°. The metrics K leaves unchanged form a three-dimensional space (the diagonal metrics), so the three dot products between a, b and c are forced zeros.
 6. Closure: the symmetry-aware Selling reduction takes moves only at the forced zeros, plus relabellings. It gives 768 nodes, each a labelled basis.
@@ -26,6 +26,14 @@ Cell: PDB 2WSC, P 1 21 1, 120.7, 189.1, 129.4 Å, β = 91.2°. Script: `psii_gro
    - 19.69% and 20.56%: swaps of a and b.
    - 88.8% and up: the other 188.
 10. Within the band, two indexings remain: the identity and the pseudo-orthorhombic twofold. These are the cosets of H in K. The intensities decide between them.
+
+## Everything above the band eliminated (author, 2027-01-01)
+
+- Filter after the closure, at 8%: 8 of the 768 nodes remain, in 2 clusters of 4.
+  - Cluster 1, price 0%: the identity, the inversion, the twofold along c and the mirror, which is H itself.
+  - Cluster 2, price 5.92%: the twofolds along a and b and their mirrors.
+- The 8 nodes kept are exactly the snapped group K applied to N. So within the band the list is K, split into the cosets of H: two indexings.
+- The pruned walk never steps onto a node above the band, and it reaches only 2 nodes. The twofold along c is neither a Selling move nor a relabelling of the superbase, so the walk reaches it only through nodes above the band. Elimination therefore has to come after the closure, never during it. This matches the earlier finding that a member can be reachable only through a non-member.
 
 ## What it shows
 

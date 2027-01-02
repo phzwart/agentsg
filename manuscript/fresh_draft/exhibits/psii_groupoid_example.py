@@ -87,7 +87,7 @@ for M in small_unimodular(1):
         twofolds.append((price(G_N, M.T @ G_N @ M), M))
 twofolds.sort(key=lambda t: t[0])
 
-BAND = 0.074  # 7.4%, the default of the earlier draft
+BAND = 0.08  # 8%, the author's "maximal symmetry tolerable" (2027-01-01)
 cheap = [M for p, M in twofolds if p <= BAND]
 
 
@@ -220,7 +220,50 @@ if __name__ == "__main__" or True:
     print(f"Expected count: nodes / |H| = {n}/{len(H)} = {n / len(H):.0f}")
     print("\nIndexings from the reference, priced on the measured cell:")
     for p, c, size, R in rows:
+        if p > 2 * BAND:
+            break
         mark = "within band" if p <= BAND else ""
         print(f"  {100 * p:7.2f}%  cluster {c:2d}  size {size}  rep {fmt(R)}  {mark}")
+    print(f"  ... {sum(p > 2 * BAND for p, *_ in rows)} more clusters, all above twice the band")
     print("\nA9 check: twofold price 2*sqrt(2)*artanh(sin 1.2 deg) =",
           f"{100 * 2 * np.sqrt(2) * np.arctanh(np.sin(np.radians(1.2))):.2f}%")
+
+
+# ------------------------------------------- 7. eliminate everything above the band
+def node_price(M):
+    return price(G_N, M.T @ G_N @ M)
+
+
+kept = [M for M in nodes if node_price(M) <= BAND]
+kept_keys = {key(M) for M in kept}
+kept_clusters = sorted({cluster[b] for b in range(n) if key(nodes[b]) in kept_keys})
+
+# the same walk, pruned: never step onto a node above the band
+pr_nodes = {key(start): start}
+queue = [start]
+while queue:
+    M = queue.pop()
+    S = superbase(M)
+    nbrs = [S[:, perm] for perm in itertools.permutations(range(4), 3)] + [-M]
+    for i, j in conorm_pairs():
+        if forced_zero(S[:, i], S[:, j]):
+            T = S.copy()
+            T[:, i] = -S[:, i]
+            for k in range(4):
+                if k not in (i, j):
+                    T[:, k] = S[:, k] + S[:, i]
+            nbrs += [T[:, perm] for perm in itertools.permutations(range(4), 3)]
+    for X in nbrs:
+        X = np.array(X, dtype=int)
+        if abs(round(np.linalg.det(X))) == 1 and obtuse(X, G_snap) and key(X) not in pr_nodes and node_price(X) <= BAND:
+            pr_nodes[key(X)] = X
+            queue.append(X)
+
+K_orbit = {key(np.rint(k).astype(int)) for k in K}  # nodes k, the snapped group applied to N
+
+print(f"\nBand filter at {100 * BAND:.0f}%: {len(kept)} of {n} nodes kept, in {len(kept_clusters)} clusters of {len(kept) // max(1, len(kept_clusters))}")
+print("Kept nodes are exactly the snapped group applied to N:", kept_keys == K_orbit)
+print(f"Pruned walk (never leaving the band) reaches {len(pr_nodes)} nodes; same set as the filter: {set(pr_nodes) == kept_keys}")
+for c in kept_clusters:
+    members = [nodes[b] for b in range(n) if cluster[b] == c]
+    print(f"  cluster {c}: price {100 * node_price(members[0]):.2f}%, nodes " + ", ".join(fmt(M) for M in members))

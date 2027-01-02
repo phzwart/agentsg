@@ -220,3 +220,7 @@ Author: the object is a Niggli cell with a group H of symmetry operators attache
 ## Worked example, 2027-01-01
 
 Author asked for the two-groupoid picture worked on the pseudo-symmetric PSII cell. exhibits/psii_groupoid_example.{py,md,txt}: band 7.4%, snapped group mmm (gap: next loop 19.69% > 14.8%), 768 nodes, 192 cosets of 2/m, two indexings within the band (0% and 5.92%, matching A9).
+
+## Band filter, 2027-01-01
+
+Author: eliminate everything above the band; closure at 8%. Result: 8 of 768 nodes, 2 clusters, exactly K applied to N. A walk pruned at the band reaches only 2 nodes, so elimination must follow the closure.
