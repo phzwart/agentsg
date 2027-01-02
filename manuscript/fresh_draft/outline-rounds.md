@@ -273,3 +273,7 @@ Author: C5 is a result that follows from C1. Written up as a result to place: th
 ## First C5 synthetic case, 2027-01-01
 
 Monoclinic face case (exhibits/c5_face_case.md). The face turned out to be a hidden tetragonal lattice, so the naive Le Page miss is not fair. Finding: in mP every unforced zero raises the lattice symmetry, so Le Page sees every ambiguity near mP; real trouble must come from faces that raise no symmetry (triclinic accidental zeros, possibly centred monoclinic sorts). Le Page baseline must include the conventional-cell step.
+
+## Delone-graph hubs, 2027-01-01
+
+Author asked for the problematic hubs on the Delone-sort graph. Built from scratch (exhibits/delone_graph.md): 24 sorts, 45 edges, 17 blind. Hubs: triclinic (6 of 6 faces blind, chain of three sorts), centred monoclinic (S17 all four faces blind), orthorhombic S11/S12 (blind by order, probably safe after conventional-cell standardisation). mP, tetragonal and higher have no blind faces.
