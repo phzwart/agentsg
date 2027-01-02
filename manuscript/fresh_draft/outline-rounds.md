@@ -245,3 +245,7 @@ Author: the two delta / one delta point is the claim. C3 now reads: "Snapping at
 ## C3 completeness, 2027-01-01
 
 Author: the snapped symmetry can sit more than twice the tolerance away (combined effect of several twofolds), and that does not matter, because the filter at the tolerance follows; completeness stays. Recorded under C3, with the one condition completeness needs: the group must contain every loop priced within twice the tolerance, guaranteed by generating it from all such loops (finite, A6/A7), not only the twofolds.
+
+## C4 band, 2027-01-01
+
+Author: set C4's band at Le Page's typical maximum of 3 degrees (about 14.8%); the test counts indexings at that band. Cell set and the cut-off for 'few' still open.

@@ -60,6 +60,10 @@ C3. The factor of two (author, 2027-01-01: stated outright as the claim). "Snapp
    - Would sink it: an operator within the band outside the coset of loops priced within delta + p0; or a gap case where the list differs from the coset of the snapped group.
 
 C4. A realistic band keeps the list short (old S4).
+   - Band (author, 2027-01-01): Le Page's usual maximum of 3 degrees, converted through the twofold price to about 14.8%. If the list is short at that band, it is short at any tighter one.
+   - Test: run the procedure at that band (snap at twice it, about 29.6%, filter at 14.8%) and count the distinct indexings per cell.
+   - Still to fix before the test: the cell set (real crystals the sandbox has not used), and the count that counts as "few".
+   - Note: the 3 to 14.8% conversion is exact only for twofolds (A9).
 
 C5. Heuristics in use miss the arrows between reduced cells, near boundaries (old S7); checking them against the list.
 
