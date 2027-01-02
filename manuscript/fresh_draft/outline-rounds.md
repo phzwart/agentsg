@@ -216,3 +216,7 @@ Author: reference basis is the Niggli cell; nodes are the matrices that the Sell
 ## Symmetry-aware closure, 2027-01-01
 
 Author: the object is a Niggli cell with a group H of symmetry operators attached (Le Page's full symmetry down to the identity); no "assigned" symmetry. Ties come from the symmetry, not from the numbers: a dot product counts as zero only when H forces it to zero on the space of metrics H allows. This is a symmetry-aware Selling reduction. The closure of (N, H) and the closure of (N, L) give two groupoids, the first inside the second; reindexing operators are its cosets (author's 3, 4, 7 orthorhombic example with a twofold along c). Open: the wide-subgroupoid condition in Brown's coset definition.
+
+## Worked example, 2027-01-01
+
+Author asked for the two-groupoid picture worked on the pseudo-symmetric PSII cell. exhibits/psii_groupoid_example.{py,md,txt}: band 7.4%, snapped group mmm (gap: next loop 19.69% > 14.8%), 768 nodes, 192 cosets of 2/m, two indexings within the band (0% and 5.92%, matching A9).
