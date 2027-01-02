@@ -15,7 +15,7 @@ Script: `c5_triclinic_case.py`; output: `c5_triclinic_case.txt`. Exploratory. Th
   - A is 39.99, 50.06, 60.04 Å, 79.96, 75.02, 89.64° (all acute, type I);
   - B is 40.05, 49.98, 60.04 Å, 100.00, 105.02, 90.39° (all obtuse, type II).
   This is the Niggli flip at 90°, the instability of Andrews et al. (1980).
-- The truth is 2 operators (the reindexing and its inverse partner). They are priced at about twice t, from 0.36% up to 12%, so they lie within the band at every offset.
+- The truth is 2 operators (the reindexing and its product with the inversion). They are priced at about twice t, from 0.36% up to 12%, so they lie within the band at every offset.
 - Le Page finds neither of them at 3°, at 5° or at 10°.
   - Widening to 5° does add a spurious twofold (a group of order 4 for a lattice that has 2), and it still does not map A onto B.
   - The missing operator is not a symmetry of anything nearby, so no Le Page cutoff can produce it.
