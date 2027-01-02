@@ -1,0 +1,46 @@
+
+================ Le Page 3 deg
+Band 14.8% (3 deg); frames A and B each at distance p from the ideal; 5 seeds per p
+
+lattice                              p= 0.0% p= 0.5% p= 1.0% p= 2.0% p= 4.0% p= 8.0%
+cP 50                                     48      48      48      48      48  42-48 
+cI 50                                     48      48      48      48      48  44-48 
+cF 50                                     48      48      48      48      48  40-48 
+tP 50 80                                  16      16      16      16      16      16
+tI 50 80                                  16      16      16      16      16  12-16 
+hP 60 100                                 24      24      24      24      24  16-24 
+hR 50 100deg                              12      12      12      12      12   8-12 
+oP 40 55 80                                8       8       8       8       8   2-8  
+oC 40 55 80                                8       8       8       8       8   6-8  
+mP 40 55 80 b100                           4       4       4       4       4       4
+mP 120.7 189.1 129.4 b91.2 (PSII)          8       8       8       8       8   4-10 
+needle oP 20 25 300                       40  46-48   46-52   48-54   44-52   24-40 
+plate oP 150 160 20                        8       8       8       8   8-14    6-14 
+aP 40 55 80 95 100 105                     2       2       2       2       2       2
+
+Operators from A to B within the band (indexings for an inversion-only crystal: half of these).
+Procedure (loops within delta + p0, times P0, filtered) equals brute force in 362 of 364 cases.
+Cases with an empty list (A and B further apart than the band): 0
+
+================ Le Page 1 deg
+Band 4.9% (1 deg); frames A and B each at distance p from the ideal; 5 seeds per p
+
+lattice                              p= 0.0% p= 0.5% p= 1.0% p= 2.0% p= 4.0% p= 8.0%
+cP 50                                     48      48      48      48  14-24    0-4  
+cI 50                                     48      48      48      48  16-22    0-4  
+cF 50                                     48      48      48      48   8-16    0-12 
+tP 50 80                                  16      16      16      16   4-8     0-2  
+tI 50 80                                  16      16      16      16   0-10    0-2  
+hP 60 100                                 24      24      24      24   4-6     0-2  
+hR 50 100deg                              12      12      12      12   0-6     0-2  
+oP 40 55 80                                8       8       8       8   0-4         0
+oC 40 55 80                                8       8       8       8   2-4         0
+mP 40 55 80 b100                           4       4       4       4   0-4         0
+mP 120.7 189.1 129.4 b91.2 (PSII)          4       4   4-8     4-8     0-2         0
+needle oP 20 25 300                        8       8       8       8   0-8     0-2  
+plate oP 150 160 20                        8       8       8       8   0-4         0
+aP 40 55 80 95 100 105                     2       2       2       2   0-2         0
+
+Operators from A to B within the band (indexings for an inversion-only crystal: half of these).
+Procedure (loops within delta + p0, times P0, filtered) equals brute force in 293 of 293 cases.
+Cases with an empty list (A and B further apart than the band): 71

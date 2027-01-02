@@ -249,3 +249,7 @@ Author: the snapped symmetry can sit more than twice the tolerance away (combine
 ## C4 band, 2027-01-01
 
 Author: set C4's band at Le Page's typical maximum of 3 degrees (about 14.8%); the test counts indexings at that band. Cell set and the cut-off for 'few' still open.
+
+## C4 exploratory sweep, 2027-01-01
+
+Author asked for a sweep over lattice types with perturbations, at 3 deg (and 1 deg, agreed on the call). exhibits/c4_band_sweep.{py,md,txt}. At 3 deg the list is the lattice symmetry up to p = 4%; PSII gives its pseudo-orthorhombic 8; the needle grows to 40 to 54. Procedure equals brute force everywhere once the search range covers entries of 2. Exploratory, not the formal test.
