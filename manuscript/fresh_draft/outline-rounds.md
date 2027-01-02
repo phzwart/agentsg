@@ -329,3 +329,7 @@ Author: check that the claimed misses are real; list what works as Figure 1. 2,1
 ## Cross-face pairs matched, 2027-01-01
 
 Author: reindex five cross-face pairs to one cell and origin/symmetry match with agentsg. Reduced cells differ in all five (flip R priced 1.4-2.9%), but the flip is the identity in the conventional C2 setting; deposited structures already share one indexing (RMSD 0.55-1.02 A, origin 0). The blind face is a = b of the C-centred cell; it bites only for methods working in the reduced primitive cell before symmetry is assigned. Figure 1 claim to be narrowed accordingly (decision for the author).
+
+## Theory: gauge versus surviving faces, 2027-01-01
+
+Author: we need the theory to explain the matched pairs. theory_symmetry_adapted.md: the conventional basis is chosen from H first; across a face the conventional flip is T = P_A g P_B^-1, in H when the conventional basis does not jump (gauge face), in N(H) minus H otherwise (surviving face). Tested: all 447 cross-face C2 pairs give T in 2/m. Prediction: oI blind faces gauge, mC gauge except at cell-choice boundaries, aP all survive. Outline not yet changed.
