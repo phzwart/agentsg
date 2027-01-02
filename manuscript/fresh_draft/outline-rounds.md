@@ -261,3 +261,7 @@ Author asked for real extreme cells (fats, silver behenate, plates). extreme_cel
 ## C4 worked extremes, 2027-01-01
 
 Author: fats, silver behenate and plates are the worked extremes for C4; pseudo-symmetric cases in the middle are to be found. Candidates recorded in the outline; cells not yet taken.
+
+## C4 proof plan locked, 2027-01-01
+
+Author: derive the onset on the Delone-sort graph, one first-order price-to-face bound per edge type, the price being the geodesic distance; tested on the needles and plates.
