@@ -8,7 +8,7 @@ Premise: reindexing is a groupoid-coset problem. Other methods enter as context,
 
 1. Sets of lattices from serial work need one common indexing.
 2. Photosystem II shows why the geometry makes this hard.
-3. Group-coset methods work inside one reduced cell. They reach across a blind face only when a higher sort lies within their Le Page tolerance, and miss it otherwise; a triclinic blind face shows the failure.
+3. Group-coset methods work inside one reduced cell. They reach across a blind face only when a higher sort lies within their Le Page tolerance, and miss it otherwise; Figure 1: real C2 crystals from the PDB near a blind face, where Le Page and the cosym coset method find none of the true operators (the list in exhibits/figure1_candidates.csv).
 4. The groupoid of reduced cells gives every operator, with a guarantee.
 
 ## 2. Background (no claims)

@@ -321,3 +321,7 @@ Author agreed to four fixes: NCDist as related work in Background; the fixed lis
 ## v4 intro step 3, 2027-01-01
 
 Author: yes, narrow step 3; "in reach" is relative to the Le Page delta.
+
+## Figure 1 from the C2 check, 2027-01-01
+
+Author: check that the claimed misses are real; list what works as Figure 1. 2,104 real C2 candidates checked; Le Page misses 2,099; cosym misses about 720 at either tolerance; all miss 714, listed in exhibits/figure1_candidates.csv and named as Figure 1 in outline v4 intro step 3.

@@ -1,0 +1,27 @@
+progress 0
+progress 100
+progress 200
+progress 300
+progress 400
+progress 500
+progress 600
+progress 700
+progress 800
+progress 900
+progress 1000
+progress 1100
+progress 1200
+progress 1300
+progress 1400
+progress 1500
+progress 1600
+progress 1700
+progress 1800
+progress 1900
+progress 2000
+progress 2100
+checked 2104 candidates (82 skipped: no blind face rebuilt, or no true operator)
+true operators exist (exact enumeration, no range limit): 2104 of 2104
+Le Page 3 deg     : finds none of the true operators in 2099 of 2104; finds some in 5; baseline error in 0
+cosym 2%, 2 deg   : finds none of the true operators in 720 of 2104; finds some in 1384; baseline error in 0
+cosym 5%, 5 deg   : finds none of the true operators in 717 of 2104; finds some in 1385; baseline error in 2
