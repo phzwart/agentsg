@@ -16,9 +16,10 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 1. The price between two cells: the affine-invariant distance between metric tensors.
 2. Group cosets and twin laws.
 3. Groupoids and their cosets.
-4. Selling and Niggli reduction.
-5. The 24 Delone sorts and the faces that join them, as a graph (Delone; Andrews & Bernstein), with a table marking, for each boundary, whether the lattice symmetry rises across it or stays the same.
-6. Related work: NCDist (Andrews & Bernstein), a distance between lattices for database search, which meets the same boundary problem for a distance rather than for operators.
+4. Selling and Niggli reduction. A cell is Selling-reduced when the six Selling parameters of its superbase (the negated scalar products of the four superbase vectors) are all nonnegative.
+5. Definition of a boundary. In the space of metrics, the Selling-reduced cells form a region; a reduction boundary is a part of its wall, where one class of Selling parameters is zero. On a boundary two or more reduced cells describe the same lattice, and a path that crosses it changes the reduced cell. The lattice symmetry on the boundary is compared with that of the lattices on either side: it either rises or stays the same.
+6. The 24 Delone sorts and the boundaries that join them, as a graph (Delone; Andrews & Bernstein), with a table marking, for each boundary, whether the lattice symmetry rises across it or stays the same.
+7. Related work: NCDist (Andrews & Bernstein), a distance between lattices for database search, which meets the same boundary problem for a distance rather than for operators.
 
 ## 3. Methods
 

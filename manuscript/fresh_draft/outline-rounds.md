@@ -369,3 +369,7 @@ Author: use 1, the standard setting C 1 2 1, cell choice 1. Recorded in theory_m
 ## No coined terms, 2027-01-01
 
 Author: we are not going to coin terms. "Blind", "raising", "gauge", "surviving", "supersort" replaced by plain descriptions in outline v5 and the Delone graph figure (title, legend). Working notes and exhibit write-ups still use the old words; they are not draft text.
+
+## Boundary defined, 2027-01-01
+
+Author: make sure boundary is defined. Background item 5 in outline v5: the wall of the Selling-reduced region where one class of Selling parameters is zero; reduced cell changes across it; symmetry on it compared with either side.
