@@ -325,3 +325,7 @@ Author: yes, narrow step 3; "in reach" is relative to the Le Page delta.
 ## Figure 1 from the C2 check, 2027-01-01
 
 Author: check that the claimed misses are real; list what works as Figure 1. 2,104 real C2 candidates checked; Le Page misses 2,099; cosym misses about 720 at either tolerance; all miss 714, listed in exhibits/figure1_candidates.csv and named as Figure 1 in outline v4 intro step 3.
+
+## Cross-face pairs matched, 2027-01-01
+
+Author: reindex five cross-face pairs to one cell and origin/symmetry match with agentsg. Reduced cells differ in all five (flip R priced 1.4-2.9%), but the flip is the identity in the conventional C2 setting; deposited structures already share one indexing (RMSD 0.55-1.02 A, origin 0). The blind face is a = b of the C-centred cell; it bites only for methods working in the reduced primitive cell before symmetry is assigned. Figure 1 claim to be narrowed accordingly (decision for the author).
