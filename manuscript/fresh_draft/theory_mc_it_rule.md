@@ -87,3 +87,13 @@ Under that rule the cell switches between C and I at boundaries of the two-dimen
 1. The reading of the International Tables rule in the Setting section. In particular, whether Vol. A states "shortest" for a and c in cell choice 1, or gives a different tie-break, such as the reduced-cell transformation of the 44 lattice characters.
 2. The twofold is exact along the path (the snapped metric), so that b, N and K move continuously.
 3. Part A relies on the Gauss-reduced basis of N. Where that basis is not unique (q = 1 or |r| = 1/2), the classes are relabelled, but the shortest vector of each class is intrinsic, so the conclusion holds.
+
+## Check against the International Tables text (2027-01-01)
+
+International Tables Vol. A, §2.2.16.5 (Selection of monoclinic cell), gives three ways to choose a monoclinic cell.
+
+1. Cell choice 1 fixed by the axes of the crystal's faces, whatever the lengths, which may give a non-reduced cell.
+2. The reduced mesh: the two shortest translations in the plane normal to b, labelled a and c in either order, which lands on any of the three cell choices.
+3. A cell chosen on special grounds, explained in the description of the structure.
+
+The section gives no rule for choosing a and c among the several C-centred cells of cell choice 1; the shortest-vector criterion belongs to the reduced mesh only. So the Tables do not fix the tie-break used here. The rule of this note (a shortest in the centring class, c shortest completing the basis, β ≥ 90°) is a metric convention within cell choice 1, as Methods item 2 of the outline states. The conventional cell of Mighell (2003), built on the reduced mesh, is a different convention and can be I-centred; the proof does not cover it.
