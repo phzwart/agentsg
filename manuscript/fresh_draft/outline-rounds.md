@@ -373,3 +373,11 @@ Author: we are not going to coin terms. "Blind", "raising", "gauge", "surviving"
 ## Boundary defined, 2027-01-01
 
 Author: make sure boundary is defined. Background item 5 in outline v5: the wall of the Selling-reduced region where one class of Selling parameters is zero; reduced cell changes across it; symmetry on it compared with either side.
+
+## Round: outline v6 (2027-01-01)
+
+- The post-assignment result moves out of the introduction into Results as C6, with its evidence per Bravais type (mC proof to check, oI proof to write, aP exception).
+- Equal-length links defined in Background (item 7) as a relation that is not a boundary.
+- Conventions in Methods cite International Tables Vol. A, Mighell 2003 and Grimmer 1975; the tie-break is stated as this paper's convention.
+- Kurlin 2022 and Bright, Cooper & Kurlin 2023 cited with the mC proof in the appendix.
+- Numbering: fixed list is C7, census C8.
