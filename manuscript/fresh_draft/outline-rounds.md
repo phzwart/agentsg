@@ -313,3 +313,7 @@ Author: deduplicate; the 6,096 list goes into Results, as a to-do. Premise no lo
 ## Outline v3, 2027-01-01
 
 Author: put the deduplicated version into v3. outline_v3.md holds it; outline_v2.md restored to its state before deduplication.
+
+## Outline v4, 2027-01-01
+
+Author agreed to four fixes: NCDist as related work in Background; the fixed list contains C2s list for every reference; the C5 supergroup explanation marked to check; PSII shows why it is hard, a triclinic blind face shows the failure. Author: the 6,096 result is algebraic, so it gets a proof, with the edge cases as illustration.
