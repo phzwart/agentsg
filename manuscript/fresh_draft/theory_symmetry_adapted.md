@@ -52,7 +52,7 @@ Blind faces occur only in the aP, mC and oI Delone sorts.
 - The position in one statement:
   - **Before the point group is assigned,** reindexing is a groupoid problem in every crystal system. This is the state at the start of serial processing.
   - **After assignment, where the point group anchors the axes,** every remaining ambiguity is a coset in a group written in one conventional cell: merohedral (cosets of the point group in the lattice's group) and pseudo-merohedral (cosets in the snapped group of the nearby higher symmetry). That is group theory with a tolerance.
-  - **The exception** is P1, where nothing anchors the axes and the blind walls remain. All six mC blind faces tested as gauge faces under the International Tables C 1 2 1 rule (numerical evidence, and a proof in theory_mc_it_rule.md to be checked).
+  - **The exception** is P1, where nothing anchors the axes and the blind walls remain. All six mC blind faces tested as gauge faces under the International Tables C 1 2 1 rule (numerical evidence, and a proof in theory_mc_it_rule.md for the standard setting C 1 2 1, cell choice 1, the rule the paper adopts; to be checked).
 - The guarantees still matter after assignment: the group must be the snapped group, complete within twice the tolerance (C3), and the priced list (C2, C4) says how many alternatives to test.
 
 ## Still open

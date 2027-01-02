@@ -72,6 +72,10 @@ On the mC stratum, the International Tables C 1 2 1 cell is locally constant exc
 
 So, once 2/m is assigned and the International Tables cell is used, reindexing in mC is group theory with a tolerance. The six sampled faces of the numerical test agree with this.
 
+## Rule adopted for the paper (author, 2027-01-01)
+
+The paper uses the standard space-group setting C 1 2 1, cell choice 1, C-centred: the rule proved here. Within that setting, the metric tie-break (a shortest in the centring class, c shortest completing the basis, β ≥ 90°) is ours, because the standard setting fixes the centring but not which C-cell to take. It has to be stated in Methods as the convention used.
+
 ## Scope correction (2027-01-01, after a literature check)
 
 The rule proved here is the standard setting C 1 2 1, cell choice 1, with a taken shortest in the centring class. The International Tables conventional cell for centred monoclinic lattices, as stated by Mighell (2003, doi:10.1107/S0108768103002829), is different. a and c are the two shortest translations in the net perpendicular to b, and β is non-acute, so the cell is C- or I-centred, whichever results. Grimmer (1975) gives the connection between the 13 centred-monoclinic reduced-cell types and the conventional cell.

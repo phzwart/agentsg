@@ -9,7 +9,7 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 1. Serial crystallography indexes each frame on its own and must bring thousands of frames onto one common indexing, often before the point group is known. The reindexing then happens in P1: by choice, while the symmetry is still undetermined, or by physics, for a triclinic crystal.
 2. In P1 the reduced cell sets the basis. Near a blind wall, frames of one crystal form reduce to different cells, with angles several degrees apart and no near-symmetry to flag the relation (Figure 1: a real C2 form from the PDB, 2IVU, simulated as a serial series in P1, splits into two Niggli clusters related by a blind flip; after 2/m is assigned the clusters coincide).
 3. Group-coset methods work inside one reduced cell. They reach across a blind wall only when a higher sort shared by both sides lies within their Le Page tolerance, at least two steps up for every blind wall, and miss it otherwise.
-4. The groupoid of reduced cells gives every operator in P1, with a guarantee. Once the point group is assigned and anchors the axes, the remaining ambiguities are group cosets with a tolerance; the groupoid is still needed for triclinic crystals (mC blind faces are gauge faces under the International Tables C 1 2 1 rule: proof written, to be checked). Whether this changes any structure in the PDB is left open; what the census can show is how many deposited forms sit close enough to a blind wall to split a serial series.
+4. The groupoid of reduced cells gives every operator in P1, with a guarantee. Once the point group is assigned and anchors the axes, the remaining ambiguities are group cosets with a tolerance; the groupoid is still needed for triclinic crystals (mC blind faces are gauge faces in the standard setting C 1 2 1, cell choice 1, the convention the paper adopts: proof written, to be checked). Whether this changes any structure in the PDB is left open; what the census can show is how many deposited forms sit close enough to a blind wall to split a serial series.
 
 ## 2. Background (no claims)
 
@@ -23,12 +23,13 @@ Premise: reindexing done without an assigned point group, in P1 by choice or by 
 ## 3. Methods
 
 1. The tie rule: a tie counts only where the crystal's symmetry forces it.
-2. Building the closure of reduced cells.
-3. The procedure, in four steps: snap, build the closure, sort by the crystal's symmetry, filter (the tolerances are set in C3).
-4. The face-offset generator for test cells on each edge.
-5. Baselines, reimplemented from their papers.
-6. Real crystals.
-7. The PDB census.
+2. Conventions: International Tables standard settings; for centred monoclinic, C 1 2 1, cell choice 1, with a shortest in the centring class, c shortest completing the basis, and β ≥ 90°.
+3. Building the closure of reduced cells.
+4. The procedure, in four steps: snap, build the closure, sort by the crystal's symmetry, filter (the tolerances are set in C3).
+5. The face-offset generator for test cells on each edge.
+6. Baselines, reimplemented from their papers.
+7. Real crystals.
+8. The PDB census.
 
 ## 4. Results
 

@@ -361,3 +361,7 @@ Author: numerical trial is not proof; derive it. theory_mc_it_rule.md: the IT C2
 ## Literature check on the mC rule, 2027-01-01
 
 Author asked for Lean, a reference, or a 2D reduction Kurlin solved. Found: Kurlin 2022 (2D lattices, FoCM, doi:10.1007/s10208-022-09601-8), Bright, Cooper & Kurlin 2023 (doi:10.1107/S2053273322010075), Mighell 2003 (IT conventional monoclinic cell: a, c the shortest net translations, C or I), Grimmer 1975. Correction recorded in theory_mc_it_rule.md: the proof covers the C 1 2 1 cell-choice-1 rule, not the IT conventional (C or I) rule, under which a C/I switch at a symmetry-neutral wall looks possible.
+
+## Rule for mC, 2027-01-01
+
+Author: use 1, the standard setting C 1 2 1, cell choice 1. Recorded in theory_mc_it_rule.md (with the metric tie-break flagged as our convention, to state in Methods), the theory note, and outline v5 (new Methods item 2, Conventions).
