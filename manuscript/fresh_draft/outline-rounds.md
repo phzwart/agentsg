@@ -277,3 +277,7 @@ Monoclinic face case (exhibits/c5_face_case.md). The face turned out to be a hid
 ## Delone-graph hubs, 2027-01-01
 
 Author asked for the problematic hubs on the Delone-sort graph. Built from scratch (exhibits/delone_graph.md): 24 sorts, 45 edges, 17 blind. Hubs: triclinic (6 of 6 faces blind, chain of three sorts), centred monoclinic (S17 all four faces blind), orthorhombic S11/S12 (blind by order, probably safe after conventional-cell standardisation). mP, tetragonal and higher have no blind faces.
+
+## Triclinic accidental-zero case, 2027-01-01
+
+Author asked whether the method gains anything over widening Le Page, and to make the triclinic case happen. exhibits/c5_triclinic_case.md: frames across an accidental gamma = 90 face Niggli-reduce to type I vs type II cells; the 2 true operators (0.4 to 12%) are missed by Le Page at 3, 5 and 10 deg; widening adds only a spurious twofold. Cell-distance searches not yet tested on it.
