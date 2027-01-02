@@ -1,0 +1,122 @@
+{
+ "S01": {
+  "bravais": "cI",
+  "zeros": 0,
+  "order": 48
+ },
+ "S08": {
+  "bravais": "hR",
+  "zeros": 0,
+  "order": 12
+ },
+ "S05": {
+  "bravais": "tI",
+  "zeros": 0,
+  "order": 16
+ },
+ "S10": {
+  "bravais": "oF",
+  "zeros": 0,
+  "order": 8
+ },
+ "S16": {
+  "bravais": "mC",
+  "zeros": 0,
+  "order": 4
+ },
+ "S11": {
+  "bravais": "oI",
+  "zeros": 0,
+  "order": 8
+ },
+ "S17": {
+  "bravais": "mC",
+  "zeros": 0,
+  "order": 4
+ },
+ "S22": {
+  "bravais": "aP",
+  "zeros": 0,
+  "order": 2
+ },
+ "S06": {
+  "bravais": "tI",
+  "zeros": 1,
+  "order": 16
+ },
+ "S19": {
+  "bravais": "mC",
+  "zeros": 1,
+  "order": 4
+ },
+ "S12": {
+  "bravais": "oI",
+  "zeros": 1,
+  "order": 8
+ },
+ "S18": {
+  "bravais": "mC",
+  "zeros": 1,
+  "order": 4
+ },
+ "S23": {
+  "bravais": "aP",
+  "zeros": 1,
+  "order": 2
+ },
+ "S04": {
+  "bravais": "hP",
+  "zeros": 2,
+  "order": 24
+ },
+ "S13": {
+  "bravais": "oC",
+  "zeros": 2,
+  "order": 8
+ },
+ "S20": {
+  "bravais": "mP",
+  "zeros": 2,
+  "order": 4
+ },
+ "S02": {
+  "bravais": "cF",
+  "zeros": 2,
+  "order": 48
+ },
+ "S09": {
+  "bravais": "hR",
+  "zeros": 2,
+  "order": 12
+ },
+ "S14": {
+  "bravais": "oI",
+  "zeros": 2,
+  "order": 8
+ },
+ "S21": {
+  "bravais": "mC",
+  "zeros": 2,
+  "order": 4
+ },
+ "S24": {
+  "bravais": "aP",
+  "zeros": 2,
+  "order": 2
+ },
+ "S03": {
+  "bravais": "cP",
+  "zeros": 3,
+  "order": 48
+ },
+ "S07": {
+  "bravais": "tP",
+  "zeros": 3,
+  "order": 16
+ },
+ "S15": {
+  "bravais": "oP",
+  "zeros": 3,
+  "order": 8
+ }
+}
