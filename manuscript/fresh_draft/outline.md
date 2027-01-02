@@ -276,7 +276,7 @@ C5 is a result, following from C1, not a claim of its own (author). Where it goe
   4. For trouble over several hops, place the cell where two or more such faces meet.
   5. For each case, list the operators by brute force, by the closure, and by the Le Page search (re-implemented from the paper). Report the extra cosets against the offset: this gives the onset curve, which is the same first-order face-distance bound on the Delone graph as C4, applied to the non-symmetry faces.
 - Would sink it: a case where the closure finds an extra coset with no non-symmetry face within the band, or where a non-symmetry face within the band gives no extra coset.
-- Existing evidence: photosystem II (the beta flip is an extra coset that a monoclinic Le Page search does not return); the sandbox pipeline's misses, 1 of 780 general and 10 of 120 stress cases, concentrated by case family.
+- Existing evidence: the sandbox pipeline's misses, 1 of 780 general and 10 of 120 stress cases, concentrated by case family. Photosystem II is not an example: its beta flip is a near-twofold, which Le Page at 3 degrees does find. An example needs an unforced face, not a near-symmetry.
 (Order agreed 2027-01-01: the guarantee first; the PDB census last, where it shows how often the guarantee matters. Each section supports named subclaims; the map below is checked in every round.)
 
 Claim-to-result map (sorted and agreed 2027-01-01)
