@@ -345,3 +345,7 @@ Author: yes, rewrite the supergroup point. C5 now states that no blind pair shar
 ## Group versus groupoid, 2027-01-01
 
 Author: after assignment it is group theory, apart from P1. Written into theory_symmetry_adapted.md (paper section) and outline v4 intro step 4: groupoid problem before assignment in every system; group problem with a tolerance after, except P1 and possibly monoclinic cell-choice walls; C3 and the priced list still matter after assignment.
+
+## Outline v5, 2027-01-01
+
+Author: the intro must change; this matters only when reindexing is done without assigned symmetry, in P1 by choice or physics; a serial PX problem; unclear whether it makes a difference for PDB structures. v5: premise narrowed to P1 reindexing; intro rewritten around serial P1 indexing, Figure 1 to be the 2IVU serial simulation; C6 recast as exposure, no claim on deposited structures.

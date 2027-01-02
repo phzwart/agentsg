@@ -1,0 +1,67 @@
+# Outline v5
+
+Reindexing operators are the cosets of a crystal's symmetry within the groupoid of its lattice's reduced cells.
+
+Premise: reindexing done without an assigned point group, in P1 by choice or by physics, is a groupoid-coset problem. Other methods enter as context, to show which guarantees each already has.
+
+## 1. Introduction
+
+1. Serial crystallography indexes each frame on its own and must bring thousands of frames onto one common indexing, often before the point group is known. The reindexing then happens in P1: by choice, while the symmetry is still undetermined, or by physics, for a triclinic crystal.
+2. In P1 the reduced cell sets the basis. Near a blind wall, frames of one crystal form reduce to different cells, with angles several degrees apart and no near-symmetry to flag the relation (Figure 1: a real C2 form from the PDB, 2IVU, simulated as a serial series in P1, splits into two Niggli clusters related by a blind flip; after 2/m is assigned the clusters coincide).
+3. Group-coset methods work inside one reduced cell. They reach across a blind wall only when a higher sort shared by both sides lies within their Le Page tolerance, at least two steps up for every blind wall, and miss it otherwise.
+4. The groupoid of reduced cells gives every operator in P1, with a guarantee. Once the point group is assigned and anchors the axes, the remaining ambiguities are group cosets with a tolerance; the groupoid is still needed for triclinic crystals, and possibly at monoclinic cell-choice walls. Whether this changes any structure in the PDB is left open; what the census can show is how many deposited forms sit close enough to a blind wall to split a serial series.
+
+## 2. Background (no claims)
+
+1. The price between two cells: the affine-invariant distance between metric tensors.
+2. Group cosets and twin laws.
+3. Groupoids and their cosets.
+4. Selling and Niggli reduction.
+5. The 24 Delone sorts and the faces that join them, as a graph (Delone; Andrews & Bernstein), with a table marking each edge as raising or blind.
+6. Related work: NCDist (Andrews & Bernstein), a distance between lattices for database search, which meets the same boundary problem for a distance rather than for operators.
+
+## 3. Methods
+
+1. The tie rule: a tie counts only where the crystal's symmetry forces it.
+2. Building the closure of reduced cells.
+3. The procedure, in four steps: snap, build the closure, sort by the crystal's symmetry, filter (the tolerances are set in C3).
+4. The face-offset generator for test cells on each edge.
+5. Baselines, reimplemented from their papers.
+6. Real crystals.
+7. The PDB census.
+
+## 4. Results
+
+1. **C1.** Reindexing operators are cosets of the crystal's groupoid in the lattice's groupoid; the crystal's symmetry acts freely, so the count is the closure size over its order.
+2. **C2.** For a reference cell and a tolerance, every reindexing operator lies in a finite list computed from the reference alone.
+3. **C3.** Snapping at twice the tolerance and filtering at the tolerance is sufficient, and the factor of two cannot be dropped.
+4. **C4.** At a realistic band the list stays short: a face bound per edge of the Delone graph, with fats, silver behenate and plates as extremes.
+5. **C5.** Steps along the Delone graph are of two kinds.
+   - A raising edge is a group–subgroup step: the face carries the larger group, and the operators across it are cosets.
+   - A blind edge is a groupoid step: both sides keep the same group, and the operator is an arrow between two reduced cells that lies in neither group.
+   - A path that mixes both, such as the three double-blind triclinic corners, composes cosets and arrows.
+   - No blind-joined pair shares a higher sort one step up (raising face or equal-length link). The nearest shared supersort is two steps up on one side and one on the other (oI via cF, mC via tI or tP, aP 23–24 via oP), three and two for mC 17–21, and none within three steps for aP 22–23. So a group method can recover a blind arrow only at a tolerance of at least two face distances, and the generic triclinic sort is out of reach. The blind cases the baseline does catch come from its Niggli cell-choice transforms, not from a shared supersort.
+6. **The fixed list (to do).** Widened far enough, the snap always reaches back, so the fixed list of 6,096 matrices always holds the answer. The result is algebraic: a proof over the Delone graph, with the edge cases as illustration. It contains C2's list for every reference, and costs a fraction of a bounded search to entries of 3.
+7. **C6.** The census of the PDB: how many deposited crystal forms sit within reach of a blind wall, that is, how exposed a serial series of each form would be in P1. No claim is made about the deposited structures themselves.
+
+## 5. Discussion
+
+1. What the guarantee buys.
+2. The open snap bound, which touches only the labels.
+
+## Appendix
+
+1. The proofs.
+2. The 6,096 matrices, listed.
+3. A worked example for every edge and corner of the Delone graph.
+
+## Supporting information
+
+Code and scripts, referenced by section.
+
+## To do
+
+1. The fixed list of 6,096 as a result: write the proof; illustrate it on every edge and corner case, the extremes (fats, silver behenate, plates) and the triclinic case; count the candidates against bounded searches to entries of 1, 2 and 3; give it a claim number.
+2. Figure 1: build it from the 2IVU serial simulation (exhibits/p1_perturb_cells and p1_to_c2_cells), replacing the deposited-C2 panel of v4 (exhibits/figure1.png, 2C90), which shows no problem once 2/m is assigned.
+3. C6: recast the census as exposure (distance of each deposited form to its nearest blind wall), with triclinic forms separated from the rest; the Figure 1 candidate list and the 447 cross-face pairs (all consistent in the C2 setting) feed it.
+4. C5: check at the level of single crystals that a blind pair's two paths up reach the same instance of the shared supersort, and show which Niggli cell-choice transforms give the baseline its catches.
