@@ -1,0 +1,1 @@
+box |i|, |j| <= 9: all claims hold

@@ -353,3 +353,7 @@ Author: the intro must change; this matters only when reindexing is done without
 ## mC blind faces under the IT rule, 2027-01-01
 
 Author: IT rules, always. Test (exhibits/mc_conventional_test.md): all six mC blind faces are gauge under the IT C 1 2 1 rule, on worked examples and 1,535 sampled points, no ties. Theory note and outline v5 updated: after assignment only P1 needs the groupoid. Proof of the rule-boundary argument still to write.
+
+## Proof for the mC case, 2027-01-01
+
+Author: numerical trial is not proof; derive it. theory_mc_it_rule.md: the IT C2 cell depends only on |b|, the net metric and the centring class; its only ties are r = 0 in class (1,1) (exact check, exhibits/mc_it_rule_ties.py), 2a.c = -|a|^2, and a.c = 0; each tie admits a reflection that keeps the centring, raising 2/m to mmm. Hence blind mC faces are gauge off raising walls. Notes relabelled: sampling is evidence, the proof awaits the author and a check of the rule against IT A.

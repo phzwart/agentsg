@@ -34,6 +34,6 @@ Script: `mc_conventional_test.py`; output: `mc_conventional_test.txt`.
 
 ## Reading
 
-- Under the International Tables rule, every mC blind face is a gauge face, numerically.
+- Under the International Tables rule, every mC blind face tested is a gauge face. This is numerical evidence from sampling, not a proof: a thin set on a face can be missed.
 - Once 2/m is assigned and the cell is written as C 1 2 1, no blind face survives in mC. Reindexing there is group theory with a tolerance.
 - What remains open is a proof that the rule's boundaries are all raising walls, as opposed to this sampled evidence.
